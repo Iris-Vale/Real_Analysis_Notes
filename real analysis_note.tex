@@ -1,0 +1,133 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,latexsym,theorem}
+\usepackage{ctex}
+\usepackage{amsmath}
+\usepackage{array}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\usepackage{graphicx}
+\usepackage{fontspec}
+\usepackage{setspace}
+\usepackage{geometry}
+\usepackage{tikz}
+\usepackage{tikz-3dplot}
+\usepackage{pgfplots}
+\usepackage{extarrows}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subfigure}
+\usepackage{ulem}
+\usepackage{amsfonts}
+\usepackage{soul, color, xcolor}
+\usepackage{framed}
+\usepackage{esint}
+\usepackage{xparse}
+\usepackage{caption}
+\usepackage{varwidth}
+\usepackage{tcolorbox}
+\tcbuselibrary{theorems,skins,breakable}
+\definecolor{darkblue}{RGB}{20,30,80}   
+\definecolor{tblue}{RGB}{70,245,255} 
+
+\setcounter{section}{-1}
+
+\setstretch{1.5}
+
+%%%%%%%%%% Start TeXmacs macros
+
+% 定义计数器，基于subsection
+\newcounter{thmsubsec}[subsection]
+% 设置计数器的显示格式：小节号.计数器号
+\renewcommand{\thethmsubsec}{\thesubsection.\arabic{thmsubsec}}
+
+% 定义各个中文定理环境，使用同一个计数器thmsubsec
+% ---------- 给已有的 theorem 环境加框 ----------
+\newtheorem{theorem}[thmsubsec]{定理}
+\RenewDocumentEnvironment{theorem}{o}   % 可选参数：标题
+  {\par\smallskip
+   \begin{tcolorbox}[
+        colframe= darkblue,               % 边框颜色
+        colback = white,                 % 背景颜色
+        opacityback  = 0.95,    % 背景 30 % 不透明
+        breakable,                      % 允许跨页
+        enhanced,                       % 允许圆角等高级特性
+        arc = 1mm,               % 微圆角
+        title = {\bfseries 定理~\thethmsubsec
+                 \IfValueT{#1}{\quad (#1)}}]  % 如果有可选标题就加上
+   \refstepcounter{thmsubsec}}          % 手动步进计数器，保持编号一致
+  {\end{tcolorbox}\par\smallskip}
+
+\newtheorem{lemma}[thmsubsec]{引理}
+\RenewDocumentEnvironment{lemma}{o}   % 可选参数：标题
+  {\par\smallskip
+   \begin{tcolorbox}[
+        colframe=darkblue,               % 边框颜色
+        colback = white,                 % 背景颜色
+        opacityback  = 0.95,    % 背景 30 % 不透明
+        breakable,                      % 允许跨页
+        enhanced,                       % 允许圆角等高级特性
+        arc = 1mm,               % 微圆角
+        title = {\bfseries 引理~\thethmsubsec
+                 \IfValueT{#1}{\quad (#1)}}]  % 如果有可选标题就加上
+   \refstepcounter{thmsubsec}}          % 手动步进计数器，保持编号一致
+  {\end{tcolorbox}\par\smallskip}
+
+\newtheorem{corollary}[thmsubsec]{推论}
+\newtheorem{proposition}[thmsubsec]{命题}
+\RenewDocumentEnvironment{proposition}{o}   % 可选参数：标题
+  {\par\smallskip
+   \begin{tcolorbox}[
+        colframe= darkblue,               % 边框颜色
+        colback = white,                 % 背景颜色
+        opacityback  = 0.95,    
+        breakable,                      % 允许跨页
+        enhanced,                       % 允许圆角等高级特性
+        arc = 1mm,               % 微圆角
+        title = {\bfseries 命题~\thethmsubsec
+                 \IfValueT{#1}{\quad (#1)}}]  % 如果有可选标题就加上
+   \refstepcounter{thmsubsec}}          % 手动步进计数器，保持编号一致
+  {\end{tcolorbox}\par\smallskip}
+
+\newtheorem{definition}[thmsubsec]{定义}
+\newtheorem{example}[thmsubsec]{例}
+\newtheorem{remark}[thmsubsec]{注}
+\newtheorem{exercise}[thmsubsec]{练习}
+\newtheorem{problem}[thmsubsec]{问题}
+\newtheorem{solution}[thmsubsec]{解}
+\newtheorem{axiom}[thmsubsec]{公理}
+\newtheorem{conjecture}[thmsubsec]{猜想}
+\newtheorem{note}{注记}
+\newtheorem{proof}{证明}
+%%%%%%%%%% End TeXmacs macros
+
+\newcommand{\proofqed}{%
+  \nobreak
+  \hspace*{\fill}$\Box$%
+  \par\addvspace{\medskipamount}%
+}
+
+%
+
+\newcommand{\sectionprefix}{{\thesection}.}
+
+\begin{document}
+
+\title{实分析笔记}
+
+\author{虹箭}
+
+\maketitle
+
+{\tableofcontents}
+
+
+ \input{real analysis_note_ch0.tex}
+ \input{real analysis_note_ch1.tex}
+ \input{real analysis_note_ch2.tex}
+ \input{real analysis_note_ch3.tex}
+ \input{real analysis_note_ch4.tex}
+ \input{real analysis_note_ch5.tex}
+
+
+\end{document}

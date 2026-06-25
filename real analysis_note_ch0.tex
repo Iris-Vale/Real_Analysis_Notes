@@ -1,0 +1,383 @@
+\clearpage
+
+\section{预备知识}
+
+\subsection{集合论}
+\setcounter{thmsubsec}{1}   
+
+设$X,Y$是集合.
+规定如下表达式：
+\[ \ensuremath{\operatorname{card}} (X) \leqslant
+   \ensuremath{\operatorname{card}} (Y) \qquad
+   \ensuremath{\operatorname{card}} (X) =\ensuremath{\operatorname{card}} (Y)
+   \qquad \ensuremath{\operatorname{card}} (X) \geqslant
+   \ensuremath{\operatorname{card}} (Y) \]
+分别是指存在$f : X \rightarrow Y$是单射、满射或双射.
+注意这一规定并不承诺单独的``$\ensuremath{\operatorname{card}}
+(X)$''本身有定义，仅从比较的意义上谈论集合基数的大小.
+我们要证明基数的大小给出了集合的一个序关系.
+
+\begin{proposition}
+  $\ensuremath{\operatorname{card}} (X) \leqslant
+  \ensuremath{\operatorname{card}} (Y) $当且仅当
+  $\ensuremath{\operatorname{card}} (Y) \geqslant
+  \ensuremath{\operatorname{card}} (X) .$
+\end{proposition}
+
+\noindent\textbf{证明\ }设$f : X \rightarrow Y$是单射，则它是$X
+\rightarrow f (X)$的双射，存在$f^{- 1} : f (X) \rightarrow X$. 将$f^{-
+1}$任意地延拓到整个$Y$上，做出的延拓映射$g : Y \rightarrow
+X$是满射.
+
+反之，如果已有$g : Y \rightarrow X$是满射，对于$x \in
+X$，可以从每个$g^{- 1} (\{ x
+\})$（皆非空集）中任取一个元素，与$x$建立一一对应.
+即：任何$f \in \prod_{x \in X} g^{- 1} (\{ x \})$是$X \rightarrow
+Y$的单射.\hspace*{\fill}$\Box$\medskip
+
+\begin{note}
+  通过缩小陪域，可以把单射做成双射；通过缩小定义域，可以把满射做成双射.
+\end{note}
+
+\begin{note}
+  命题表明 $\geqslant$ 与 $\leqslant$
+  的转换符合序关系记号的习惯.
+\end{note}
+
+\begin{proposition}
+  $\ensuremath{\operatorname{card}} (X) =\ensuremath{\operatorname{card}}
+  (X)$.
+\end{proposition}
+
+\noindent\textbf{证明\ }$\ensuremath{\operatorname{id}}_X
+$就是$X$到自身的双射.\hspace*{\fill}$\Box$\medskip
+
+\begin{proposition}
+  如果 $\ensuremath{\operatorname{card}} (X) \leqslant
+  \ensuremath{\operatorname{card}} (Y)$ 且 $\ensuremath{\operatorname{card}}
+  (Y) \leqslant \ensuremath{\operatorname{card}} (Z)$，则
+  $\ensuremath{\operatorname{card}} (X) \leqslant
+  \ensuremath{\operatorname{card}} (Z)$.
+\end{proposition}
+
+\noindent\textbf{证明\ }设 $f, g$ 分别是 $X \rightarrow Y$ 与 $Y
+\rightarrow Z$的单射，则 $g \circ f : X \rightarrow Z$
+是单射.\hspace*{\fill}$\Box$\medskip
+
+\begin{theorem}[Schroeder-Bernstein定理]
+  如果 $\ensuremath{\operatorname{card}} (X)
+  \leqslant \ensuremath{\operatorname{card}} (Y)$ 且
+  $\ensuremath{\operatorname{card}} (Y) \leqslant
+  \ensuremath{\operatorname{card}} (X)$，则$\ensuremath{\operatorname{card}}
+  (X) =\ensuremath{\operatorname{card}} (Y)$.
+\end{theorem}
+
+\noindent\textbf{证明\ }（需要利用 $X \rightarrow Y$的单射及 $Y
+\rightarrow X$ 的单射构造出$X \rightarrow Y$ 的双射.）
+
+设 $f : X \rightarrow Y$ 和 $g : Y \rightarrow X$ 是单射. 对于任意的
+$x \in X$，取它在 $g$ 下的原像 $g^{- 1} (x) \in Y$，再取 $f$
+下的原像 $f^{- 1} \circ g^{- 1} (x) \in X$. 如此在$X$与 $Y$
+之间``反复横跳''，将会有三种结局：该过程要么无限持续下去，要么终止在
+$X$中的元素，要么终止在 $Y$ 中的元素. 导致这三种结局的
+$x$ 的集合分别记为 $X_{\infty}, X_X, X_Y .$ $X$ 是三者的无交并.
+类似地，可以定义 ${Y_{\infty}} , Y_X {, Y_Y} $. 注意到 $f$
+给出了 $X_{\infty} \rightarrow Y_{\infty}$ 与$X_X \rightarrow Y_X$
+的双射，而 $g$ 给出了 $Y_Y \rightarrow X_Y$ 的双射.
+将三者取映射的并，即是 $X \rightarrow Y$
+的双射.\hspace*{\fill}$\Box$\medskip
+
+\begin{note}
+  命题0.1.2，命题0.1.3与定理0.1.4分别验证了基数的大小满足偏序关系的反身性、传递性与对称性要求.
+  因此基数的大小构成偏序关系.
+\end{note}
+
+\begin{proposition}
+  对任意集合$X$与$Y$，要么 $\ensuremath{\operatorname{card}} (X)
+  \leqslant \ensuremath{\operatorname{card}} (Y)$，要么
+  $\ensuremath{\operatorname{card}} (Y) \leqslant
+  \ensuremath{\operatorname{card}} (X)$.
+\end{proposition}
+
+\noindent\textbf{证明\ }（设 $A$ 与 $B$ 分别是 $X$ 与 $Y$ 的子集.
+让任意的双射 $f : A \rightarrow B$“长大"，最终要么 $A$
+撑满$X$，要么 $B$撑满 $Y$.）
+
+考虑所有从 $X$ 的子集到 $Y$ 的单射组成的集合 $\mathcal{J}$.
+$\mathcal{J}$ 对映射的包含关系构成偏序集.
+根据Zorn引理，$\mathcal{J}$ 有极大元 $f : A \rightarrow B$.
+其中，要么 $A = X$，要么 $B = Y$. 否则，可以找出 $x_0 \in X,
+y_0 \in Y$，并规定 $f$ 的延拓满足 $f (x_0) = y_0$，与 $f$
+是极大元矛盾. 这样，要么 $f$ 是 $X \rightarrow Y$
+的单射，要么 $f^{- 1}$ 是 $Y \rightarrow X$
+的单射.\hspace*{\fill}$\Box$\medskip
+
+\begin{note}
+  使用Zorn引理需要验证其条件.
+  关键是证明$\mathcal{J}$的每个全序子集$F$都有上界.
+  取并集找上界是常用的手法. 可以证明 $\bigcup_{f \in F} f$
+  就是上界. 
+\end{note}
+
+\begin{note}
+  命题表明基数的大小构成全序关系.
+\end{note}
+
+\begin{proposition}
+  对任意的集合$X$，$\ensuremath{\operatorname{card}} (X)
+  <\ensuremath{\operatorname{card}} (\mathcal{P} (X))$.
+\end{proposition}
+
+\noindent\textbf{证明\ }$f (x) = \{ x \}$ 规定了$X \rightarrow \mathcal{P}
+(X)$ 的单射.只需证明不存在双射.
+
+用反证法. 设 $g : X \rightarrow \mathcal{P} (X)$ 是双射. 定义集合
+$Y = \{ x \in X : x \not\in g (x) \} \subset X$. 设 $x_0 \in X$ 满足$g
+(x_0) = Y$. 我们可以问``$x_0$ 是不是属于
+$Y$？''，从而引发罗素悖论式的矛盾. \hspace*{\fill}$\Box$\medskip
+
+\begin{note}
+  该定理表明，不存在``最大''的集合.
+\end{note}
+
+\subsection{选择公理}
+\setcounter{thmsubsec}{1}   
+
+以下几条都是选择公理的等价表述：
+
+\begin{proposition}[Zorn引理]
+  如果偏序集
+  $X$的每个全序子集都有上界，那么 $X$有极大元.
+\end{proposition}
+
+\begin{proposition}[良序原理]
+   任何非空集合 $X$ 都能做成良序集.
+\end{proposition}
+
+\begin{note}
+  对于不可数集 $X$，我们熟知的一些序关系一般不是良序.
+  例如依照
+  $\mathbb{R}$上通常的序关系，$\mathbb{R}$显然不是良序的，因为左开区间就没有极小元.
+  我们很难想象$\mathbb{R}$上的一个良序会长成什么样.
+  事实上，构造从不可数集到某一序数
+  $\kappa$的双射必须依赖选择公理，而无法做出显式的构造.
+\end{note}
+
+\begin{proposition}[选择公理]
+  若 $\{ X_{\alpha} \}_{\alpha \in A}$
+  是一族非空集合，那么 $\prod_{\alpha \in A} X_{\alpha}$
+  非空（即至少存在一个选择函数）.
+\end{proposition}
+
+\begin{note}
+  用简单的话说：如果有一些非空的集合，一定能从每个集合中挑出一个元素来.
+  这看起来像一句废话.
+  但是与之等价的良序原理似乎并不显然，甚至有人会认为它``显然''是错的
+  ——这恰恰是拥有一定集合论知识的人才会做出的判断.
+  这个例子一定程度上表明，具有关于无穷的数学知识并不保证对于无穷对象有正确的心理表征.
+  后者是学习数学过程中我们需要感悟的，除了命题知识以外的内容.
+  
+\end{note}
+
+\begin{note}
+  我们不关心选择公理是否``应当''被接受.
+\end{note}
+
+按以下流程证明它们的确是等价的：
+
+\begin{enumerate}
+  \item \textit{Zorn引理 $\Rightarrow$ 良序原理}
+  
+  \noindent\textbf{证明\ }（考虑让
+  $X$ 的任意全序子集``延长''，使之撑满 $X$ . 注意 $X$
+  上的序关系并没有事先交代，我们需要自行安排.）
+
+  设 $\mathcal{W}$ 是 $X$
+  的所有具有某种全序关系的子集构成的集合. 规定
+  $\mathcal{W}$ 上的偏序关系``$\prec$''为``链的延长''. 即：$E_1
+  \prec E_2$ 当且仅当 $E_1 \subset E_2$ ，且 $\leqslant_2$ 在 $E_1$
+  上的限制就是 $\leqslant_1$，且 $E_2 \backslash E_1$
+  中的元素一定大于（按 $\leqslant_2$） $E_1$ 中的元素.
+  根据Zorn引理，$\mathcal{W}$ 有极大元 $E$ . 这必是 $X$
+  装备了某种全序关系. 否则，必存在 $x_0 \in X \backslash E$，把
+  $x_0$ 作为极大元加到 $E$ 中，就把 $E$ ``延长''了，与 $E$
+  的极大性矛盾. \proofqed
+
+  \item \textit{良序原理 $\Rightarrow$ 选择公理}
+  
+  \noindent\textbf{证明\ }设 $X = \left\{ \bigcup_{\alpha \in A} X_{\alpha}
+  \right\}$. 选取 $X$ 上的一个良序. 对于任意的 $\alpha \in
+  A$，规定 $f (\alpha)$ 是~$X_{\alpha}$ 的极小元. 这样就构造出了
+  $f \in \prod_{\alpha \in A} X_{\alpha}$.\hspace*{\fill}$\Box$\medskip
+
+  \item \textit{选择公理 $\Rightarrow$ Zorn引理}
+  该定理的证明过程稍复杂. 先证明一个引理：
+
+  \begin{lemma}
+  设 $X$ 是一个以 $\leqslant$ 为序关系的偏序集，并且设 $x_0$
+  是 $X$ 的一个元素，那么存在 $X$ 的一个良序子集 $Y$ 使得
+  $x_0$ 为 $Y$ 的最小元素并且 $Y$ 没有严格上界.
+\end{lemma}
+
+  \noindent\textbf{证明\ }（一个自然的想法是，设 $Y = \{ x_0 \}$
+  ，然后不断向其添加它的严格上界，直至做出一个没有严格上界的良序子集.
+  \
+  然而这种构造本身用到了超限递归的思想，将使证明陷入循环论证.
+  必须从性质出发给出这个构造.）
+
+  用反证法. 设 $X$ 是偏序集，$x_0 \in X$. 假设 $X$ 的每个以
+  $x_0$ 为极小元的良序子集 $Y$ 都有严格上界.
+  根据选择公理，存在一个函数 $s$ 能为 $Y$
+  指定一个严格上界 $s (Y)$.
+
+  定义一类 $X$ 的子集为``好的集合''. 称 $X$ 的子集 $Y$
+  是好的，当且仅当：
+  \begin{enumerate}
+    \item $Y$是以 $x_0$ 为极小元的良序子集；
+    
+    \item $Y$ 满足：$对一切x \in Y \backslash \{ x_0 \}$，有 $x = s (\{
+    y \in Y : y < x \})$. 这一性质实际上说明 $Y$ 中的每个 $x$
+    都是以``严格上界''的身份``加入''到 $Y$ 中的. 
+  \end{enumerate}
+  我们将所有好的集合构成的集合记作 $\Omega$. 然后考虑
+  $Y_{\infty} = \bigcup \Omega$. 这是我们预想中以 $x_0$
+  为最小元的``最长''的良序子集. 这使得 $Y_{\infty}$
+  本身也是一个好的集合，$s (Y_{\infty}) $是其严格上界.
+  这样，我们就能构造出一个比 $Y_{\infty}$ 更大的好的集合.
+  $Y_{\infty} \in \Omega$. 因此 $s (Y_{\infty}) \in Y_{\infty}$. 但这与 $s
+  (Y_{\infty})$是严格上界矛盾.
+
+  要补全这个证明的细节，需要严格证明 $Y_{\infty}$ 是良序的.
+  分以下几点逐一验证：
+  \begin{enumerate}
+    \item 任取 $Y, Y' \in \Omega$. 那么 $Y \backslash Y'$
+    中的每一个元素都是 $Y$ 的严格上界.
+    
+    \item  $Y \backslash Y'$ 与 $Y' \backslash Y$
+    互为对方的严格上界，从而其中之一必为空集，即 $Y$ 与
+    $Y'$ 必有包含关系.
+    
+    \item 对任意的 $x, x' \in Y_{\infty}$ ，必有 $x \leqslant x'$ 或 $x'
+    \leqslant x$，从而 $Y_{\infty}$ 是全序的.
+    
+    \item 设 $A$ 是 $Y_{\infty}$ 的任意一个非空子集，存在 $Y \in
+    \Omega$ 使得 $A \cap Y$ 非空，则 $A \cap Y$
+    是良序的，其有极小元 $b$，它也是 $A$ 的极小元. 因此
+    $Y_{\infty}$ 是良序的.  \hspace*{\fill}$\Box$\medskip
+  \end{enumerate}
+
+  这个引理可以立即推出Zorn引理. 若 $X$
+  满足Zorn引理的条件，则 $X$ 的没有严格上界的良序子集 $Y$
+  有上界. 这个上界一定是 $X$
+  的极大元，否则比它大的元素就会是 $Y$ 的严格上界.
+\end{enumerate}
+
+\subsection{良序集的性质}
+\setcounter{thmsubsec}{1} 
+
+
+良序集的子集可以定义上确界与下确界.
+
+设 $X$ 是良序集. 对于 $x \in X$ ，可以定义 $x$ 的先导链 $I_x
+= \{ y \in X : y < x \}$.
+
+数学归纳法表达了 $\mathbb{N}$ 是良序集这一事实.
+现在知道了任意集合都可以做成良序集，因此基于任意集合（包括不可数集）的良序关系，都可以做归纳法，即超限归纳法：
+
+\begin{theorem}[超限归纳原理]
+  设 $X$ 是良序集. 如果 $A$ 是 $X$
+  的子集，满足当 $I_x \subset A$ 时必有 $x \in A$，那么 $A = X$.
+  \ 
+\end{theorem}
+
+\begin{note}
+  假设现在要证明一系列命题 $P (x)  (x \in X)$ 为真，其中 $X$
+  是任意一个良序的指标集.
+  根据超限归纳原理，可以分两步进行：
+
+    (1)~证明 $P (x_0)$ 为真，其中 $x_0$ 是 $X$ 的极小元.
+    
+    (2)~ 证明对于任意的 $x' \in I_x$，若 $P (x')$ 为真，则 $P
+    (x)$ 为真.
+
+\end{note}
+
+\begin{proposition}
+  设 $X$ 与 $Y$ 是良序集，那么要么 $X$ 与 $Y$ 序同构，要么
+  $X$ 与 $Y$ 中的一个先导链序同构，要么 $Y$ 与 $X$
+  中的一个先导链序同构.
+\end{proposition}
+
+\noindent\textbf{证明\ }设 $\mathcal{F}$ 是所有 $X$ 中先导链（或
+$X$ 本身）到 $X$ 中先导链（或
+$Y$本身）的序同构组成的集合.
+它关于映射的包含关系构成偏序集.
+根据Zorn引理，它有极大元 $f : A \rightarrow B$. 这里要么 $A =
+X$，要么 $B = Y$，否则 $f$ 可以通过为 $A$ 与 $B$
+各添加一个后继元素的方法使其``长大''.\hspace*{\fill}$\Box$\medskip
+
+\begin{note}
+  一个典型的Zorn引理的应用.
+\end{note}
+
+\begin{proposition}
+  存在不可数集合 $\Omega$ 满足：它的所有先导链 $I_x$
+  都是可数集. 这样的集合 $\Omega$
+  在序同构的意义下是唯一的.
+\end{proposition}
+
+\noindent\textbf{证明\ }$设$ $X$ 是不可数的良序集. 如果 $X$
+不满足命题中的性质，则“所有使得 $I_x $ 不可数的元素
+$x$”是 $X$ 的一个非空子集，则它有最小元 $x_0$. 此时 $\Omega
+= I_{x_0}$ 就是我们要的.
+
+设 $\Omega'$ 是另一个满足命题要求的不可数良序集. $\Omega$
+与 $\Omega'$
+不可能与对方的某个先导链序同构，因为它们都是不可数集，但先导链却是可数集.
+根据上一个命题，只能是 $\Omega$ 与 $\Omega'$
+序同构.\hspace*{\fill}$\Box$\medskip
+
+\begin{note}
+  $\Omega$ 可以认为是全体可数序数组成的集合.
+  若再为其加入一个新元素 $\omega_1$，且规定 $x < w_1$
+  对任意的 $x \in \Omega$ 成立. 则 $\Omega \cup \{ \omega_1 \}$又比
+  $\Omega$ 要“大”. $\omega_1$ 称为第一个不可数序数.
+  
+  为什么全体可数序数组成的集合会是不可数的？可以这样看待这个问题：假设全体可数序数组成的集合
+  $\Omega$ 是可数集，则 $\bigcup \Omega$
+  也是可数序数（因其是可数集的可数并），且 $\bigcup
+  \Omega$ 是 $\Omega$ 的上确界. 但是 $\Omega \cup \{ \omega_1 \}$ 比
+  $\Omega$ 更大却也可数，矛盾.
+\end{note}
+
+\subsection{度量空间}
+\setcounter{thmsubsec}{1}
+
+\begin{proposition}
+  设 $X$ 是度量空间，$E \subset X$，$x \in
+  X$，则以下命题等价：
+
+    (a)~  $x \in \overline{E}$
+    
+    (b)~对任意$r > 0$，$B (r, x) \cap E \neq \varnothing$
+    
+    (c)~ 存在 $E$ 中序列 $\{ x_n \}$收敛至 $x$. 
+
+\end{proposition}
+
+\begin{proposition}
+  完备度量空间的闭子集是完备的；度量空间的完备子集是闭的.
+\end{proposition}
+
+\begin{theorem}
+  设 $E$ 是度量空间 $X$ 的一个子集. 以下命题等价：
+  \begin{enumerate}
+    \item $E$ 完备且完全有界
+    
+    \item （Bolzano-Weierstrass引理，子列收敛原理）$E$
+    中任何序列都存在收敛子列.
+    
+    \item （Heine-Borel引理，拓扑紧性质）$E$
+    的任意开覆盖都存在有限子覆盖.
+  \end{enumerate}
+\end{theorem}

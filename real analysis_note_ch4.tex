@@ -1,0 +1,1362 @@
+\clearpage
+
+\section{泛函分析基础}
+
+\subsection{赋范线性空间}
+\setcounter{thmsubsec}{1}
+
+设$\mathcal{X}$是数域$K$上的线性空间，
+$K$是$\mathbb{R}$或$\mathcal{C}$.
+$\mathcal{X}$上的一个范数是指一个函数$\left\| \cdot \right\|: \mathcal{X} \to [0,\infty)$，
+满足：
+
+(1)(正定性)~$\left\| x \right\| \Leftrightarrow x=0$.
+
+(2)(齐次性)~$\left\| \lambda x \right\| = |\lambda| \left\| x \right\|$.
+
+(3)(三角不等式)~$\left\| x + y \right\| \leqslant \left\| x \right\| + \left\| y \right\|$.\vspace{1em}
+
+\begin{note}
+    不满足正定性的范数称为半范数.
+    我们常常会发现半范数和范数没有实质区别，
+\end{note}
+
+
+$\mathcal{X}$上的范数可以诱导出度量$\rho (x,y) = \left\| x - y\right\|$，
+从而也诱导出一个拓扑，
+称为范数拓扑.
+等价的范数诱导出等价的度量和范数拓扑.
+
+\begin{note}
+    相同维数的有限维线性空间总是线性同构且拓扑同胚（因为有限维空间上的范数总是等价）的.
+\end{note}
+
+完备的赋范线性空间称为Banach空间（完备性相对于范数诱导的度量而言）.
+关于完备性有一个重要定理，
+它将拓扑上的完备性概念与分析上的级数收敛联系起来，
+一定程度上说明了为什么Banach空间是常用的研究场所.
+
+\begin{theorem}
+    赋范线性空间$\mathcal{X}$完备当且仅当$\mathcal{X}$中每个绝对收敛的级数都收敛.
+\end{theorem}
+
+偌$\mathcal{X}$和$\mathcal{Y}$都是赋范线性空间，
+则$\mathcal{X} \times \mathcal{Y}$装备了乘积范数$\left\| (x,y) \right\| = \max (\left\| x \right\| , \left\| y \right\|)$之后
+也成为赋范线性空间.
+当然，在一些情况下，
+$\left\| x \right\| + \left\| y \right\|$或
+$\left( \left\| x \right\|^2 + \left\| y \right\|^2  \right)^{1/2}$与之等价，
+使用它们更加方便.
+
+取$\mathcal{X}$的线性子空间$\mathcal{M}$，
+可作商空间$\mathcal{X} / \mathcal{M}$.
+如果$\mathcal{M}$是真闭子空间，
+则可以诱导出商范数：
+\begin{align*}
+    \left\| x + \mathcal{M} \right\|
+    = \inf\limits_{y \in \mathcal{M}} \left\| x+y \right\|
+\end{align*}
+
+\begin{theorem}
+    设$\mathcal{X}$是赋范线性空间，
+    $\mathcal{M}$是$\mathcal{X}$的一个闭子空间.
+
+    (1)~$ \left\| x + \mathcal{M} \right\|
+    = \inf\limits_{y \in \mathcal{M}} \left\| x+y \right\|$
+    是$\mathcal{X} / \mathcal{M}$上的一个范数.
+
+    (2)(Riesz引理)~对任意的$\epsilon > 0$，
+    存在$x \in \mathcal{X}$，
+    使得$\left\| x \right\| = 1$
+    且$\left\| x + \mathcal{M}\right\| \geqslant 1 - \epsilon$.
+
+    (3)~$\mathcal{X} \to \mathcal{X} / \mathcal{M}$的投影映射$\pi (x) = x+ \mathcal{M}$
+    范数为$1$.
+
+    (4)~若$\mathcal{X}$完备，
+    则$\mathcal{X} / \mathcal{M}$完备.
+
+    (5)~商范数诱导的拓扑就是商拓扑.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+
+(1)~先证明这个映射是良定义的.
+设$x \sim x'$，
+即$x - x' \in \mathcal{M}$.
+则有：
+\begin{align*}
+    \left\| x' + \mathcal{M} \right\|
+    = \inf\limits_{y \in \mathcal{M}} \left\| x'+y \right\| 
+    = \inf\limits_{y \in \mathcal{M}} \left\| x'+ y + (x - x') \right\| 
+    = \inf\limits_{y \in \mathcal{M}} \left\| x+y \right\|
+    = \left\| x + \mathcal{M} \right\|
+\end{align*}
+
+然后验证范数的三个条件.
+
+(i)~正定性. $ \left\| 0 + \mathcal{M} \right\| 
+= \inf\limits_{y \in \mathcal{M}} \left\| y \right\| = 0$.
+另一方面，
+若$\left\| x + \mathcal{M} \right\| = \inf\limits_{y \in \mathcal{M}} \left\| x + y \right\| = 0$，
+则存在$\mathcal{M}$中的序列$\{ y_n \}$，
+使得$\lim\limits_{n \to \infty}\left\| x+y_n \right\| = 0$，
+即$y_n \to -x$.
+因为$\mathcal{M}$是闭子空间，
+$x \in \mathcal{M}$.
+
+(ii)~齐次性. 当$\lambda = 0$时显然.
+当$\lambda \ne 0$时：
+\begin{align*}
+    \left\|\lambda x + \mathcal{M} \right\| = \inf\limits_{y \in \mathcal{M}} \left\| \lambda x + y \right\| = \inf\limits_{y \in \mathcal{M}} \left\| \lambda x + \lambda y \right\| = 
+    |\lambda| \inf\limits_{y \in \mathcal{M}} \left\| x + y \right\| = |\lambda| \left\| x + \mathcal{M} \right\|
+\end{align*}
+
+(iii)~三角不等式.
+\begin{align*}
+    \left\| x_1 + x_2 + \mathcal{M} \right\| &= \inf\limits_{y_1 , y_2  \in \mathcal{M}} \left\| x_1 + x_2 + y_1 + y_2 \right\| \leqslant 
+    \inf\limits_{y_1 , y_2 \in \mathcal{M}} \left( \left\| x_1 + y_1  \right\| + \left\| x_2 + y_2 \right\| \right) \\
+    &= \inf\limits_{y_1 \in \mathcal{M}} \left\| x_1 + y_1 \right\| + \inf\limits_{y_2 \in \mathcal{M}} \left\| x_2 + y_2 \right\|
+    = \left\| x_1 + \mathcal{M} \right\| + \left\| x_2 + \mathcal{M} \right\|
+\end{align*}
+
+(2)~
+对于任意的$x_0 \ne \mathcal{M}$，
+由范数的定义（下确界），
+存在$y \in \mathcal{M}$，
+使得$\left\| x_0 - y \right\| \geqslant \dfrac{\left\| x_0 + \mathcal{M} \right\|}{1-\epsilon}$.
+取$x = \dfrac{x_0 - y}{\left\| x_0 - y \right\|}$，
+则$\left\| x \right\| = 1$，
+且：
+\begin{align*}
+    \left\| x + \mathcal{M}\right\|
+    = \frac{1}{\left\| x_0 + y \right\|}\inf\limits_{y' \in \mathcal{M}}\left\| x_0 -y - y' \right\|
+    = \frac{\left\| x_0 + \mathcal{M} \right\|}{\left\| x_0 + y\right\|}
+    \geqslant 1 - \epsilon
+\end{align*}
+
+(3)~一方面：
+\begin{align*}
+    \left\|\pi(x) \right\| = \left\| x + \mathcal{M} \right\| \leqslant \left\| x \right\|
+\end{align*}
+因此$\left\|  \pi \right\| \leqslant 1$.
+
+另一方面，
+对任意的$\epsilon > 0$，
+存在$x$使得$\left\| x \right\| = 1$，
+且$\left\| x + \mathcal{M} \right\| \geqslant 1 - \epsilon$.
+对于这样的$x$，
+$\left\| \pi (x) \right\| \geqslant 1 - \epsilon$.
+由$\epsilon$的任意性，
+$\sup\limits_{x} \left\| \pi (x) \right\| 1$.
+因此$\left\| \pi \right\| \geqslant 1$.
+
+综上，$\left\| \pi \right\| = 1$.
+\vspace{1em}
+
+(4)~只需证商空间中绝对收敛的级数一定收敛.
+设$\mathcal{X} / \mathcal{M}$中的级数$\sum_{n=1}^{\infty} \left\| x_n + \mathcal{M} \right\|$收敛.
+对每个$n$，
+都存在$y_n \in \mathcal{M}$，
+使得$\left\| x_n + \mathcal{M} \right\| \geqslant \left\| x_n + y_n \right\| - 2^{-n}$.
+从而级数$\sum_{n=1}^{\infty} \left\| x_n + y_n \right\|$收敛.
+因为这是Banach空间$\mathcal{X}$中的级数，
+所以取掉范数之后的级数$\sum_{n=1}^{\infty} (x_n + y_n)$也收敛，
+设它等于$X$.
+则$\sum_{n=1}^{\infty}(x_n + \mathcal{M}) = \sum_{n=1}^{\infty} (x_n + y_n + M) = X + \mathcal{M}$.
+\proofqed
+\vspace{1em}
+
+(5)~只需证$\mathcal{X} / \mathcal{M}$中的开球在$\pi$下的原像是开集：
+$x \in \pi^{-1} \{ x + \mathcal{M}: \left\| x - x_0 + \mathcal{M} \right\| < r \}$
+$\Leftrightarrow \inf\limits_{y \in \mathcal{M}} \left\| x - x_0 - y \right\| < r$
+$\Leftrightarrow $存在$y \in \mathcal{M}$，使得$\left\| x - x_0 - y \right\| < r$.
+\proofqed
+
+
+\begin{note}
+    在无穷维空间中，
+    真子空间一定不是开的，
+    但不一定是闭的.
+    例如全体$[a,b]$上的多项式函数$P([a,b])$
+    是连续函数空间$C([a,b])$的一个稠密的真子空间，
+    但不是闭的.
+    在商范数的定义中，
+    闭子空间的条件是必要的，
+\end{note}
+
+\begin{proposition}
+    设$\left\| \cdot \right\|$是线性空间$\mathcal{X}$上的一个半范数，
+    $\mathcal{M} = \{ x : \left\| x \right\| = 0\}$.
+    则$\mathcal{M}$是一个子空间，
+    且映射$x + \mathcal{M} \mapsto \left\| x \right\|$是$\mathcal{X} / \mathcal{M}$上的范数.
+\end{proposition}
+
+\noindent\textbf{证明\ }
+先证$\mathcal{M}$是子空间.
+设$x , y \in \mathcal{M}$，
+则$\left\| x  + y\right\|\leqslant \left\|x\right\| + \left\|y\right\| = 0$，
+从而$\left\| x + y \right\| = 0$，
+即$ x + y \in \mathcal{M}$.
+$\left\| kx \right\| = k\left\| x \right\| = 0$，
+因此$kx \in \mathcal{M}$.
+
+任取$x \sim x'$，
+即$\left\| x - x' \right\| = 0$.
+则$\left\|x \right\| = \left\| x \right\| - \left\| x - x' \right\| \leqslant \left\| x' \right\| \leqslant \left\| x \right\| + \left\| x - x' \right\| = \left\| x \right\|$.
+因此$\left\| x' \right\| = \left\| x \right\|$，
+映射是良定义的.
+然后验证范数的三个条件.
+
+(i)正定性. 
+显然$\left\| 0 + \mathcal{M} \right\| = 0$.
+反之，若$\left\|x + \mathcal{M}\right\| = 0$，
+则只要$x' \sim x$，
+就有$x' = 0$，
+即$x' + \mathcal{M} = \mathcal{M}$.
+
+(ii)齐次性. 
+由$\mathcal{X}$上范数的齐次性立即得到.
+
+(iii)三角不等式.
+由$\mathcal{X}$上范数的三角不等式立即得到.
+\proofqed
+
+\begin{note}
+    范数的性质比半范数更好.
+    但是该定理提醒我们，
+    如果在一个空间上只定义出了半范数，
+    那么不是定义方法本身的问题，
+    而是把空间里的元素区分得太细，
+    只需模掉一个等价关系从而忽略不重要的差异即可.
+    例如，
+    我们把$L^1$空间中的元素定义成几乎处处相等意义下的等价类，
+    而不是可积函数本身.
+    用后者定义的$L^1$范数只是半范数.
+\end{note}
+
+我们可以把之前的积分理论从复值函数推广到取值在可分Banach空间中的函数.
+设$(X,M,\mu)$是测度空间，
+$\mathcal{Y}$是可分Banach空间，
+$L_{\mathcal{Y}}$表示$X \to \mathcal{Y}$的$(\mathcal{M} , \mathcal{B}_{\mathcal{Y}})$可测函数空间.
+$F_{\mathcal{Y}}$表示全体$X \to \mathcal{Y}$的简单函数$f(x) = \sum_{j=1}^{n} \chi_{E_j}(x) y_j$，
+其中$y_j \in \mathcal{Y}$，$E_j \in \mathcal{M}$，
+$\mu(E_j) < \infty$.
+
+注意到$x \mapsto \left\| f(x) \right\|$是$(\mathcal{M}, \mathcal{B}_{\mathcal{R}})$可测函数，
+定义$\left\| f \right\|_1 = \int \left\| f(x) \right\|~\mathrm{d} \mu(x)$.
+定义$L_{\mathcal{Y}}^1 = \{ f \in L_{\mathcal{Y}} : \left\| f \right\|_1 < \infty \}$，
+即$X \to \mathcal{Y}$的可积函数空间.
+
+容易证明$L_{\mathcal{Y}}$是一个线性空间，
+$F_{\mathcal{Y}}$和$L_{\mathcal{Y}}^1$是它的线性子空间.
+$\left\| \cdot \right\|_1$是$L_{\mathcal{Y}}^1$上的一个半范数.
+因为：
+
+(i)~当$f=0$时，$\left\| f \right\|_1 = 0$.
+
+(ii)~对于$f \in L_{\mathcal{Y}}^1$和$k \in \mathcal{Y}$，$\left\| kf \right\|_1 = \int \left\| kf(x) \right\| \mathrm{d}\mu(x)
+= k \int \left\| f(x) \right\| \mathrm{d}\mu(x) = k \left\| x \right\|_1 $
+
+(iii)~对于$f,g \in L_{\mathcal{Y}}^1$：
+\begin{align*}
+    \left\| f + g \right\|_1 
+    = \int \left\| f(x) + g(x) \right\|~ \mathrm{d}\mu(x)
+    \leqslant \int \left\| f(x) \right\| + \left\| g(x) \right\|~ \mathrm{d}\mu(x)
+    = \left\| f \right\|_1 + \left\| g \right\|_1
+\end{align*}
+
+因为$\left\| f - g\right\|_1 = 0$当且仅当$f = g,a.e.$
+所以，
+只要把$L_{\mathcal{Y}}^1$的元素视为几乎处处相等的等价类，
+$\left\| \cdot \right\|_1$就是范数了.
+
+\begin{proposition}
+    设$\{ y_n \}_{n=1}^{\infty}$是$\mathcal{Y}$中的一个稠密子集.
+    任给$\epsilon > 0$，
+    设$B_{n}^{\epsilon} = \{ y \in \mathcal{Y} : \left\| y - y_n \right\| < \epsilon \left\| y_n \right\|\}$.
+    则$\bigcup_{n=1}^{\infty} B_{n}^{\epsilon} \supset \mathcal{Y} \backslash \{ 0 \}$.
+\end{proposition}
+
+\noindent\textbf{证明\ }
+任取$y \in \mathcal{Y} \backslash \{ 0 \}$.
+存在$\{ y_n \}$中的一个序列$\{ y_{n_j}\}$，
+使得$y_{n_j} \to y$，
+即$\left\| y - y_{n_j} \right\| = d_j$可以任意小.
+利用三角不等式，
+只需要$d_j < \epsilon (\left\| y \right\| - d_j)$，
+就能使$d_j < \epsilon \left\| y_{n_j} \right\|$，
+从而$y \in B_{n_j}^{\epsilon}$.
+因为$\left\| y \right\| > 0$，
+$d_j$只要充分小就能适合这个不等式.
+\proofqed
+
+仿照第二章中建立积分理论的思路.
+对于任意可积函数$f \in L_{\mathcal{Y}}^1$，
+尝试找一列简单函数$\{ h_n \} \subset F_{\mathcal{Y}}$，
+使得$h_n \xrightarrow{a.e.} f$，
+$\left\| h_n - f\right\|_1 \to 0$.
+
+刚才的命题提示了构造方法.
+设$A_{nj} = B_{n}^{1/j} \backslash \bigcup_{j=1}^{n-1} B_m^{1/j}$.
+这样，
+对于任意大的$j$，
+为每个$y_n$都指定了一个$A_{nj}$，
+使得其中的元素满足$\left\| y - y_n \right\| < \left\| y_n \right\|/j$，
+且构成$\mathcal{Y}$的一个划分.
+设$E_{nj} = f^{-1}(A_{nj})$，
+并考虑$g_j(x) = \sum_{n=1}^{\infty} y_n \chi_{E_{nj}}(x)$（注意这本身不是简单函数），
+则有$\left\| f(x) - g_j(x) \right\| \leqslant \left\| g_j(x) \right\| / j$.
+因此：
+\begin{align*}
+    \left\| f - g_j  \right\|_1 = 
+    \int \left\| f(x) -g_j(x) \right\| ~\mathrm{d}\mu(x)
+    \leqslant \frac{1}{j} \int \left\| g_j(x) \right\| ~\mathrm{d}\mu(x)
+\end{align*}
+
+因为$\int \left\| f(x) \right\|~\mathrm{d}\mu(x) < \infty$，
+由这个不等式可知$\int \left\| g_j(x) \right\|~\mathrm{d}\mu(x) < \infty$，
+且$\int \left\| g_j(x) \right\|~\mathrm{d}\mu(x) < 2 \int \left\| f(x) \right\|~\mathrm{d}\mu(x) ， (j > 2)$.
+从而当$j$任意大时，
+$\left\| f -g_j \right\|_1$任意小，
+即$g_j \xrightarrow{L_{\mathcal{Y}}^1} f$.
+此时$\left\| f(x) - g_j(x) \right\|$作为$X \to \mathbb{R}$的函数几乎处处为$0$，
+由范数的连续性得$g_j \xrightarrow{a.e.} f$.
+
+为了构造简单函数列，
+还需确认$E_{nj}$是$\mu$有限测度的：
+\begin{align*}
+    \mu (E_{nj}) 
+    = \int \left\|\chi_{E_{nj}}\right\| ~\mathrm{d}\mu(x)
+    = \int_{E_{nj}} \left|\frac{1}{y_n}\right| \left\| g_j(x)\right\| ~\mathrm{d}\mu (x)
+    \leqslant  \left|\frac{1}{y_n}\right| \int_{E_{nj}} \left\| f(x) \right\| ~\mathrm{d}\mu(x) < \infty
+\end{align*}
+
+对于任意的$j$，
+存在$N_j$，
+使得$\int_{X \backslash \bigcup_{n=1}^{N_j} E_{nj}} \left\| g_j \right\| \mathrm{d}\mu(x) < 1/j$.
+对$g_j$做截断构造简单函数列：
+\begin{align*}
+    h_j = \sum_{n=1}^{N_j} y_n \chi_{E_{nj}}(x)
+\end{align*}
+则$\left\| g_j - h_j \right\|_1 = \int \left\| g_j - h_j \right\| ~\mathrm{d}\mu(x) 
+< 1/j \to 0$，
+从而$\left\| f - h_j \right\|_1 \leqslant \left\| f - g_j  \right\|_1 + \left\| g_j - h_j \right\|_1 \to 0$.
+这推出$h_j \xrightarrow{a.e.} f$.
+
+\begin{proposition}[可分Banach值积分]
+    存在唯一的线性映射$\int : L_{\mathcal{Y} }^1\to \mathcal{Y}$
+    使得$\int y \chi_{E} = \mu(E)y$对一切$y \in \mathcal{Y}$和$\mu$有限测度集$E$成立，
+    且$\left\| \int f \right\| \leqslant \left\| f \right\|_1$.
+\end{proposition}
+\noindent\textbf{证明\ }
+容易写出$\int$在$F_{\mathcal{Y}}$上的表达式.
+任取$h(x) = \sum_{n=1}^{N} y_n \chi_{E_{n}}$，
+并让$\{E_n\}$两两无交.
+则：
+\begin{align*}
+    \int h = \int \sum_{n=1}^{N} y_n \chi_{E_{n}}
+    = \sum_{n=1}^{N}y_n \mu(E_n)
+\end{align*}
+
+容易验证这是线性映射，且：
+\begin{align*}
+    \left\| \int h  \right\|
+    = \left\| \sum_{n=1}^{N}y_n \mu(E_n) \right\|
+    \leqslant \sum_{n=1}^{N} \left\|y_n \mu(E_n)\right\|
+    = \int \left\| h(x) \right\| ~\mathrm{d}\mu
+    = \left\| h \right\|_1
+\end{align*}
+
+对任意$f \in L_{\mathcal{Y}}^1$，
+取$\{ h_j \} \subset F_{\mathcal{Y}}$，
+使得$\left\| h_j - f \right\| \to 0$.
+当正整数$r,s \to 0$时，
+有：
+\begin{align*}
+    \left\| \int h_r - \int h_s \right\|
+    \leqslant \left\| h_r - h_s \right\|_1 \to 0
+\end{align*}
+
+故$\left\{ \int h_j \right\}$是Cauchy列.
+因为$\mathcal{Y}$完备，
+该序列存在极限.
+于是我们给出$\int$在$L_{\mathcal{Y}}^1$上的定义
+$\int f = \lim\limits_{j \to \infty} \int h_j$.
+首先证明这是一个良定义，
+即$\int f$与逼近它的简单函数列无关.
+假设$F_{\mathcal{Y}}$中有两个简单函数列$\{h_j\},\{g_j\}$，
+满足$\left\| h_j - f \right\|_1 \to 0, 
+\left\| g_j - f \right\|_1 \to 0$.
+则：
+\begin{align*}
+    \left\|\lim\limits_{j \to \infty} \int h_j - 
+    \lim\limits_{j \to \infty} \int g_j \right\|
+    & = \lim\limits_{j \to \infty} \left\|\int h_j - \int g_j\right\|  \\
+    &\leqslant \lim\limits_{j \to \infty} \left\| h_j - g_j \right\|_1 
+    \leqslant \lim\limits_{j \to \infty} \left\| h_j - f \right\| + \left\| g_j - f \right\|
+    = 0
+\end{align*}
+
+因此$\lim\limits_{j \to \infty} \int h_j = \lim\limits_{j \to \infty} \int g_j$.
+容易验证这是线性映射，
+满足$\int (y \chi_E) = y\mu(E)$，
+且：
+\begin{align*}
+    \left\| \int f \right\|
+    = \lim\limits_{j \to 0} \left\| \int h_j \right\|
+    \leqslant \lim\limits_{j \to \infty} \left\| h_j \right\|_1 
+    = \left\| \lim\limits_{j \to \infty} h_j \right\|_1 
+    = \left\| f \right\|_1
+\end{align*}
+\proofqed
+
+\begin{theorem}[控制收敛定理]
+    设$\{ f_n \}$是$L_{\mathcal{Y}}^1$中的函数列，
+    满足$f_n \xrightarrow{a.e.} f$，
+    并存在$g \in L^1$使得$\left\| f_n(x) \right\| \leqslant g(x)$对一切$n$和几乎所有的$x$成立，
+    则$\int f_n \to \int f$.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+因为$\left\| f_n - f \right\| \leqslant \left\| f_n \right\| + \left\| f \right\| \leqslant 2g$，
+根据$l^1$上的控制收敛定理，
+有：
+\begin{align*}
+    \lim\limits_{n \to \infty}\int \left\| f_n - f\right\| ~\mathrm{d}\mu = 0
+\end{align*}
+
+因此：
+\begin{align*}
+    \left\| \int f - \int f_n \right\|
+    \leqslant \left\| f - f_n \right\|_1 \to 0
+\end{align*}
+即$\int f_n \to \int f$.
+\proofqed
+
+\begin{theorem}
+    设$\mathcal{Z}$是可分Banach空间，$T \in L(\mathcal{Y} , \mathcal{Z})$，
+    $f \in L_{\mathcal{Y}}^1$，
+    则$T \circ f \in L_{\mathcal{Z}}^1$
+    且$\int T \circ f = T(\int f)$.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+因为$T$连续，
+$T \circ f$是可测函数.
+因为$\left\| T \circ f(x) \right\|\leqslant \left\| T \right\| \left\| f(x) \right\|$，
+所以：
+\begin{align*}
+    \left\| T \circ f \right\|_1 
+    = \int \left\| T \circ f(x) \right\|~\mathrm{\mu}(x)
+    \leqslant \int \left\| T\right\| \left\| f(x) \right\|~\mathrm{\mu}(x)
+    = \left\| T \right\| \left\| f \right\|_1 < \infty
+\end{align*}
+
+即$T \circ f \in L_{\mathcal{Z}}^1$.
+对于线性算子与积分的交换性，
+容易先对简单函数的情形进行验证，
+然后利用有界算子的连续性推广到任意$f \in L_{\mathcal{Y}}^1$.\proofqed
+
+
+\subsection{线性泛函}
+\setcounter{thmsubsec}{1}
+
+先复习线性算子的知识.
+
+\begin{proposition}
+    设$\mathcal{X}$和$\mathcal{Y}$是赋范线性空间，
+    $T : \mathcal{X} \to \mathcal{Y}$是线性算子，
+    则下列命题等价：
+
+    (1)~$T$连续.
+
+    (2)~$T$在$0$处连续.
+
+    (3)~$T$有界.
+\end{proposition}
+
+\noindent\textbf{证明\ }
+由线性关系，
+$(1) \Leftrightarrow (2)$显然.
+接下来证$(2) \Leftrightarrow (3)$.
+
+设$T$在$0$处连续，
+即$\lim\limits_{x \to 0} \left\| T(x) \right\| = 0$.
+则存在$r > 0$，
+使得当$\left\| x \right\| \leqslant r$时，
+$\left\| T(x) \right\| < 1$.
+对任意的$x \in \mathcal{X} \backslash \{ 0 \}$，
+记$x_0 = \dfrac{rx}{\left\| x \right\|}$，
+则$\left\| x_0 \right\| = r$.
+此时有：
+\begin{align*}
+    \frac{\left\|T(x)\right\|}{\left\| x \right\|}
+    = \frac{\left\| T(x_0) \right\|}{r} < \frac{1}{r}
+\end{align*}
+
+即$T$是有界线性算子.
+
+反过来，
+设$T$是有界线性算子，
+即存在$C > 0$，
+使得$\left\| T(x) \right\| \leqslant C \left\|x\right\|$.
+这实际上给出了Lipschitz连续的条件.
+若$x \to 0$，
+则$\left\| T(x) \right\|\leqslant C \left\|x \right\| \to 0$.
+因此$T$在$0$处连续.
+\proofqed
+
+\begin{note}
+    定义在有限维线性空间上的线性算子必定连续且有界，
+    但在无限维空间上则不一定.
+    而且，
+    对于有界的可逆线性算子，
+    其逆不一定有界.
+    因此，
+    若要建立两个无限维线性空间之间线性同构且拓扑同胚的关系，
+    不仅需要它们之间存在可逆线性算子（保证线性同构），
+    还需要它和它的逆都是有界的.
+\end{note}
+
+用$\mathcal{L}(\mathcal{X} , \mathcal{Y})$表示$\mathcal{X} \to \mathcal{Y}$的有界线性算子空间.
+装备算子范数，
+使其成为赋范线性空间.
+
+\begin{proposition}
+    若$\mathcal{Y}$完备，
+    则$\mathcal{L}(\mathcal{X} , \mathcal{Y})$完备.
+\end{proposition}
+\noindent\textbf{证明\ }
+设$\{ T_n \}$是$\mathcal{L}(\mathcal{X}, \mathcal{Y})$
+中的Cauchy列，
+则对任意$x \in \mathcal{X}$，
+$\{ T_n (x)\}$是$\mathcal{Y}$中的Cauchy列.
+因为$\mathcal{Y}$是Banach空间，
+$\{T_n(x)\}$收敛.
+
+现在定义一个映射$T: x \mapsto \lim\limits_{n \to \infty}T_n(x)$.
+它是一个线性算子：
+对任意的$x,y \in \mathcal{X}$和$k \in K$，
+$T(x+y) = \lim\limits_{n \to \infty} T_n(x+y) = \lim\limits_{n \to \infty} T_n(x) + \lim\limits_{n \to \infty} T_n (y) = T(x) + T(y)$，
+$T(kx) =  \lim\limits_{n \to \infty} T_n(kx) =  k \lim\limits_{n \to \infty} T_n(x) = kT(x)$.
+
+接下来证明$T$是有界线性算子.
+对任意的$x \ne 0$，
+当$m,n\to 0$时，
+因为$T_m(x) - T_n(x) \to 0$，
+所以$\dfrac{\left\| T_m(x) - T_n(x) \right\|}{\left\|x\right\|} \to 0$，
+即$\left\| T_m - T-n \right\| \to 0$，
+从而$\left\| T_m \right\| - \left\| T_n \right\| \to 0$.
+因此$\left\| T_n \right\|$是$\mathbb{R}$中的Cauchy列，
+极限存在，
+且有上界$M$.
+再由范数的连续性，
+$\left\| T(x) \right\| = \lim\limits_{n \to \infty} \left\| T_n(x) \right\| \leqslant M\left\|x\right\| $.
+故$T$是有界线性算子.
+
+最后再证明$T_n$按范数收敛到$T$.
+因为$\{ T_n(x) \}$是$\mathcal{Y}$中的Cauchy列，
+对任意的$x \in \mathcal{X}$
+和$\epsilon > 0$，
+存在$m,n$，
+使得$\left\| T_m(x) - T_n(x) \right\| < \epsilon \left\| x \right\|$.
+不等式两侧对$n$取极限，
+就有$\left\| T_m(x) - T(x) \right\| < \epsilon \left\| x \right\|$.
+由算子范数的定义及$\epsilon$的任意性，
+$\left\| T_m - T \right\| \to 0$.
+（这进一步表明$\left\|T \right\| = \lim\limits_{n \to \infty} \left\| T_n \right\|$）
+
+\proofqed
+
+
+\begin{note}
+    对于范数，这里已经出现了两种收敛方式：
+    点态收敛和按（算子）范数收敛.
+    按范数收敛可以称为一致收敛.
+    二者的关联体现在：
+    按算子范数收敛等价于在单位球面上的一致收敛.
+    后者无非是指$\sup\limits_{x} \left\| T_n(x) - T(x) \right\| \to 0$.
+    再注意到算子范数定义中的表达式$\dfrac{\left\|T(x)\right\|}{\left\|x\right\|}$
+    的取值与$x$的范数无关，
+    因此它就等价于按算子范数收敛$\left\| T_n - T \right\| \to 0$.
+    一致收敛一定是点态收敛，但点态收敛不一定是一致收敛，
+    这关系与数学分析中是相同的.
+\end{note}
+
+\begin{corollary}
+    $\mathcal{X}$的对偶空间（即$\mathcal{L(\mathcal{X},K)}$， 记作$\mathcal{X}^*$）是装备算子范数的Banach空间.
+\end{corollary}
+
+在本节中我们主要讨论线性泛函，
+这包括实线性泛函和复线性泛函.
+二者相比较，
+复线性泛函无非是两个实线性泛函（实部和虚部）线性组合起来的，
+但因为线性关系，
+实部和虚部总存在一定的联系，
+只要确定了实部就确定了整个复线性泛函.
+这一关系体现为下面的命题：
+
+\begin{proposition}
+    设$\mathcal{X}$是复线性空间.
+    如果$f$是$\mathcal{X}$上的复线性泛函，
+    $u = \mathrm{Re}f$，
+    则$u$是$\mathcal{X}$上的实线性泛函，
+    且$f(x) = u(x) - iu(ix)$.
+    反之，
+    若$u$是$\mathcal{X}$上的实线性泛函，
+    $f:\mathcal{X} \to \mathcal{C}$的表达式为
+    $f(x) = u(x) - iu(ix)$，
+    则$f$是$\mathcal{X}$上的复线性泛函.
+    若$\mathcal{X}$是赋范线性空间，
+    则$\left\| u \right\| = f$.
+\end{proposition}
+
+下面的定理表明，
+在线性空间$\mathcal{X}$上总是存在“足够多”的线性泛函.
+设$\mathcal{X}$是实线性空间，
+映射$p:\mathcal{X} \to \mathbb{R}$次线性泛函，
+如果它满足次可加性$p(x+y) \leqslant p(x) + p(y)$
+和正齐次性$P(\lambda x) = \lambda P(x), \lambda \geqslant 0$.
+
+\begin{note}
+    设$C$是线性空间$\mathcal{X}$上一个包含$0$的凸子集.
+    在$\mathcal{X}$上定义一个与$C$相关联的函数（取值在$[0,\infty]$上）：
+    \begin{align*}
+        P(x) = \inf \left\{ \lambda > 0 : x \in \lambda C \right\}
+    \end{align*}
+    称函数$P$为$C$的Minkowski泛函.
+    它具有次可加性与正齐次性，
+    因此是次线性泛函.
+    从几何上，
+    实线性泛函可看成$\mathcal{X} \times \mathbb{R}$中的超平面，
+    则次线性泛函可看成锥面，
+    其水平截面是凸集.
+\end{note}
+
+
+\begin{theorem}[实的Hahn-Banach定理]
+    设$\mathcal{X}$是实线性空间，
+    $p$是$\mathcal{X}$上的次线性泛函，
+    $\mathcal{M}$是$\mathcal{X}$的子空间，
+    $f$是定义在$\mathcal{M}$上的线性泛函，
+    满足对一切$x \in \mathcal{M}$，
+    都有$f(x) \leqslant p(x)$.
+    那么存在$\mathcal{X}$上的一个线性泛函$F$，
+    使得对一切的$x \in \mathcal{X}$，
+    $F(x) \leqslant p(x)$，
+    $F | \mathcal{M} = f$.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+先尝试把$f$延拓一个维度，
+即：对于$x \in \mathcal{X} \backslash \mathcal{M}$，
+把$f$延拓为$\mathcal{M} + \mathbb{R}x$上的线性泛函$F$，
+满足$F(y) \leqslant p(y)$.
+为此，只需确定$f$在$x$处的取值$f(x) = \alpha$.
+这样，对任意的$t \in \mathbb{R}$和$y \in \mathcal{M}$，
+定义$f(y + tx) = F(y) + t\alpha$，
+就能满足$F|\mathcal{M} = f $.
+现要求$F(y+tx) \leqslant p(y+tx)$，
+即：
+\begin{align*}
+    \begin{cases}
+        \alpha \leqslant \dfrac{p(y+tx) - F(y)}{t}, \quad \forall t > 0, y \in \mathcal{M} \\[4pt]
+        \alpha \geqslant \dfrac{p(y+tx) - F(y)}{t}, \quad \forall t < 0, y \in \mathcal{M}
+    \end{cases}
+\end{align*}
+
+将第二式中的$t$改为$-t$，
+并用上下确界的方式表达不等式：
+\begin{align*}
+    \sup\limits_{t>0,y \in \mathcal{M}} \dfrac{F(y) - p(y-tx)}{t} 
+    \leqslant \alpha 
+    \leqslant \inf \limits_{t>0,y \in \mathcal{M}} \dfrac{p(y+tx) - F(y)}{t}
+\end{align*}
+
+因为$f$和$p$都具有正齐次性，
+用$y/t$替换$y$，
+不等式改写为：
+\begin{align*}
+    \sup\limits_{t>0,y \in \mathcal{M}} (F(y) - p(y-x))
+    &\leqslant \alpha 
+    \leqslant \inf \limits_{t>0,y \in \mathcal{M}} (p(y+x) - F(y)) \\
+    \Leftrightarrow ~~ 
+    \sup\limits_{y \in \mathcal{M}} (F(y) - p(y-x))
+    &\leqslant \alpha 
+    \leqslant \inf \limits_{y \in \mathcal{M}} (p(y+x) - F(y))
+\end{align*}
+
+要证明存在适合这一不等式的$\alpha$，
+即：
+\begin{align*}
+    &\sup\limits_{y \in \mathcal{M}} (F(y) - p(y-x))
+    \leqslant \inf \limits_{y \in \mathcal{M}} (p(y+x) - F(y)) \\
+    \Leftrightarrow ~~  &F(y_1) - p(y_1-x)
+    \leqslant p(y_2+x) - F(y_2),\quad \forall y_1 , y_2 \in \mathcal{M} \\
+    \Leftrightarrow ~~   &F(y_1) + (y_2) 
+    \leqslant p(y_2+x) + p(y_1 - x),\quad \forall y_1 , y_2 \in \mathcal{M}
+\end{align*}
+
+这当然是对的，因为：
+\begin{align*}
+    p(y_2+x) + p(y_1 - x) \geqslant p(y_1 + y_2) \geqslant f(y_1 + y_2) = F(y_1) + F(y_2)
+\end{align*}
+
+因此存在符合要求的$\alpha$，
+也就说明对于任意真子空间$\mathcal{M}$上符合要求的线性泛函$f$，
+总存在符合要求的高一维的延拓.
+
+考虑所有$f$到子空间$\mathcal{N} \supset \mathcal{M}$的延拓组成的线性泛函族$\mathcal{F}$.
+它关于映射的包含关系构成偏序集.
+对于它的任一全序子集，
+其全部元素的并是它的上界.
+根据Zorn引理，
+$\mathcal{F}$有极大元.
+这个极大元的定义域必定是$\mathcal{X}$，
+否则可以再将其延拓一个维度，
+得到更大的线性泛函.
+因此存在$\mathcal{X}$上的线性泛函$F$，
+使其为$f$的延拓，
+且满足$p \leqslant F$.
+\proofqed
+
+\begin{note}
+    如果$\mathcal{X}$是赋范线性空间，
+    则一定存在保持算子范数不变的延拓.
+    只需取$p(x) = \left\| f \right\| \left\| x \right\|$即可证明.
+\end{note}
+
+若$p$是半范数，
+则$f \leqslant p$等价于$|f| \leqslant p$.
+此时定理能推广为复线性泛函.
+
+\begin{note}
+    在复线性空间$\mathcal{X}$上，
+    若$C$是均衡吸收凸集，
+    则$C$的Minkowski泛函是半范数.
+\end{note}
+
+\begin{theorem}[复的Hahn-Banach定理]
+    设$\mathcal{X}$是复线性空间，
+    $p$是$\mathcal{X}$上的半范数，
+    $\mathcal{M}$是$\mathcal{X}$的子空间，
+    $f$是定义在$\mathcal{M}$上的复线性泛函，
+    满足对一切$x \in \mathcal{M}$，
+    都有$|f(x)| \leqslant p(x)$.
+    那么存在$\mathcal{X}$上的一个复线性泛函$F$，
+    使得对一切的$x \in \mathcal{X}$，
+    $|F(x)| \leqslant p(x)$，
+    $F | \mathcal{M} = f$.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+设$u = \mathrm{Re}f$.
+根据实的Hahn-Banach定理，
+存在实线性泛函$U$是$u$在$\mathcal{X}$上的延拓，
+满足$|U(x)| \leqslant p(x)$.
+设复线性泛函$F(x) = U(x) - iU(ix)$，
+则$F$是$f$在$\mathcal{X}$上的延拓.
+设$\alpha = \overline{\mathrm{sgn}F(x)}$，
+则有$|F(x)| = \alpha F(x) = F(\alpha x) = U(\alpha x) \leqslant p(\alpha x) = p(x)$. 
+\proofqed
+
+\begin{theorem}
+    设$\mathcal{X}$是赋范线性空间.
+
+    (1)~设$\mathcal{M}$是闭子空间，
+    $x \in \mathcal{X} / \mathcal{M}$，
+    存在$f \in \mathcal{X}^*$，
+    使得$f(x) \ne 0$，
+    $f|\mathcal{M} = 0$.
+    事实上，可以取$f$满足
+    $f(x) = \left\| x + \mathcal{M}\right\|$
+    和$\left\| f \right\| = 1$.
+
+    (2)~设$x \ne 0 \in \mathcal{X}$，
+    存在$f \in \mathcal{X}^*$，
+    使得$\left\|f\right\| = 1$，
+    $f(x) = \left\| x \right\|$.
+
+    (3)~$\mathcal{X}$中的点一定能被有界线性泛函区分.
+
+    (4)~对于$x \in \mathcal{X}$，
+    定义$\hat{x}: \mathcal{X}^* \to \mathbb{C}$为$\hat{x}(f) = f(x)$.
+    则映射$x \mapsto \hat{x}$是$\mathcal{X} \to \mathcal{X}^{**}$的线性等距嵌入映射.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+
+(1)~定理中的取法定义了一个$f$在$\mathcal{M} + x\mathbb{C}$上的延拓$F$，
+即$F(y+\lambda x) = \lambda \left\| x + \mathcal{M} \right\|~(y \in \mathcal{M})$.
+$\mathcal{X}$上的范数（也是半范数）就满足$F(y+\lambda x) \leqslant \left\| y + \lambda x \right\|$.
+计算$F$的算子范数：
+\begin{align*}
+    \left\| F \right\|
+    = \sup_{y \in \mathcal{M}, \lambda \in \mathbb{C}} \frac{\left\| F(y + \lambda x) \right\|}{\left\| y + \lambda x \right\|}
+    = \sup_{y \in \mathcal{M}, \lambda \in \mathbb{C}} \frac{|\lambda| \left\| x + \mathcal{M} \right\|}{\left\| y + \lambda x \right\|}
+    = \sup_{\lambda \in \mathbb{C}} \frac{|\lambda| \left\| x + \mathcal{M} \right\|}{\left\| \lambda x + \mathcal{M} \right\|}
+    = 1
+\end{align*}
+
+根据Hahn-Banach定理，
+存在$F$在$\mathcal{X}$上的延拓$g$，
+满足$\left\| g \right\| =1$.
+
+(2)~在$(1)$中取$\mathcal{M} = \{0 \}$.
+
+(3)~根据(2)，若$x \ne y \in \mathcal{X}$，
+则存在$f \in \mathcal{X}^*$，
+使得$f(x-y) \ne 0$，
+即$f(x) \ne f(y)$.
+
+(4)~容易验证$\hat{x}$是$\mathcal{X}^*$上的线性泛函，
+因此$x \mapsto \hat{x}$是线性映射.
+另外，
+$\left\| \hat{x}(f) \right\| = |f(x)| \leqslant \left\|f\right\| \left\|x\right\|$，
+因此$\left\| \hat{x} \right\| \leqslant \left\|x\right\|$.
+另一方面，
+根据$(2)$，
+存在$f \in \mathcal{X}^*$，
+使得$\hat{x}(f) = f(x) = \left\|x\right\|$，
+因此$\left\|\hat{x} \right\| \geqslant \left\| x \right\|$.
+综上，
+$\left\| \hat{x} \right\| = \left\| x \right\|$.
+\proofqed
+
+双对偶空间$\mathcal{X}^{**}$一定是完备空间，
+但$\hat{\mathcal{X}} = \{ \hat{x}: x \in \mathcal{X} \}$经常不是.
+我们可以取$\hat{\mathcal{X}}$在$\mathcal{X}^{**}$中的闭包，
+从而做成$\hat{\mathcal{X}}$的完备化空间$\overline{\hat{\mathcal{X}}}$.
+
+根据线性代数的知识，
+若$\mathcal{X}$是有限维空间，
+$\mathcal{X}^{**} = \hat{\mathcal{X}}$.
+具有此性质的空间称为自反空间.
+无限维空间可能不是自反的.
+在习惯上我们并不区分$\hat{x}$与其$\mathcal{X}$中的相应元素$x$，
+从而$\mathcal{X}$看成是$\mathcal{X}^{**}$的子空间.
+$\mathcal{X}$是自反空间即$\mathcal{X} = \mathcal{X}^{**}$.
+
+
+\subsection{Baire纲定理}
+\setcounter{thmsubsec}{1}
+
+我们从一个问题出发引入Baire纲定理的相关概念.
+我们知道$\mathbb{Q}$是$\mathbb{R}$的一个可数稠密子集，
+而且显然是$F_{\sigma}$集.
+但$\mathbb{Q}$是不是$G_{\delta}$集呢？
+
+如果是，
+则存在$\mathbb{R}$的一列开子集$\{G_n\}$，
+$\bigcap_{n-1}^{\infty}G_n = \mathbb{Q}$.
+不妨设它是递减集合列.
+显然$G_n$是$\mathbb{R}$的稠密开子集.
+记$U_n = G_n \backslash \{ q_n \} $，
+其中$\{q_n\}$是有理数列.
+则$U_n$也是$\mathbb{R}$的稠密开子集，
+而$\bigcap_{n-1}^{\infty}U_n = \varnothing$.
+但这有可能吗？
+
+\begin{proposition}
+    设$X$是完备度量空间.
+    设$\{ U_n \}_{n=1}^{\infty}$是$X$中的一列稠密开子集，
+    则$\bigcap_{n=1}^{\infty} U_n$在$X$中稠密.
+\end{proposition}
+\noindent\textbf{证明\ }
+对任意的$x \in X$与$r > 0$，
+若$B(r,x) \cap \bigcap_{n=1}^{\infty} U_n \ne \varnothing$，
+则$\bigcap_{n=1}^{\infty} U_n$在$X$中稠密.
+
+不妨取$U_n$是递减集合列.
+因为$U_1$在$X$中稠密，
+所以$U_1$在$B(r,x)$中稠密，
+存在闭球$\overline{B(r_1, x_1)} \subset U_1 \cap B(r,x)$，
+不妨取$0 < r_1 < 1$.
+用递推的方式定义闭球套$\{ \overline{B(r_n,x_n)} \}$，
+其中$0<r_n < 2^{-n+1}$：
+假设已定义了$\overline{B(r_j,x_j)}$，
+它一定包含某个开球$B(s_j,x_j) \subset  U_n \cap B(r,x)$.
+因为$U_{n+1}$在$B(r_j,x_j)$中稠密，
+存在闭球$\overline{B(r_{j+1}, x_{j+1})} \subset U_{n+1} \cap B(r_j,x_j)$，
+其中$0<r_n < 2^{-n+1}$.
+根据闭球套定理，
+存在唯一$x_0 \in \bigcap_{n=1}^{\infty} \overline{B(r_n,x_n)} \subset \bigcap_{n=1}^{\infty}  B(r,x) \cap \bigcap_{n=1}^{\infty} U_n$.
+这说明$B(r,x) \cap \bigcap_{n=1}^{\infty} U_n \ne \varnothing$.\proofqed
+
+\begin{corollary}
+    $\mathbb{Q}$不是$G_{\delta}$集.
+\end{corollary}
+
+我们把可数个稠密开子集的交$R = \bigcap_{n=1}^{\infty} U_n$称为余集.
+这种集合的性质比单纯的稠密更强，
+有拓扑意义上“几乎处处”的意味.
+如果考虑它的补集
+$M = R^c = \bigcup_{n=1}^{\infty} U_n^c$.
+$U_n$是稠密开集意味着$U_n^c$在$X$中无处稠密
+（即在$X$的任何一个开子集中都不稠密），
+因此$M$可以看成可数个无处稠密集的并集.
+
+我们把可数个无处稠密集的并称为贫集或第一纲集.
+显然余集的补集一定是贫集，
+而贫集的补集一定包含某个余集.
+不是第一纲集的集合称为第二纲集.
+
+\begin{note}
+    一个集合是否为贫集或余集，
+    与测度是否非零没有必然联系.
+    例如，
+    若记$\mathbb{Q} = \{ q_n \}$，
+    则$\bigcap_{n=1}^{\infty} \bigcup_{k=1}^{\infty} (q_n-2^{-n-k},q_n+2^{-n-k})$是零测的余集.
+    当然，
+    它的补集就是满测度的贫集.
+\end{note}
+
+\begin{note}
+    余集一定稠密，
+    贫集却不一定不稠密.
+    如$\mathbb{Q} = \bigcup_{n=1}^{\infty} \{ q_n \}$是$\mathbb{R}$中的贫集.
+\end{note}
+
+\begin{theorem}[Baire纲定理]
+    完备度量空间是第二纲集.
+\end{theorem}
+\noindent\textbf{证明\ }
+反证法.
+若完备度量空间是第一纲集，
+则它是可数个无处稠密集的并集，
+它的补集（即$\varnothing$）包含某个余集，
+矛盾.\proofqed
+
+
+\begin{theorem}[Banach-Mazurkiewicz定理]
+    设$E_n$是$C([0,1])$的子集，
+    其中的元素$f$满足存在$x_0 \in [0,1]$，
+    使得$|f(x) - f(x_0)| \leqslant n |x-x_0|$
+    对任意$x \in [0,1]$成立.
+
+    (1)~$E_n$在$C([0,1])$中无处稠密.
+
+    (2)~在$[0,1]$上连续但处处不可微的函数包含$C([0,1])$中的一个余集.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+
+(1)~要证$E_n$的闭包没有内点.
+先证$E_n$是闭集.
+任取$E_n$中的一个（一致）收敛函数列$f_k \to f \in C([0,1])$.
+对每个$f_k$，
+存在$x_k \in [0,1]$，
+使得$|f(x) - f(x_k)| \leqslant n |x-x_k|$.
+因为数列$\{ x_k \}$有界，
+其必存在一个收敛子列$x_{k_j} \to x_0 \in [0,1]$.
+考虑相应的函数子列$f_{k_j}$，
+它也一致收敛到$f$，
+即对任意的$\epsilon > 0$，
+存在$J > 0$，
+使得当$j > J$时，
+$|f_{k_j}(x) - f(x)| \leqslant \epsilon$对任意$x \in [0,1]$成立.
+此时有：
+\begin{align*}
+    |f(x) - f(x_0)|
+    \leqslant |f(x) - f_{k_j}(x)| + |f_{k_j}(x) - f_{k_j}(x_{k_j})| + |f_{k_j}(x_{k_j}) - f(x_{k_j})|
+    \leqslant 2\epsilon + n|x - x_{k_j}|
+\end{align*}
+
+由$\epsilon$的任意性：
+\begin{align*}
+    |f(x) - f(x_0)| 
+    \leqslant n|x-x_{k_j}|
+\end{align*}
+
+再对$j$取极限，得：$|f(x) - f(x_0)| \leqslant n |x-x_0|$，
+故$f \in E_n$.
+因此$E_n$是闭集.
+
+因为$\overline{E_n} = E_n$，
+只需证$E_n$自身没有内点即可.
+任取$f \in ([0,1])$.
+对任意的$\epsilon > 0$，
+存在$g \in C([0,1])$是分段线性函数，
+每一段的斜率为$\pm 2n$，
+使得$\left\| f-g \right\| \leqslant \epsilon$.
+因此$E_n$没有内点，
+从而是无处稠密集.
+
+(2)~记$[0,1]$上连续但处处不可微的函数构成的集合为$E$.
+设$f \in C([0,1])$至少在$x = x_0$一点处可导，
+则$f \in \bigcup_{n=1}^{\infty} E_n$，
+即$E^c \subset \bigcup_{n=1}^{\infty} E_n$.
+因此$E \supset \bigcup_{n=1}^{\infty} E_n^c$，
+后者是一个余集. \proofqed
+
+\begin{proposition}
+    设$\mathcal{X}$和$\mathcal{Y}$是赋范线性空间，
+    $f:X \to Y$是线性算子，
+    则$f$是开映射当且仅当$f(B(1,0))$包含一个$\mathcal{Y}$中以$0$为中心的开球.
+\end{proposition}
+
+\noindent\textbf{证明\ }
+$f$是开映射$\Leftrightarrow$对$\mathcal{X}$中任意的开球$B(r,x)$，
+$f(B(r,x))$包含$\mathcal{Y}$中的一个开球.
+因为$f$是线性算子，
+$f(B(r,x)) = rf(B(1,0)) + f(\{ x \})$，
+可知$f$是开映射$\Leftrightarrow$$f(B(1,0))$包含$\mathcal{Y}$中的一个以$0$为中心的开球.
+\proofqed
+
+\begin{theorem}[开映射定理]
+    设$\mathcal{X}$和$\mathcal{Y}$是Banach空间.
+    若$T \in L(\mathcal{X},\mathcal{Y})$是满射，
+    则$T$是开映射.
+\end{theorem}
+\noindent\textbf{证明\ }
+因为$T$是满射，
+$\mathcal{Y} = \bigcup_{n=1}^{\infty} T(B(0,n))$.
+所有$B(0,n)$都是拓扑同胚的，
+因此只要$B(0,1)$无处稠密，
+所有$B(0,n)$都无处稠密.
+根据Baire纲定理，
+$B(0,1)$不是无处稠密集，
+即存在$y_0 \in \overline{B(0,1)}$和$r>0$，
+使得$B(r,y_0) \subset \overline{B(0,1)}$.
+
+现在借助线性算子的平移和伸缩对称性，
+证明$0$也是$\overline{T(B(0,1))}$的内点.
+任取$y \in \mathcal{T}$使得$\left\| y \right\| < r$，
+$y_0 + y \in B(r,y_0) \subset \overline{T(B(0,1))}$.
+因为$T$是满射，
+存在$x_0 \in \mathcal{X}$，
+使得$T(x_0) = y_0$.
+我们有：
+\begin{align*}
+    y = (y_0 + y) - y_0 \in \overline{T(B(0,1))} - T(x_0)
+    = \overline{T(B(-x_0,1))}
+\end{align*}
+
+取$N \geqslant 1 + x_0 \in \mathbb{N}$，
+使得$\overline{T(B(-x_0,1))} \subset \overline{T(B(0,N))}$.
+上述推导表明$y \in B(0,r) \subset \overline{T(B(0,N))}$，
+即$y \in B(0,r/N) \subset \overline{T(B(0,1))}$.
+
+记$\rho = r/N$.
+若$\left\| y \right\| < \rho2^{-n}$，
+则$y \in \overline{T(B(2^{-n},0))}$.
+现在任取$\left\| y \right\| < \rho / 2$，
+去证$y \in T(B(1,0))$.
+对这样的$y$，
+存在$x_1 \in B(1/2,0)$,
+使得$\left\| y - T(x_1) \right\| < \rho / 4$.
+于是可以用递推的方式定义
+$x_n \in B(1/2^{n})$，
+使得$\left\| y - \sum_{k=1}^{n}x_k \right\| < \rho / 2^{-n-1}$.
+因为$\mathcal{X}$和$\mathcal{Y}$是Banach空间，
+而$T$连续，
+所以$\mathcal{X}$中的级数$\sum_{n=1}^{\infty}$收敛.
+设收敛到$x$.
+则$\left\| x \right\| \leqslant \sum_{n=1}^{\infty} 2^{-n} = 1$，
+且$y = T(x)$.
+所以$y \in T(B(1,0))$.
+由$y$的任意性，
+$B(\rho/2 , 0) \subset T(B(1,0))$，
+因此$T$是开映射.
+\proofqed
+
+\begin{note}
+    若线性算子$T$可逆，
+    则$T$连续等价于$T^{-1}$是开映射.
+\end{note}
+
+\begin{corollary}[逆算子定理]
+    设$\mathcal{X}$和$\mathcal{Y}$是Banach空间，
+    $T \in \mathcal{L}(\mathcal{X},\mathcal{Y})$是双射，
+    则$T^{-1} \in \mathcal{L}(\mathcal{Y},\mathcal{X})$.
+\end{corollary}
+
+\begin{corollary}
+    设$\mathcal{X}$上的两个范数$\left\| \cdot \right\|_1, \left\| \cdot \right\|_2$，
+    都使$\mathcal{X}$成为Banach空间.
+    且$\left\| \cdot \right\|_1 \leqslant \left\| \cdot \right\|_2$.
+    则两个范数等价.
+\end{corollary}
+\noindent\textbf{证明\ }
+考虑$\mathcal{X}$上的恒等映射$\mathrm{id}: (\mathcal{X}, \left\| \cdot \right\|_2) \to (\mathcal{X}, \left\| \cdot \right\|_1)$.
+这是双射，且是有界线性算子，
+根据逆映射定理，
+$T^{-1}$也是有界线性算子，
+意味着存在常数$C$，
+使得$\left\| \cdot \right\|_2 \leqslant C\left\| \cdot \right\|_1$.
+因此两个范数等价.\proofqed
+
+开映射定理中，
+Banach空间的条件是必不可少的.
+例如，
+若取$X = C([0,1])$，
+$T$是积分算子$f(t) \mapsto \int_{0}^{x} f(t)~\mathrm{d}t$，
+则$T(X) \subset C([0,1])$包含于一贫集，
+而逆算子$T^{-1}$是微分算子，无界.
+
+接下来讨论闭算子与闭图像定理.
+我们定义一个线性算子$T:\mathcal{X} \to \mathcal{Y}$
+的图像$\Gamma(T) = \{ (x,y) \in \mathcal{X} \times \mathcal{Y} : y = T(x)\}$.
+这是$\mathcal{X} \times \mathcal{Y}$的一个线性子空间.
+若它还是闭子空间，
+则称$T$是闭线性算子.
+
+\begin{theorem}[闭图像定理]
+    设$\mathcal{X}$和$\mathcal{Y}$是Banach空间，
+    $T: \mathcal{X} \to \mathcal{Y}$是闭线性算子，
+    则$T$有界.
+\end{theorem}
+\noindent\textbf{证明\ }
+设$\pi_1$和$\pi_2$分别是$\Gamma(T)$到$\mathcal{X}$和$\mathcal{Y}$的投影映射.
+因为$\mathcal{X} \times \mathcal{Y}$完备，
+而$\Gamma(T)$是其闭子空间，
+因此$\Gamma(T)$是完备的.
+根据逆算子定理，
+$\pi_1^{-1}$是有界线性算子，
+从而$T = \pi_1^{-1} \circ \pi_2$是有界线性算子.
+\proofqed
+
+注意如果$T$连续，
+那么$T$是闭线性算子.
+闭图像定理实际上证明了当$\mathcal{X}$和$\mathcal{Y}$都是Banach空间时，
+线性算子的连续和闭等价.
+前者意味着当$x_n \to x$时，
+$T(x_n) \to T(x)$；
+后者意味着当$x_n \to x$且$T(x_n) \to y$时，
+$y = T(x)$.
+二者合一，
+说明当$\mathcal{X}$和$\mathcal{Y}$都是Banach空间时，
+有界（连续/闭）线性算子$T$的作用与取极限可以交换.
+
+\begin{note}
+    如果去掉Banach空间的条件，
+    则闭线性算子不一定是有界线性算子.
+    微分算子就是重要的例子.
+    从函数项级数的逐项求导定理中可以看出它与积分算子的区别：
+    该定理条件中要求逐项求导后的级数是一致收敛，
+    然后根据微分算子是闭算子的性质，
+    对于一致收敛的函数项级数就能逐项求导.
+    对于积分算子，
+    则不需要额外规定逐项积分后的级数一致收敛，
+    因为它是一个有界（连续）线性算子.
+\end{note}
+
+
+\begin{theorem}[Banach-Steinhaus一致有界原则]
+    设$\mathcal{X}$和$\mathcal{Y}$是赋范线性空间，
+    $\mathcal{A}$是$\mathcal{L}(\mathcal{X},\mathcal{Y})$中的一族线性算子.
+
+    (1)~若$\sup\limits_{T \in \mathcal{A}} \left\| T(x) \right\| < \infty$
+    对一个非贫集中的所有$x$成立，
+    则$\sup\limits_{T \in \mathcal{A}} \left\| T \right\| < \infty$.
+
+    (2)~若$\mathcal{X}$是Banach空间，
+    $\sup\limits_{T \in \mathcal{A}} \left\| T(x) \right\| < \infty$
+    对所有$x \in \mathcal{X}$成立，
+    则$\sup\limits_{T \in \mathcal{A}} \left\| T \right\| < \infty$.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+设$E_n = \{ x \in \mathcal{X}: \sup\limits_{T \in \mathcal{A}} \left\| T(x) \right\| \leqslant n\}$.
+则$E_n$是闭集.
+因为$\{ x \in \mathcal{X}: \sup\limits_{T \in \mathcal{A}} \left\| T(x) \right\| \leqslant \infty\} = \bigcup_{n=1}^{\infty} E_n$不是贫集，
+存在$E_n$不是无处稠密集，
+即：$E_n$包含一个闭球$\overline{B(r,x_0)}~(r>0)$.
+
+任取$\left\| x \right\| \leqslant r$，
+则$x+x_0 \in E_n$，
+因此$\left\| T(x) \right\| = \left\| T(x_0) \right\| + \left\| T(x+x_0) \right\| \leqslant 2n$.
+由$T$和$x$的任意性，
+$\sup\limits_{T \in \mathcal{A}} \left\| T \right\| = 2n/r$.
+
+根据Baire纲定理，(2)是(1)的直接推论.\proofqed
+
+
+\subsection{Hilbert空间}
+\setcounter{thmsubsec}{1}
+
+设$\mathcal{H}$是复线性空间.
+$\mathcal{H}$上的内积是指一个二元复值函数$(x,y) \mapsto \langle x,y \rangle$，
+满足：
+
+(1)(线性)~$\langle  ax+by,z \rangle = a \langle x,z \rangle + b \langle y,z \rangle$.
+
+(2)(共轭对称性)~$\langle y ,x \rangle = \overline{\langle x ,y \rangle}$.
+
+(3)(正定性)~$\langle x, x \rangle \in (0,\infty)$对一切非零元成立.
+
+装备了内积的复线性空间称为内积空间（预Hilbert空间）.
+内积可以诱导范数$\left\| x \right\| = \sqrt{\langle x, x \rangle}$.
+这可以由Schwarz不等式证明.
+如果内积空间按内积诱导的范数是完备的，
+则称为Hilbert空间.
+
+\begin{theorem}[Riesz表示定理]
+    若$f \in \mathcal{H}^*$，
+    则存在唯一的$y \in \mathcal{H}^*$，
+    使得$f(x) = \langle x ,y \rangle$对一切$x \in \mathcal{H}^*$成立.
+\end{theorem}
+\noindent\textbf{证明\ }
+若$f \ne 0$，
+显然$y=0$.
+否则，
+$\mathcal{M} = \{ x \in \mathcal{H} : f(x)=0\}$是一个真闭子空间，
+$\mathcal{M}^{\perp} \ne \{ 0 \}$.
+取$z \in \mathcal{M}^{\perp}$满足$\left\| z \right\| = 1$.
+则对任意的$x \in \mathcal{X}$有：
+$f(x) = \langle x , z \rangle f(z) = \langle x , \overline{f(z)}z \rangle$.
+因此$y = \overline{f(z)}z$.
+
+最后证唯一性：
+若$y$和$y'$满足$\langle x ,y \rangle = \langle x ,y' \rangle$对一切$x$成立.
+则$\langle x , y-y' \rangle = 0$对一切$x$成立，
+于是$y = y'$.
+\proofqed
+
+\begin{note}
+    在无限维Hilbert空间中做正交补分解要求$\mathcal{M}$是真闭子空间.
+\end{note}
+
+设$\{ u_{\alpha}\}_{\alpha \in \mathcal{A}}$是完备Hilbert空间$\mathcal{H}$的一个标准正交系，
+则对任意$x \in \mathcal{H}$，
+可以做正交分解：
+\begin{align*}
+    x \xlongequal{?} \sum_{\alpha \in \mathcal{A}}\langle u_{x , \alpha} \rangle u_{\alpha}
+\end{align*}
+
+但是即便$\mathcal{A}$是无穷集，
+这个分解也可能是不彻底的，
+体现为Bessel不等式：
+\begin{align*}
+    \sum_{\alpha \in \mathcal{A}} |\langle x , u_{\alpha} \rangle|^2 \leqslant \left\| x \right\|^2
+\end{align*}
+
+虽然等号不一定取到，
+但是至少说明左侧的级数是收敛的，
+即Fourier系数一定是平方可和的.
+这等价于Fourier级数$\sum_{\alpha \in \mathcal{A}}\langle u_{x , \alpha} \rangle u_{\alpha}$收敛.
+
+\begin{note}
+    这个结果常被用在$L^2$空间中，
+    须知这里的收敛是指按$L^2$范数收敛，
+    而不是函数的逐点收敛或者一致收敛.
+\end{note}
+
+要让$x$的Fourier级数收敛到自身，
+标准正交系必须“足够大”.
+从不同角度叙述这一点，
+就提出了标准正交系完备性的定理.
+
+\begin{theorem}
+    设$\{ u_{\alpha}\}_{\alpha \in \mathcal{A}}$是完备Hilbert空间$\mathcal{H}$的一个标准正交系，
+    以下命题等价：
+
+    (1)(完备性)~若$\langle x, u_{\alpha} \rangle$对一切$\alpha$成立，
+    则$x=0$.
+
+    (2)(Parseval等式)~$ \sum_{\alpha \in \mathcal{A}} |\langle x , u_{\alpha} \rangle|^2 = \left\| x \right\|^2$.
+
+    (3)~对每个$x \in \mathcal{H}$，$x = \sum_{\alpha \in \mathcal{A}}\langle x , u_\alpha \rangle u_{\alpha}$，
+    其中右侧的级数有至多可数个非零项，
+    按范数收敛，
+    且可改变求和次序.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+
+$(1) \Rightarrow (3)$：
+根据Bessel不等式，
+使得$\langle x , u_\alpha \rangle$
+非零的$\alpha$至多可数.
+任给它们的一个排列$\alpha_1 , \alpha_2, \cdots$，
+级数$\sum |\langle x , u_{\alpha_j} \rangle|^2$收敛，
+从而对应的Fourier级数$\sum \langle x , u_{\alpha_j} \rangle u_{\alpha_j}$
+收敛.
+记$y = x - \sum \langle x , u_{\alpha_j} \rangle u_{\alpha_j}$，
+则$\langle y , u_{\alpha} \rangle = 0$对一切$\alpha$成立.
+由(1)，$y=0$.
+
+$(3) \Rightarrow (2)$：
+\begin{align*}
+    \left\| x \right\|^2 - 
+    \sum_{j=1}^n |\langle x , u_{\alpha_j} \rangle|^2
+    =
+    \left\| x - \sum_{j=1}^{n} \langle x , u_{\alpha_j} \rangle u_{\alpha_j} \right\|^2 \to 0 ~~(n \to \infty)
+\end{align*}
+
+$(2) \Rightarrow (1)$显然. \proofqed
+
+我们把满足上述性质的标准正交系称为标准正交基.
+
+\begin{proposition}
+    Hilbert空间$\mathcal{H}$可分当且仅当
+    它有一组可数的标准正交基，
+    从而$\mathcal{H}$的所有标准正交基都可数.
+\end{proposition}
+\noindent\textbf{证明\ }
+设$\{ x_n \}$是$\mathcal{H}$的一个可数稠密子集.
+取它的一个极大线性无关组$\{ y_n \}$，
+再对它做Gram-Schmidt正交化，
+得到一组可数标准正交系$\{ u_n \}$，
+则$\{ u_n \}$生成的子空间在$\mathcal{H}$中稠密，
+即$\{ u_n \}$是$\mathcal{H}$的一组可数标准正交基.
+
+反之，
+若$\{ u_n \}$是$\mathcal{H}$的一组可数标准正交基，
+取$\mathcal{C}$的一个可数稠密子集$D$，
+以$D$中元素为系数，
+$\{u_n\}$的所有有限线性组合成为$\mathcal{H}$的一个可数稠密子集.\proofqed
+
+\begin{note}
+    多数有用的Hilbert空间都是可分的，
+    如$L^2$空间.
+\end{note}
+
+有了标准正交基的概念，
+Hilbert空间的结构便十分清楚了.
+设$\mathcal{H}_1$和$\mathcal{H}_2$是Hilbert空间，
+它们之间的同构映射$U : \mathcal{H}_1 \to \mathcal{H}_2$称为酉算子.
+这里所谓同构，是指$U$不但是双射，
+而且保持内积：
+\begin{align*}
+    \langle U(x) , U(y) \rangle_2 = \langle x ,y \rangle
+\end{align*}
+
+显然，酉算子必定是等距同构.
+但是注意在内积空间中有极化恒等式：
+\begin{align*}
+    \langle x , y \rangle 
+    = \frac{1}{4} \left( \left\| x + y\right\|^2 + \left\| x - y \right\|^2 + i \left\| x + iy\right\|^2 - i \left\| x - iy\right\|^2  \right)
+\end{align*}
+
+我们知道内积空间之间的等距映射一定是保持内积的.
+因此：
+
+\begin{proposition}
+    设$\mathcal{H}_1$和$\mathcal{H}_2$是Hilbert空间，
+    $U: \mathcal{H}_1 \to \mathcal{H}_2$是酉算子当且仅当它是等距满射.
+\end{proposition}
+
+给定Hilbert空间$\mathcal{H}$的一组标准正交基的指标集$A$，
+我们能建立$\mathcal{H} \to l^2(A)$的酉算子，
+从而标准正交基的指标集相同的Hilbert空间在同构的意义下唯一. 
+
+\begin{proposition}
+    设$\{ u_\alpha\}_{\alpha \in A}$是$\mathcal{H}$的标准正交基.
+    按$\hat{x}(\alpha) = \langle x , u_\alpha \rangle$定义映射$x \mapsto \hat{x}$，
+    则它是一个$\mathcal{H} \to l^2(A)$的酉算子.
+\end{proposition}
+\noindent\textbf{证明\ }
+$U: x \mapsto \hat{x}$是线性映射，
+且根据Parseval等式，
+它是等距映射.
+只需证明$U$是满射.
+
+任取$f \in l^2(A)$，
+则$\sum_{\alpha \in A}|f(\alpha)|^2 < \infty$.
+此时$\mathcal{H}$中的级数$\sum_{\alpha \in A} f(\alpha) u_\alpha$收敛.
+设它收敛到$x$.
+则容易验证$\hat{x} = f$.\proofqed
+
+

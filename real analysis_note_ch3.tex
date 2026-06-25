@@ -1,0 +1,1547 @@
+\clearpage
+
+\section{微分}
+
+考虑一个非负可测函数$f:X \to [0,\infty]$的积分$\nu(E) = \int_E f ~\mathrm{d}\mu$，
+它给出了$X$上的一个测度$\nu$.
+在物理上，
+函数$f$常被理解为某种密度.
+不妨把$\mu$想象成体积，
+$\nu$想象成质量.
+所谓密度就是指某点$x \in X$附近
+单位体积所对应的质量，
+也就是说$x \in X$点小邻域$E$内$\nu(E)$与$\mu(E)$的比值.
+这就是测度微分的雏形.
+
+
+为了说清这个概念，
+首先需要把测度的概念从非负函数推广到实值函数，甚至复值函数，
+以适应任意复值可测函数的积分.
+之后，
+我们先在抽象测度空间上定义微分，
+
+
+\subsection{符号测度}
+\setcounter{thmsubsec}{1}
+
+设$(X,\mathcal{M})$是测度空间.
+其上的符号测度是指一个函数$\nu : \mathcal{M} \to [-\infty,\infty]$，
+满足：
+
+(1)~$\nu(\varnothing) = 0$.
+
+(2)~$\nu$在$\pm \infty$中至多取到其中之一.
+
+(3)~可列可加且绝对收敛. \vspace{1em}
+
+
+我们规定，
+对于$(X, \mathcal{M})$上的符号测度$\nu$，
+一个可测集$E \subset \mathcal{M}$称为正集
+当且仅当它的所有可测子集$F$都满足$\nu (F) \geqslant 0$.
+相应地也有负集的概念.
+
+\begin{note}
+    注意区分“正集”和“正测度集”.
+    在笔记中，后者单纯是指$\nu>0$的集合.
+\end{note}
+
+
+若$\mu_1$和$\mu_2$是两个测度，
+且至少其中之一是有限测度，
+则易见$\nu = \mu_1 - \mu_2$是一个符号测度.
+事实上还有相反的结论：
+任何符号测度都可以分解成这种形式.
+接下来我们证明这件事.
+
+\begin{theorem}[Hahn分解定理]
+    设$\nu$是$(X, \mathcal{M})$上的符号测度.
+    存在$X$的一个划分$P\cup N$，
+    使得$P$是正集，
+    $N$是负集，
+    且这划分在相差一个零测集和意义上唯一.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+我们先构造一个正集$P$把$X$上的正测度质量吃满，
+然后去证$N = X \backslash P$是负集.
+
+不妨设$\nu$不取$+\infty$.
+定义$m =  \inf\{ \nu(E): E\text{是正集} \}$.
+则存在一列正集$\{ P_j \}$，
+使得$\lim\limits_{j \to \infty} \nu (P_j) = m$.
+记$P = \bigcup_{j=1}^{\infty}P_j$.
+易见$P$是一个正集，
+且$\nu(P) = \lim\limits_{j \to \infty} \nu (P_j) = m < +\infty$.
+因此$P$还是一个极大的正集（相差零测集的意义下）.
+
+我们用反证法证明$N = X \backslash P$是负集.
+我们已经知道$N$不可能再包含任何严格正的集合.
+假设$N$包含一个正测度集$A_1$，
+它必包含一个负测度集$B_1$，
+从而$A_1 \backslash B_1 \subset A_1$是一个更小但测度更大的正测度集.
+按此方法，
+可以构造递减正测度集合列$\{ A_j \}$，
+其$\nu(A_j) > \nu(A_{j-1}) + 1/n_j$，
+其中$A_j$和$n_j$的取法使得$n_j$是满足不等式的最小正整数.
+
+记$A = \bigcap_{j=1}^{\infty} A_j $，
+由$\nu(A) < \infty$可知级数$\sum 1/n_j$收敛，
+$\lim\limits_{j \to \infty} n_j = \infty$.
+因为$A$是正测度集，
+又可以找到它的子集$B$，
+存在正整数$n$使得$\nu(B) > \nu(A) + 1/n$.
+这样构造出来的$B$的测度一定会过分大，
+因为总存在充分大的$n_j > n$，
+而$B \subset A_j$，
+这与$n_j$的构造矛盾.
+因此$N$是负集.
+
+假设$X = P' \cup N'$
+是另一个符合定理叙述的划分.
+注意到$P \backslash P' \subset P$，
+$P \backslash P' \subset N'$，
+因此$P \backslash P'$又是正集又是负集，
+只能是零测集.\proofqed
+
+上述的集合划分称为符号测度$\nu$的Hahn分解.
+
+接下来正式开始做符号测度的Jordan分解.
+我们称同一个$\sigma$代数上的两个符号测度$\mu$和$\nu$是相互奇异的，
+如果存在一个划分$X = E \cup F$，
+使得$\mu(E) = \nu(F) = 0$.
+换句话说，
+$\mu$和$\nu$非零测的部分是不相交的.
+测度的奇异用垂直符号$\mu \perp \nu$表示.
+
+\begin{note}
+    Lebesgue测度与Dirac测度相互奇异，
+    与Cantor测度相互奇异.
+\end{note}
+
+\begin{theorem}[Jordan分解定理]
+    设$\nu$是符号测度，
+    存在两个唯一的正测度$\nu^+$和$\nu^-$，
+    使得$\nu = \nu^+ - \nu^-$，
+    且$\nu^+ \perp \nu^-$.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+设$X = P \cup N$是$X$的一个Hahn分解.
+定义$v^+(E) = \nu(E \cap P)$，
+$v^{-}(E) = -\nu (E \cap N)$.
+验证唯一性即可.
+\proofqed
+
+Jordan分解中的$\nu^+$和$\nu^-$分别称为$\nu$的正变差和负变差.
+$|\nu| = \nu^+ + \nu^-$称为$\nu$的全变差.
+
+\begin{note}
+    一个应用是把$\mathbb{R}$上的有界变差函数分解为两个单调递增函数之差.
+\end{note}
+
+\begin{note}
+    设$\mu$是$X$上的一个测度，
+    $f$是$X$上的实值可测函数，
+    且$f^+$与$f^{-}$至少有一个是可积的，
+    则称$f$是广义$\mu$可积函数，
+    $\nu (E) = \int_E f ~\mathrm{d}\mu$定义了$X$上的一个符号测度.
+    由Jordan分解可知反过来也成立，
+    即如果$\nu$是一个符号测度，
+    则存在函数$f$和测度$\mu$使得$\nu$可以通过积分表示
+    $\nu(E) = \int_E f ~\mathrm{d}\mu$.
+    这里只需简单地取$\mu = |\nu|$，
+    $f = \chi_P - \chi_N$.
+\end{note}
+
+
+\subsection{Lebesgue-Radon-Nikodym导数}
+\setcounter{thmsubsec}{1}
+
+设$\nu$是$(X, \mathcal{M})$上的符号测度，
+$\mu$是$(X, \mathcal{M})$的测度.
+称$\nu$对$\mu$绝对连续，
+如果所有$\mu$零测集都是$\nu$零测集，
+记作$\nu \ll \mu$.
+
+\begin{proposition}
+    $\nu \ll \mu$当且仅当$|\nu| \ll \mu$当且仅当$\nu^+ \ll \mu$且$\nu^- \ll \mu$.
+\end{proposition}
+\noindent\textbf{证明\ }
+只需证$\nu(E) = 0 \Leftrightarrow |\nu|(E) = 0 \Leftrightarrow \nu^+ (E) = \nu^-(E) = 0$.
+由Jordan分解的唯一性，
+对于任意的$\nu$零测集$E$，
+总能取Hahn分解$X = P \cup N$，
+使得$E \subset P$.
+由正负变差的定义，
+$\nu(E) = 0 \Rightarrow \nu^+ (E) = \nu^-(E) = 0 \Rightarrow |\nu|(E) = 0 $.
+
+如果$|\nu|(E) = 0$，
+则$(\nu^+ + \nu^-)(E) = 0$.
+因为$\nu^+$和$\nu^-$都是测度，
+所以$\nu^+(E) = \nu^-(E) = 0$.
+任取Hahn分解$X = P \cup N$，
+有$\nu(E \cap P) = \nu (E \cap N) = 0$.
+因此$\nu(E) = \nu((E \cap P) \cup (E \cap N)) =
+\nu(E \cap P) + \nu (E \cap N) = 0$.\proofqed
+
+\begin{note}
+    更直观地说，
+    所谓$\nu$对$\mu$绝对连续，
+    是指$\nu$的质量分布在$\mu$的质量分布之内，
+    或者说$\nu$的非零测部分包含在$\mu$的非零测部分之内，
+    或者说$\mu$的测量不会“无视”$\nu$的非零测集.
+    绝对连续可以大致视为奇异的反面极端.
+\end{note}
+
+\begin{note}
+    我们经常是对函数谈论连续.
+    如果可以把$\nu$看成$X$上一个函数诱导出的测度$\nu(E) = \int_E f ~\mathrm{d}\mu$，
+    那么$\nu$对$\mu$绝对连续就是指
+    函数$f$在$\mu$零测集上的变化不会引起$\nu$的变化.
+    函数形式的绝对连续将由下面的定理和推论表述.
+\end{note}
+
+\begin{theorem}
+    设$\nu$是$(X,\mathcal{M})$上的有限符号测度，
+    $\mu$是$(X,\mathcal{M})$上的测度，
+    则$\nu \ll \mu$当且仅当对任意的$\epsilon >0$，
+    存在$\delta > 0$，
+    使得对于任意满足$\mu(E)<\delta$的集合$E$，
+    有$|\nu(E)|< \epsilon$.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+不妨设$\nu$是测度.
+若$\nu$和$\mu$符合绝对连续的$\epsilon-\delta$定义，
+对于给定的$\mu$零测集$E$，
+由$\epsilon$的任意性可知$\nu(E)$.
+
+反之，若$\nu$和$\mu$不符合绝对连续的$\epsilon-\delta$定义，
+则存在$\epsilon > 0$，
+使得对任意的正整数$n$，
+都存在$E_n \in \mathcal{M}$
+满足$\mu(E_n) < 2^{-n}$，
+使得$\nu(E_n) \geqslant \epsilon$.
+对于此类构造，
+我们曾经证过$E_n$的上极限集
+$F = \bigcap_{k=1}^{\infty} \bigcup_{n=k}^{\infty} E_n$是$\mu$零测集.
+但因为$\nu(E_n) \geqslant \epsilon$，
+$\nu\left( \bigcup_{k=n}^{\infty} \right) \geqslant \epsilon$，
+所以$\nu(F) \geqslant \epsilon$.
+因此$\nu \ll \mu$不成立.
+\proofqed
+
+\begin{corollary}
+    设$f \in L^1(\mu)$，
+    对任意的$\epsilon > 0$，
+    存在$\delta > 0$，
+    使得对任意满足$\mu(E) < \delta$，
+    都有$\left| \int_E f ~\mathrm{d}\mu \right| < \epsilon$.
+\end{corollary}
+\noindent\textbf{证明\ }
+以$\nu(E) = \int_E f ~\mathrm{d}\mu$定义符号测度$\nu$，
+则显然$\nu \ll \mu$.
+对于一般复值可积函数$f$，
+只需分解为实部和虚部分别重复上述流程即可. \proofqed
+
+对于上述推论所描述的测度定义，
+我们有以下的简记法：
+\begin{align*}
+    \mathrm{d}\nu = f ~ \mathrm{d}\mu
+\end{align*}
+
+\begin{note}
+    为了方便，有时也会直接用$\mathrm{d}\nu$，
+    $f ~ \mathrm{d}\mu$这样的记号来代表符号测度.
+\end{note}
+
+对于既不是绝对连续也不是相互奇异的两个测度，
+下面的引理是一个描述的工具.
+
+\begin{lemma}
+    设$\nu,\mu$是$(X,\mathcal{M})$上的有限测度，
+    则要么$\nu \perp \mu$，
+    要么存在$\epsilon>0$和$E \in \mathcal{M}$，
+    使得$\mu(E) > 0$，
+    且$\nu \geqslant \epsilon \mu$在$E$中恒成立.
+\end{lemma}
+
+\noindent\textbf{证明\ }
+对任意的正整数$n$，
+$\nu - n^{-1}\mu$是符号测度，
+可做Hahn分解$X = P_n \cup N_n$.
+记$P = \bigcup_{n=1}^{\infty} P_n$，
+$N = \bigcap_{n=1}^{\infty} N_n$，
+则$X = P \cup N$也是一个划分.
+对任意的$n$，
+$N$是$\nu - n^{-1}\mu$的一个负集，
+即在$N$上有$0 \leqslant \nu \leqslant n^{-1}\mu$，
+因此$\nu(N) = 0$.
+
+如果$\mu(P) = 0$，
+则$\nu \perp \mu$.
+否则，
+$\mu(P) > 0$，
+则存在$n$使得$\mu(P_n)>0$，
+从而$P_n$是$\nu - n^{-1} \mu$的正集. \proofqed
+
+接下来我们证明Lebesgue-Radon-Nikodym定理，
+它给出了符号测度$\nu$对于某个测度的分解.
+
+
+\begin{theorem}[Lebesgue-Radon-Nikodym定理]
+    设$\nu$是$(X , \mathcal{M})$上的$\sigma$有限的符号测度，
+    $\mu$是$(X , \mathcal{M})$上的$\sigma$有限的测度，
+    则$\nu$可以唯一地分解成两个$\sigma$有限符号测度之和，
+    $\nu = \lambda + \rho$，
+    满足$\lambda \perp \mu$，$\rho \ll \mu$.
+    而且存在广义$\mu$可积函数$f:X\to \mathbb{R}$，
+    使得$\mathrm{d} \rho = f ~\mathrm{d}\mu$，
+    且$f$在几乎处处相等的意义上唯一.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+
+(1)~先证$\mu$和$\nu$都是有限（正）测度的情形.
+我们先做出可积函数$f$的构造，
+从积分的角度完成.
+记：
+\begin{align*}
+    \mathcal{F} = \left\{  f : X \to [0,\infty] : \int_E f ~\mathrm{d}\mu \leqslant \nu(E) \text{~对任意$E \in \mathcal{M}$成立} \right\}
+\end{align*}
+显然$0 \in \mathcal{F}$，因此$\mathcal{F}$非空.
+另外，若$f,g \in \mathcal{F}$，
+则$h = \max (f,g) \in \mathcal{F}$.
+
+记$a = \sup \{ \int f ~\mathrm{d}\mu : f \in \mathcal{F}\}$.
+因为$\nu$是有限测度，
+由$\mathcal{F}$的构造，
+$a < \infty$.
+可以取$\mathcal{F}$的函数列$\{ f_n \}$，
+使得$\lim\limits_{n \to \infty} f_n ~\mathrm{d}\mu = a$.
+由此构造出$\mathcal{F}$中的渐升函数列$g_n = \max (f_1 , \cdots , f_n)$，
+它点态收敛到$f = \sup\limits_{n} f_n$.
+因为$\int g_n ~\mathrm{d}\mu \geqslant \int f_n ~\mathrm{d}\mu$，
+由夹逼定理，
+$\lim\limits_{n \to \infty} \int g_n ~\mathrm{d}\mu = a$.
+再由Beppo Levi定理，
+$\int f ~\mathrm{d}\mu =a$.
+
+定义$\mathrm{d} \rho = f ~ \mathrm{d} \mu$.
+从直观上，这是“最大”的对$\mu$绝对连续的测度.
+现在证明它符合定理的要求，
+即$\mathrm{d}\lambda = \mathrm{d} \nu - f ~\mathrm{d} \mu$与$\mu$是相互奇异的.
+若不然，
+根据刚才的引理，
+存在$E \in \mathcal{M}$，
+使得$E$是$\lambda - \epsilon \mu$是严格正集.
+此时在$E$上有$\mathrm{d} \nu \geqslant  (\epsilon + f) ~\mathrm{d}\mu$.
+但这就意味着$f + \epsilon \chi_E \in \mathcal{F}$，
+而$\int (f + \epsilon \chi_E) ~\mathrm{d}\mu = a + \epsilon \mu(E) > a$，
+与$a$的构造矛盾.
+因此$\lambda,\rho$满足定理的要求.
+
+现在证明唯一性.
+假设还有满足定理要求的分解$\mathrm{d} \nu = \mathrm{d}\lambda' + f' ~ \mathrm{d} \mu$，
+则有$\mathrm{d} (\lambda - \lambda') = (f - f')~\mathrm{d}\mu$.
+但$\mathrm{d} (\lambda - \lambda')$与$\mathrm{d} \mu$相互奇异，
+$(f-f') \mathrm{d}\mu$对$\mu$绝对连续.
+所以$\lambda = \lambda'$，
+$(f' - f) ~\mathrm{d} \mu = 0$.
+后者推出$f=f',a.e.$\vspace{1em}
+
+(2)~再证$\mu$和$\nu$是$\sigma$有限（正）测度的情形.
+只需要做出正确的划分便很容易——
+设$X$可以分解为一列两两无交的$\mu$有限集$\{U_i\}_{i=1}^{\infty}$，
+也可以分解为一列两两无交的$\mu$有限集$\{V_j\}_{j=1}^{\infty}$.
+$\{ U_i \cap V_j \}_{i,j}^{\infty,\infty}$也构成$X$的一个划分，
+且每个集合都同时是$\mu$和$\nu$的有限的.
+这样就只需在每个$U_i\cap V_j$上应用刚刚证的结论(1)，
+再求和即可.\vspace{1em}
+
+(3)~对于$\nu$是符号测度的情形，
+做Jordan分解$\nu = \nu^+ + \nu^-$，
+再分别应用(2)即可. \proofqed
+
+该定理给出的分解称为Lebesgue分解.
+特别地，
+当$\nu \ll \mu$时，
+定理表明存在$f$使得$\mathrm{d}\nu = f ~\mathrm{d}\mu$.
+$f$称为$\nu$对$\mu$的Radon-Nikodym导数（RN导数），
+记作$\mathrm{d} \nu / \mathrm{d} \mu$.
+
+RN导数显然满足线性性，
+也满足通常的导数的链式法则：
+\begin{proposition}
+    设$\nu$是$(X , \mathcal{M})$上的$\sigma$有限的符号测度，
+    $\mu,\lambda$是$(X , \mathcal{M})$上的$\sigma$有限的测度，
+    满足$\nu \ll \mu, \mu \ll \lambda$.
+
+    (1)~若$f \in L^1(\nu)$，
+    则$g(\mathrm{d} \nu / \mathrm{d} \mu) \in L^1 (\mu)$，
+    且：
+    \begin{align*}
+        \int g ~\mathrm{d}\nu 
+        = \int g \frac{\mathrm{d}\nu}{\mathrm{d}\mu}~\mathrm{d}\mu
+    \end{align*}
+
+    (2)~$\nu \ll \lambda$，且：
+    \begin{align*}
+        \frac{\mathrm{d} \nu}{\mathrm{d}\lambda} 
+        = \frac{\mathrm{d}\nu }{\mathrm{d} \mu} \frac{\mathrm{d} \mu}{\mathrm{d}\lambda}~~~\lambda~a.e.
+    \end{align*}
+\end{proposition}
+
+\noindent\textbf{证明\ }
+因为有Jordan分解，
+不妨设$\nu$也是测度.
+由Lebesgue-Radon-Nikodym定理，
+(1)中的积分公式对$g$是示性函数成立，
+然后可以用熟悉的套路推广：
+示性函数$\to$简单函数$\to$$f \in L^+(\mu)$$\to$$f \in L^1(\mu)$.
+对于$(2)$，
+我们利用：
+\begin{align*}
+    \int g ~\mathrm{d} \mu
+    = \int g \frac{\mathrm{d} \mu}{\mathrm{d} \lambda} ~\mathrm{d} \lambda
+\end{align*}
+
+代入$g = \mathrm{d} \nu / \mathrm{d} \mu$就有：
+\begin{align*}
+    \nu(E) = \int_E \frac{\mathrm{d}\nu}{\mathrm{d}\mu} ~ \mathrm{d}\mu = 
+    \int_E \frac{\mathrm{d}\nu}{\mathrm{d}\mu} \frac{\mathrm{d} \mu}{\mathrm{d} \lambda} ~\mathrm{d} \lambda
+\end{align*}
+对任意$E \in \mathcal{M}$成立.
+因此$\dfrac{\mathrm{d} \nu}{\mathrm{d}\lambda} 
+= \dfrac{\mathrm{d}\nu }{\mathrm{d} \mu} \dfrac{\mathrm{d} \mu}{\mathrm{d}\lambda},~\lambda~a.e.$
+
+\begin{corollary}
+    若$\lambda$与$\mu$相互绝对连续，
+    则$ \dfrac{\mathrm{d}\lambda }{\mathrm{d} \mu} \dfrac{\mathrm{d} \mu}{\mathrm{d}\lambda} = 1,~\lambda,\mu ~a.e.$
+\end{corollary}
+
+\begin{note}
+    Dirac测度与Lebesgue测度相互奇异，
+    但在物理上通常定义$\delta$函数作为导数.
+    该例表明，
+    对测度的奇异部分也可以用某种“导数”来捕捉变化率，
+    但这需要比测度论更大的框架.
+\end{note}
+
+
+\subsection{复测度}
+\setcounter{thmsubsec}{1}
+
+设$(X,\mathcal{M})$是测度空间.
+其上的复测度是指一个函数$\nu : \mathcal{M} \to \mathbb{C}$，
+满足：
+
+(1)~$\nu(\varnothing) = 0$.
+
+(2)~可列可加且绝对收敛. 
+
+\begin{note}
+    注意负测度不允许无穷值.
+\end{note}
+
+若$\mu$是正测度，
+$f \in L^1(\mu)$，
+则$f ~\mathrm{d}\mu$是一个复测度.
+
+若$\nu$是复测度，
+其实部和虚部分别记为$\nu_r,\nu_i$.
+它们都是有界的符号测度.
+函数在复测度上可积，
+当且仅当它在实部与虚部上都可积，
+并且积分$\int f ~\mathrm{d}\nu  =  \int f \mathrm{d}\nu_r + i \int f ~\mathrm{d}\nu_i$.
+复测度的相互奇异与绝对连续，
+均是指复测度的实部和虚部作为符号测度的相互奇异与绝对连续.
+这样，Lebesgue-Radon-Nikodym定理也可以自然地推广到复测度上，
+并沿用RN导数的记号.
+
+定义复测度的全变差$|\nu|$稍麻烦一些.
+它应当满足：若$\mathrm{d}\nu = f \mathrm{d}\mu$（$\mu$是正测度），
+则$\mathrm{d} |\nu| = |f| \mathrm{d}\mu$.
+这是一个良定义吗？
+
+首先，我们可以取$\mu = |\nu_r|+|\nu_i|$.
+于是$\nu \ll \mu$，
+根据Lebesgue-Radon-Nikodym定理可得到一个$f \in L^1(\mu)$.
+因此我们确认这不是一个空定义.
+
+我们再研究
+当$\mu$的取法不同，
+$f$也不同，
+上述定义的$|\nu|$是与$\mu$的取法是无关的吗？
+假定我们取到了$\mathrm{d}\nu = f_1 \mathrm{d}\mu_1 = f_2 \mathrm{d}\mu_2$.
+设$\rho = \mu_1 + \mu_2$，
+则$\mu_1 \ll \rho$，$\mu_2 \ll \rho$.
+根据链式法则：
+\begin{align*}
+    \mathrm{d}\nu = f_1 \frac{\mathrm{d}\mu_1}{\mathrm{d}\rho} ~\mathrm{d}\rho
+    = f_2 \frac{\mathrm{d}\mu_2}{\mathrm{d}\rho} ~\mathrm{d}\rho
+\end{align*}
+
+从而：
+\begin{align*}
+    f_1 \frac{\mathrm{d}\mu_1}{\mathrm{d}\rho} = 
+    f_2 \frac{\mathrm{d}\mu_2}{\mathrm{d}\rho}~~~~\rho~a.e.
+\end{align*}
+
+因为$\mathrm{d}\mu_j / \mathrm{d}\rho$，
+我们有：
+\begin{align*}
+    |f_1| \frac{\mathrm{d}\mu_1}{\mathrm{d}\rho}
+    = \left| f_1 \frac{\mathrm{d}\mu_1}{\mathrm{d}\rho}  \right| 
+    = \left| f_2 \frac{\mathrm{d}\mu_2}{\mathrm{d}\rho} \right|
+    = |f_2| \frac{\mathrm{d}\mu_1}{\mathrm{d}\rho}
+\end{align*}
+
+等式两侧同时乘$\mathrm{d}\rho$，
+再由链式法则，
+可知$|f_1|\mathrm{d}\mu_1 = |f_2|\mathrm{d}\mu_2$.
+因此$|\nu|$的定义与$\mu$和$f$的选取无关.
+
+\begin{proposition}
+    设$\nu$是$(X,\mathcal{M})$上的复测度.
+
+    (1)~$|\nu (E)| \leqslant |\nu|(E)$.
+
+    (2)~$\nu \ll |\nu|$，
+    $\left|\mathrm{d}\nu / \mathrm{d}|\nu|\right|=1, |\nu|~a.e.$
+
+    (3)~$L^1(\nu) = L^1(|\nu|)$，
+    若$f \in L^1 (\nu)$，
+    则$|\int f ~\mathrm{d}\nu| \leqslant \int |f| ~\mathrm{d}|\nu|$.
+\end{proposition}
+
+\noindent\textbf{证明\ }
+
+(1)~设$\mathrm{d}\nu = f \mathrm{d}\mu$.
+则有：
+\begin{align*}
+    |\nu(E)| = \left| \int_E f ~\mathrm{d}\mu \right|
+    \leqslant \int_E |f| ~\mathrm{d}\mu
+    = |\nu|(E)
+\end{align*}
+
+(2)~$\nu \ll |\nu|$是$(1)$的直接推论.
+另外：
+\begin{align*}
+    f ~\mathrm{d}\mu
+    = \mathrm{d}\nu
+    = \frac{\mathrm{d}\nu}{\mathrm{d}|\nu|}\mathrm{d}|\nu|
+    =  \frac{\mathrm{d}\nu}{\mathrm{d}|\nu|} |f|~\mathrm{d}\mu
+\end{align*}
+
+因此$f = |f| \cdot \mathrm{d}\nu / \mathrm{d}|\nu| $.
+等式两侧取模长，
+就有$|\mathrm{d}\nu / \mathrm{d}|\nu|| = 1, \mu~a.e.$
+因为$\|nu| \ll \mu$，
+所以$\mu ~a.e. $推出$|\nu|~a.e.$ 
+
+(3)~$f \in L^1(\nu) \Leftrightarrow f \in L^1(\nu_r) \cap L^1(\nu_i)$.
+因为：
+\begin{align*}
+    \int |f| ~\mathrm{d}\nu_j
+    \leqslant \int |f| ~\mathrm{d}|\nu| 
+    \leqslant \int |f| ~\mathrm{d}(\nu_r + \nu_i)
+\end{align*}
+其中$j = r,i$.
+故$\int |f| ~\mathrm{d}|\nu| < \infty \Leftrightarrow \int |f| ~\mathrm{d}\nu_j < \infty$.
+
+最后：
+\begin{align*}
+    \left| \int f ~\mathrm{d}\nu \right|
+    = \left| \int f \frac{\mathrm{d}\nu}{\mathrm{d}|\nu|} ~\mathrm{d}|\nu| \right|
+    \leqslant \int |f| \left| \frac{\mathrm{d}\nu}{\mathrm{d}|\nu|} \right| ~\mathrm{d}|\nu| 
+    = \int |f| ~\mathrm{d}|\nu| 
+\end{align*}
+\proofqed
+
+\begin{proposition}
+    设$\nu_1,\nu_2$是$(X,\mathcal{M})$上的复测度，
+    则$|\nu_1 + \nu_2| \leqslant |\nu_1| + |\nu_2|$.
+\end{proposition}
+
+\noindent\textbf{证明\ }
+把$\nu_j$表示成$\nu_j = f_j ~\mathrm{d}\mu_j$，
+然后取$\mu = \mu_1 + \mu_2$，
+则$\nu_j \ll \mu$，
+可把$\nu_j$表示成$\nu_j = g_j ~\mathrm{d}\mu$.
+从而：
+\begin{align*}
+    \mathrm{d}|\nu_1 + \nu_2| 
+    = |g_1 + g_2|~\mathrm{d}\mu 
+    \leqslant (|g_1| + |g_2|) ~\mathrm{d}\mu 
+    = \mathrm{d}\nu_1 + \mathrm{d}\nu_1
+\end{align*}
+\proofqed
+
+\subsection{欧氏空间上的导数}
+\setcounter{thmsubsec}{1}
+
+本节的目标是将测度论中的导数与
+欧氏空间中（Lebesgue测度下）的逐点导数相统一，
+从而我们可以用熟知的极限理论去计算密度函数.
+现在我们取测度空间$(X,\mathcal{M},\mu) = (\mathbb{R}^n , \mathcal{B}_{\mathbb{B}^n} , m)$.
+若$\nu \ll m$，
+可以按通常的密度概念给出定义：
+\begin{align*}
+    F(x) = \lim\limits_{r \to 0}\frac{\nu(B(r,x))}{m(B(r,x))}
+    = \lim\limits_{r \to 0} \frac{1}{m(B(r,x))} \int_{B(r,x)}f ~\mathrm{d}m
+\end{align*}
+其中，$f$是$\nu$对$\mu$的RN导数.
+$F(x)$可以看成对$f$在一个开球$B(r,x)$的平均值取$r \to 0$的极限.
+本节的目标之一就是得到$F = f,a.e.$
+
+记$L^1_{loc}$为局部可积函数空间.
+为了叙述方便，
+定义均值函数$A_rf(x)$：
+\begin{align*}
+    A_rf(x) = \frac{1}{m(B(r,x))} \int_{B(r,x)}f(y) ~\mathrm{d}y
+\end{align*}
+
+\begin{lemma}
+    若$f \in L^1_{loc}$，
+    $A_rf(x)$作为$(r,x)$的二元函数连续.
+\end{lemma}
+
+\noindent\textbf{证明\ }
+$m(B(r,x)) = r^n B(1,0)$对$(r,x)$连续.
+当$(r,x) \to (r_0,x_0)$时，
+$\chi_{B(r,x)} \xrightarrow{a.e.} \chi_{B(r_0,x_0)}$，
+根据控制收敛定理：
+\begin{align*}
+    \int_{B(r,x)}  f(y) ~\mathrm{d}y
+    = \int \chi_{B(r,x)} f(y) ~\mathrm{d}y
+    \xrightarrow{a.e.} \int \chi_{B(r_0,x_0)} f(y) ~\mathrm{d}y 
+    = \int_{B(r_0,x_0)} f(y) ~\mathrm{d}y
+\end{align*}
+\proofqed
+
+\begin{note}
+    为了方便，
+    这里仅用开球定义均值函数，
+    将来让$r \to 0$就可以描述逐点的密度.
+    但事实上不用开球也行.
+    对于任意的$\mathbb{R}^n$上的Borel集合系$\{E_r\}_{r > 0}$，
+    如果它满足：(1)$E_r \subset B(r,x)$和(2)存在与$r$无关的常数$\alpha$，
+    使得$m(E_r) > \alpha m(B(r,x))$，
+    则称$\{E_r\}$收缩到$x$.
+\end{note}
+
+
+先证一个引理：
+
+\begin{lemma}
+    设$\mathcal{C}$是$\mathbb{R}^n$中的一族开球，
+    $U = \bigcup_{B \in \mathcal{C}}B$.
+    对于任意$c < m(U)$，
+    存在有限个互不相交的开球$B_1,\cdots , B_k \in \mathcal{C}$，
+    使得$\sum_{j=1}^{k}m(B_j)>3^{-n}c$.
+\end{lemma}
+
+\noindent\textbf{证明\ }
+对于$c < m(U)$，
+$K \subset U$，
+使得$m(K)>c$，
+且$\mathcal{C}$对$K$有有限子覆盖$\{ A_i \}_{i=1}^{m}$.
+从中取出一些开球$B_j$，
+保证每次取出的开球与已取出的开球无交，
+且半径尽可能大.
+这样构造出的开球族$\mathcal{B} = \{ B_j\}_{j=1}^{k}$满足：
+对于一切的$A_i \notin \mathcal{B}$，
+则必存在$B_j$使得$A_i \cap B_j \ne \varnothing$.
+把$j$取为具有此性质的最小指标，
+则必有$A_i$的半径不超过$B_j$（否则与$B_j$的取法矛盾）.
+那么，
+只要将$B_j$的半径扩大到原来的$3$倍（记作$B_j^*$），
+则$A_i \subset B_j^*$.
+由$\{ A_i \}$是$K$的一个开球覆盖，
+可知$\{ B_j^* \}$也是$K$的一个开球覆盖，
+因此有：
+\begin{align*}
+    c < m(K) \leqslant \sum_{j=1}^{k} m(B_j^*) = 3^n \sum_{j=1}^{k} m(B_j)
+\end{align*}\proofqed
+
+\begin{note}
+    该引理可以看成Vitali覆盖定理的弱化版本.
+    结论核心是能从一个球覆盖中选取若干互不相交的球，
+    并保证它们的总体积能控制住集合的体积.
+    记作$\sum m(B_j) \gtrsim m(U)$.
+\end{note}
+
+对$f \in L^1_{loc}$，
+定义Hardy-Littlewood极大函数$Hf$：
+\begin{align*}
+    Hf(x) = \sup\limits_{r > 0}A_r|f|(x)
+\end{align*}
+
+\begin{theorem}[Hardy-Littlewood极大定理]
+    存在常数$C>0$使得对任意$f \in L^1$和$\alpha > 0$：
+    \begin{align*}
+        m\left( \{ x:Hf(x) > \alpha \} \right)
+        \leqslant \frac{C}{\alpha} \int |f| ~\mathrm{d}x
+    \end{align*}
+\end{theorem}
+
+\noindent\textbf{证明\ }
+记$E_\alpha = \{ x:Hf(x) > \alpha \}$.
+任取$x \in E_\alpha$，
+可以取$r_x>0$，
+使得$A_{r_x}|f|(x) > \alpha$，
+从而开球族$\{ B(r_x,x) \}$是$E_\alpha$的一个覆盖.
+根据引理，对任意的$c< m(E_\alpha)$.
+存在$x_1 , \cdots , x_k$，
+使得$\{ B(r_{x_j} , x_j) \}$两两无交，
+且$3^{-n}c \leqslant \sum_{j=1}^{k} B(r_k,x)$.
+于是：
+\begin{align*}
+    c < 3^n \sum_{j=1}^{k} B(r_k,x)
+    < 3^n \sum_{j=1}^{k} B(r_k,x) \frac{A_{r_x}|f|(x)}{\alpha} 
+    = \frac{3^n}{\alpha}\sum_{j=1}^{k}  \int_{B(r_k,x)} |f| ~\mathrm{d}x
+    \leqslant \frac{3^n}{\alpha} \int |f| ~\mathrm{d}x
+\end{align*}
+
+再取$c \to m(E_\alpha)$即可. \proofqed
+
+\begin{theorem}
+    若$f \in L^1_{loc}$，
+    则$\lim\limits_{r \to 0}A_rf(x) = f(x), a.e.$
+\end{theorem}
+
+\noindent\textbf{证明\ }
+只需证明对任意$N \in \mathbb{N}$，
+有$\lim\limits_{r \to 0}A_rf(x) = f(x), a.e. |x| \leqslant N$.
+不妨限制$r < 1$.
+则$A_r f(x)$的取值由$|x|<N+1$内的函数值决定.
+之后默认在这一区域上讨论问题.
+
+对任意给定的$\epsilon > 0 $，
+存在连续可积函数$g$，
+使得$\int |g-f| ~\mathrm{d}x<\epsilon $.
+而$g$满足$\lim\limits_{r \to 0}A_rg(x) = g(x)$.
+于是：
+\begin{align*}
+    \limsup\limits_{r \to 0}|A_r f(x) -f(x)| 
+    &= \limsup\limits_{r \to 0} \left|(A_rf(x) - A_r g(x)) + (A_rg(x) - g(x)) + (g(x) - f(x))\right| \\
+    &= \limsup\limits_{r \to 0} \left|(A_rf(x) - A_r g(x))  + (g(x) - f(x))\right| \\
+    &\leqslant H(f-g)(x) + |f-g|(x)
+\end{align*}
+
+记$E_{\alpha} = \{ x:  \limsup\limits_{r \to 0}|A_r f(x) -f(x)| > \alpha \}$.
+我们要证对任意的$\alpha > 0$，
+$m(E_\alpha) = 0$.
+再记$F_{\alpha} = \{  x: H(f-g)(x) > \alpha\}$，
+$G_{\alpha} = \{ x:|f-g|(x)> \alpha \}$.
+则：
+\begin{align*}
+    E_{\alpha} \subset F_{\alpha / 2} \cup G_{\alpha / 2},
+    ~~~~~m(E_{\alpha}) \leqslant m(F_{\alpha/ 2} ) + m(G_{\alpha/ 2} )
+\end{align*}
+
+根据Hardy-Littlewood极大定理，
+存在常数$C$，
+使得：
+\begin{align*}
+    m(F_{\alpha / 2}) \leqslant \frac{2C}{\alpha} \int |f-g| ~\mathrm{d}x < \frac{2C\epsilon}{\alpha}
+\end{align*}
+
+而另一边：
+\begin{align*}
+    m(G_{\alpha / 2}) \leqslant \frac{2}{\alpha}\int_{G_{\alpha / 2}} |f-g| ~\mathrm{d}x < \frac{2\epsilon}{\alpha}
+\end{align*}
+
+故：
+\begin{align*}
+    m(E_{\alpha}) \leqslant m(F_{\alpha/ 2} ) + m(G_{\alpha/ 2} ) < \frac{2C\epsilon}{\alpha}  + \frac{2\epsilon}{\alpha}
+\end{align*}
+
+由$\epsilon$的任意性，
+$m(E_\alpha) = 0$对任意的$\alpha > 0$成立，
+因此 $\limsup\limits_{r \to 0}|A_r f(x) -f(x)| =0 $，
+即$\lim\limits_{r \to 0} A_r f(x) = f(x) ,a.e.$ \proofqed
+
+对于函数$f \in L^1_{loc}$，
+定义$f$的Lebesgue集$L_f$为：
+\begin{align*}
+    L_f = \left\{ x : \lim\limits_{r \to 0} \frac{1}{m(B(r,x))}\int_{B(r,x)} |f(y) - f(x)| ~\mathrm{d}y \right\}
+\end{align*}
+
+则上述定理有一个等价的表述：
+\begin{theorem}
+    若$f \in L^1_{loc}$，则$m(L_f^c) = 0$.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+如果去掉Lebesgue集中的绝对值符号，
+这就是上一个定理的内容.
+现在为了能用上一个定理，
+需要利用三角不等式放缩把$f(x)$从绝对值符号中拿出来.
+
+任取$c \in \mathbb{C}$（将来用它代替$f(x)$）,
+在一个零测集$E_c$之外有：
+\begin{align*}
+    \lim\limits_{r \to 0} \frac{1}{m(B(r,x))}\int_{B(r,x)} |f(y) - c| ~\mathrm{d}y 
+    = |f(x) - c|
+\end{align*}
+
+取$\mathbb{C}$的一个可数稠密子集$D$，
+记$E = \bigcup_{c \in D}E_c$，
+则$E$也是零测集，
+而且对任意$x \notin E$和$\epsilon>0$，
+存在$c \in D$，
+使得$|f(x) - c| < \epsilon$，
+从而：
+\begin{align*}
+    &~~~~\limsup\limits_{r \to 0} \frac{1}{m(B(r,x))}\int_{B(r,x)} |f(y) - f(x)| ~\mathrm{d}y \\
+    &\leqslant \limsup\limits_{r \to 0} \frac{1}{m(B(r,x))}\int_{B(r,x)} |f(y) - c| + |f(x) - c| ~\mathrm{d}y  \\
+    &= 2|f(x) - c| < 2\epsilon
+\end{align*}
+由$\epsilon$的任意性可知定理成立.\proofqed
+
+最后，
+把均值函数定义中$x$的开球邻域$B(r,x)$换成任意收缩$x$的集合系$\{E_r\}$，
+就得到真正的Lebesgue微分定理：
+\begin{theorem}[Lebesgue微分定理]
+    设$f \in L^1_{loc}$.
+    有：
+    \begin{align*}
+        \lim\limits_{r \to 0} \frac{1}{m(E_r)} \int_{E_r} |f(y)-f(x)| ~\mathrm{d}y = 0
+    \end{align*}
+    对于几乎处处的$x$（$x \in L_f$）以及任意收缩到$x$的集合系$\{E_r\}$成立.
+\end{theorem}
+
+该定理可以推广至更一般的$\mathbb{R}^n$上的测度（不一定对$m$绝对连续）.
+此时我们对测度$\nu$多加一条要求.
+对于$\mathbb{R}^n$上的Borel测度$\nu$，
+如果它满足以下条件，
+就称它为正则测度：
+
+(1)（紧集有限）~对任意紧集有$\nu(K) < \infty$.
+
+(2)（外正则）~对任意Borel可测集$E$有$\nu(E) = \inf \{ \nu(U): E \subset U , U\text{是开集} \}$.
+
+\begin{note}
+    暂时接受这个正则性的设定，
+    之后（如果我能写到那里的话）详细讨论这个定义.
+    在Hardy-Littlewood极大定理的证明中事实上用到了正则性的条件，
+    但在处理$\nu$的奇异部分时，
+    正则性并不是自然就有的.
+\end{note}
+
+
+\begin{proposition}
+    设$\lambda$和$\mu$是$\mathbb{R}^n$上相互奇异的Borel正测度，
+    $\lambda+\mu$是正则测度，则$\lambda$和$\mu$分别是正则测度.
+\end{proposition}
+
+\noindent\textbf{证明\ }
+任取紧集$K \in \mathbb{R}^n$，
+$(\lambda + \mu)(K) < \infty$.
+因为$\lambda \perp \mu$，
+存在$A \in \mathbb{R}^n$，
+使得$\lambda$和$\mu$分别在$A$和$A^c$上恒为$0$.
+因此$\lambda(K) = \lambda(K \cap A^c) = (\lambda + \mu)(K \cap A^c) \leqslant (\lambda + \mu)(K) < \infty$，
+即$\lambda$是正则测度.
+同理，$\mu$是正则测度.\proofqed
+
+
+\begin{theorem}
+    设$\nu$是正则Borel符号测度或者复测度（$|\nu|$是正则测度），
+    $\mathrm{d} \nu = \mathrm{d}\lambda + f ~\mathrm{d}m$
+    是$\nu$的Lebesgue-Radon-Nikodym分解.
+    则对$m~a.e.$的$x \in \mathbb{R}^n$，有：
+    \begin{align*}
+        \lim\limits_{r \to 0} \frac{\nu(E_r)}{m(E_r)} = f(x)
+    \end{align*}
+    对任意收缩到$x$的集合系$\{E_r\}_{r > 0}$成立.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+因为$\mathrm{d} |\nu| = \mathrm{d}|\lambda| + |f| ~\mathrm{d}m$，
+$\mathrm{d}\lambda \perp f \mathrm{d}m$，
+因此二者都是正则测度.
+因为$f \in L^1_{loc}$，
+所以根据Lebesgue微分定理：
+\begin{align*}
+    \lim\limits_{r \to 0} \frac{\int_{E_r} f ~\mathrm{d} m}{m(E_r)} = f(x),~~~m ~a.e.
+\end{align*}
+
+我们只需证明：
+\begin{align*}
+    \lim\limits_{r \to 0} \frac{\lambda(E_r)}{m(E_r)} = 0,~~~m ~a.e.
+\end{align*}
+
+
+类似于Lebesgue微分定理的证明，
+不妨取$E_r = \{ B(r,x)\}$.
+设$A$是使$m(A^c) = 0$的$\lambda$零测集，
+并记：
+\begin{align*}
+    F_k = \left\{ x\in A : \limsup\limits_{r \to 0} \frac{|\lambda |(B(r,x))}{m(B(r,x))} > \frac{1}{k}\right\}
+\end{align*}
+
+只需证$m(F_k) = 0$对任意的$k$成立即可.
+仿照Hardy-Littlewood极大定理的证明方法.
+因为$\lambda$是正则测度，
+对任意的$\epsilon > 0$，
+能取到开集$U \supset A $，
+使得$|\lambda|(U) < \epsilon$.
+对任意的$x \in F_k$，
+均存在以$x$为中心的开球$B_x \subset U$使得$|\lambda| (B_x) > \dfrac{1}{k}m(B_x)$.
+对于任意的$c < m(F_k)$，
+从$F_k$的开球覆盖$V = \bigcup_{x \in F_x} B_x$中能取出有限个互不相交的开球$B_{x_1},\cdots ,B_{x_J}$，
+使得：
+\begin{align*}
+    c < 3^n \sum_{j=1}^{J} m(B_{x_j}) \leqslant 3^n \sum_{j=1}^{J} k |\lambda|(B_x) \leqslant 3^n k |\lambda|(U) < 3^n k \epsilon
+\end{align*}
+
+再取$c \to m(F_k)$即可. \proofqed
+
+
+\subsection{微积分基本定理}
+\setcounter{thmsubsec}{1}
+
+我们将Lebesgue微分定理应用到一元函数微积分上（默认取Lebesgue测度）.
+我们曾经有过结论：
+$\mathbb{R}$上的正则Borel测度$\mu_F$等价于一种分布函数$F$，
+满足单调递增和右连续性.
+$\mu_F((a,b]) = F(b)-F(a)$.
+这给定理的应用提供了基本前提.
+
+\begin{theorem}[Lebesgue定理]
+    设$F:\mathbb{R} \to \mathbb{R}$是单调递增的函数，记$G(x) = F(x+)$.
+
+    (1)~$F$的不连续点集是可数集.
+
+    (2)~$F$和$G$几乎处处可微，$F'=G',a.e.$
+
+    (3)~$\int_a^b F'(x) \leqslant F(b)-F(a)$.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+
+(1)~
+因为$F$单调递增，
+区间族$\{(F(x-),F(x+))\}_{x \in \mathbb{R}}$两两无交.
+考虑不连续点集，
+即$\mathcal{D} = \{ x:(F(x-),F(x+)) \ne \varnothing  \}$.
+由有理数的稠密性以及选择公理，
+存在选择函数$\phi : \mathcal{D} \to \mathbb{Q}$，
+使得对于$I \in \mathcal{D}$，
+$\phi(I) \in I$.
+由$\mathcal{D}$中区间两两无交可知$\phi$是单射，
+因此$\mathcal{D}$是可数集.
+
+(2)~$G$是单调递增的右连续函数，
+且在$F$的连续点上$G=F$.
+注意到：
+\begin{align*}
+    \setstretch{1.25}
+    G(x+h) - G(x) = 
+    \begin{cases}
+        \mu_G((x,x+h]), &\quad h > 0 \\
+        -\mu_G((x+h,x]), &\quad h < 0 
+    \end{cases}
+\end{align*}
+\setstretch{1.5}
+
+集合系$\{ (x-r,x] \}$和$\{ (x,x+r] \}$收缩到$x$.
+因此，
+对测度$\mu_G$使用Lebesgue微分定理，
+密度函数就是通常的导数$G'(x)$，
+它几乎处处存在.
+
+设$H = G-F$，
+还要去证$H$几乎处处为$0$.
+记$\{ x_j \}$为$H > 0$的点集.
+对任意的正整数$N$，
+有$\sum_{\{ j:|x_j| < N \}} H(x_j) < \infty$.
+设$\delta_j$为$x_j$处的点测度，
+$\mu = \sum_j H(x_j) \delta_j$.
+则$\mu$是正则测度，且$\mu \perp m$.
+此时有：
+\begin{align*}
+    \left| \frac{H(x+h)-H(x)}{h} \right| \leqslant \frac{H(x+h) - H(x)}{|h|} \leqslant \frac{\mu([x-|h|,x+|h|])}{|h|}
+\end{align*}
+
+因为集合系$\{[x-r,x+r]\}$收缩到$x$，
+根据Lebesgue微分定理，
+不等式链右侧对$h$的极限几乎处处存在且为$0$，
+故$H'(x)= 0,a.e.$
+
+(3)~对$\mu_G$做Lebesgue分解：$\mu_G = \mu_{ac} + \mu_s$，
+其中$\mu_{ac}$和$\mu_{s}$分别为绝对连续部分和奇异部分.
+根据Lebesgue微分定理，有：
+\begin{align*}
+    \mu_{ac}((a,b]) = \int_a^b G'(x) ~\mathrm{d}x = \int_a^b F'(x) ~\mathrm{d}x
+\end{align*}
+
+因此：
+\begin{align*}
+    \int_a^b F'(x) ~\mathrm{d}x
+    = \mu_{ac}((a,b)) 
+    \leqslant \mu_{ac}((a,b)) + \mu_{s}((a,b))
+    = G(b-) - G(a+) \leqslant F(b) - F(a)
+\end{align*}
+\proofqed
+
+\begin{note}
+    证明的过程提示我们，
+    一个单调递增函数所诱导的测度可以先分解出离散的部分（一些点测度的线性组合），
+    剩余部分再分解为绝对连续部分和奇异部分.
+\end{note}
+
+上述定理说清楚了$\mathbb{R}$上正测度与单调递增函数的关系.
+对于一般的复测度，
+则要用有界变差函数.
+
+对于函数$F:\mathbb{R} \to \mathbb{C}$，
+先定义全变差函数$T_F(x)$.
+它大致是指函数总变化量：
+\begin{align*}
+    T_F(x) = \sup \left\{ \sum_{j=1}^{n} |F(x_j) - F(x_{j-1})|: n \in \mathbb{N} , -\infty < x_0 < \cdots < x_n = x \right\}.
+\end{align*}
+
+若$T_F(\infty) < \infty$，
+则称$F$是有界变差函数.
+有界变差函数空间记作$BV$.
+这一定义可以限制在任何区间$[a,b]$.
+我们称$T_F(b)-T_F(a)$称函数$F$在$[a,b]$上的全变差.
+若全变差是有限值，
+就称$F$是$[a,b]$上的有界变差函数，
+记作$F \in BV([a,b])$.
+
+\begin{note}
+    全变差函数是单调递增函数，
+    这正是对应全变差测度$|\nu|$的函数.
+\end{note}
+
+\begin{proposition}
+    (1)~若$F:\mathbb{R} \to \mathbb{R}$是有界的单调递增函数，
+    则$T_F(x) = F(x) - F(-\infty)$，从而$F \in BV$.
+
+    (2)~若$F,G \in BV$，
+    $a,b \in C$，
+    则$aF+bG \in BV$（BV是复线性空间）.
+
+    (3)~若$F$在$\mathbb{R}$上可微且$F'$有界，
+    则$F \in BV([a,b])$对任意的$-\infty < a < b < \infty$成立.
+
+\end{proposition}
+
+\noindent\textbf{证明\ }
+
+(1)~当$F$是单调递增函数，
+全变差定义中的绝对值符号可以直接去掉，
+直接计算可知$T_F(x) = F(x) - F(-\infty)$.
+
+(2)~只需证$T_{aF}(x) = a T_F(x)$和$T_{F+G}(x) \leqslant T_F(x) + T_G(x)$：
+\begin{align*}
+    T_{aF}(x) &= \sup \left\{ \sum_{j=1}^{n} |aF(x_j) - aF(x_{j-1})|: n \in \mathbb{N} , -\infty < x_0 < \cdots < x_n = x \right\} \\
+    &= a \sup \left\{ \sum_{j=1}^{n} |F(x_j) - F(x_{j-1})|: n \in \mathbb{N} , -\infty < x_0 < \cdots < x_n = x \right\} \\
+    &= aT_F(x)
+\end{align*}
+\begin{align*}
+    T_{F+G}(x) &= \sup \left\{ \sum_{j=1}^{n} |(F+G)(x_j) - (F+G)(x_{j-1})|: n \in \mathbb{N} , -\infty < x_0 < \cdots < x_n = x \right\} \\
+    &\leqslant \sup \left\{ \sum_{j=1}^{n} \left[|F(x_j) - F(x_{j-1})| + |G(x_j) - G(x_{j-1})|\right]: n \in \mathbb{N} , -\infty < x_0 < \cdots < x_n = x \right\} \\
+    &\leqslant \sup \left\{ \sum_{j=1}^{n} |F(x_j) - F(x_{j-1})|: n \in \mathbb{N} , -\infty < x_0 < \cdots < x_n = x \right\} \\
+    &~~~~+\sup \left\{ \sum_{j=1}^{n} |G(x_j) - G(x_{j-1})|: n \in \mathbb{N} , -\infty < x_0 < \cdots < x_n = x \right\} \\
+    &= T_F(x) + T_G(x)
+\end{align*}
+
+(3)~设$\mathbb{R}$上有$|F'(x)|< M$.
+根据拉格朗日中值定理：
+\begin{align*}
+    T_F(b)-T_F(a) &= \sup \left\{ \sum_{j=1}^{n} |F(x_j) - F(x_{j-1})|: n \in \mathbb{N} , a = x_0 < \cdots < x_n = b \right\} \\
+    &\leqslant \sup \left\{ \sum_{j=1}^{n} M( x_j - x_{j-1}): n \in \mathbb{N} , a = x_0 < \cdots < x_n = b \right\} \\
+    &= M(b-a)
+\end{align*}
+\proofqed
+
+\begin{lemma}
+    设$F \in BV$是实值函数，
+    则$T_F + F$和$T_F - F$是单调递增函数.
+\end{lemma}
+
+\noindent\textbf{证明\ }
+任取$-\infty < x < y < \infty$以及$[x,y]$上的一个分割$x < x_0 < \cdots < x_n = y$.
+有：
+\begin{align*}
+    T_F(y) - T_F(x) \geqslant \sum_{j=1}^{n} |F(x_j)-F(x_{j-1})|
+    \geqslant \sum_{j=1}^{n} (F(x_j)-F(x_{j-1}))
+    = F(y) - F(x)
+\end{align*}
+
+即$F(y) \geqslant F(x)$. \proofqed
+
+\begin{theorem}
+    (1)~$F \in BV$当且仅当$\mathrm{Re} F \in BV$和$\mathrm{Im} F \in BV$.
+
+    (2)~设$F: \mathbb{R} \to \mathbb{R}$，
+    $F \in BV$当且仅当$F$可表示为两个单调递增的有界函数之差，
+    可以取为$\dfrac{1}{2}(T_F + F)$和$\dfrac{1}{2}(T_F - F)$.
+
+    (3)~设$F \in BV$，
+    则$F$在$\overline{\mathbb{R}}$上处处存在左右极限.
+
+    (4)~设$F \in BV$，
+    $F$的不连续点集是可数集.
+
+    (5)~设$F \in BV$，
+    $G(x) = F(x+)$，
+    则$F'$和$G'$都存在且几乎处处相等.
+\end{theorem}
+
+对于实值函数$F \in BV$，
+上述定理(2)的表示称为Jordan分解.
+其中，$\dfrac{1}{2}(T_F + F)$和$\dfrac{1}{2}(T_F - F)$分别称为$F$的正变差和负变差部分.
+
+有了以上基础，
+我们可以把复测度与有界变差函数联系起来.
+准确来说，
+是考虑正规有界变差函数空间$NBV$：
+\begin{align*}
+    NBV = \{ F \in BV : \textbf{$F$右连续且$F(-\infty) = 0$} \}
+\end{align*}
+
+\begin{note}
+    对于任意的$F \in BV$，
+    那么通过$G(x) = F(x+) - F(-\infty)$总能让它正规化.
+\end{note}
+
+\begin{lemma}
+    若$f \in BV$，
+    则$T_F(-\infty) = 0$.
+    若$F$还右连续，
+    则$T_F$也右连续.
+\end{lemma}
+
+\noindent\textbf{证明\ }
+对任意的$\epsilon > 0$和$x \in \mathbb{R}$，
+存在分割$-\infty < x_0 < \cdots < x_n = x$，
+使得：
+\begin{align*}
+    T_F(x) - T_F(x_0) \geqslant \sum_{j=1}^{n}|F(x_j) - F(x_{j-1})| \geqslant T_F(x) - \epsilon
+\end{align*}
+从而$T_F(x_0) < \epsilon$.
+因为$T_F(x_0)$单调递增，
+对任意的$x<x_0$，
+有$T_F(x) < \epsilon$.
+由$\epsilon$的任意性可知$T_F(-\infty) = 0$.
+
+设$F$右连续.
+对任意$\epsilon > 0$，
+存在$\delta>0$，
+使得当$0 < \Delta x < \delta$时，
+有$|F(x+\Delta x) - F(x)| < \epsilon$和
+$T_F(x + \Delta x) - T_F(x+) < \epsilon$同时成立.
+
+反证法.
+假设$T_F(x+) - T_F(x) = a > 0$.
+直观上，
+虽然$\Delta x$很小时$F(x+\Delta x) - F(x)$会充分小，
+但$T_F(x + \Delta x) - T_F(x)$却不会充分小.
+考虑到定义$T_F(x + \Delta x) - T_F(x)$时用到的分割中又包含一个更小的
+$F(x + \Delta x) - F(x)$，
+在递归的过程中会产生矛盾.
+现在严格地说明这件事.
+
+取$\epsilon < \frac{a}{4}$.
+对于$0 < \Delta x < \delta$，
+总存在分割$x = x_0 < \cdots < x_n = x+ \Delta x$，
+使得：
+\begin{align*}
+    \sum_{j=1}^{n} |F(x_j) - F(x_{j-1})| \geqslant \frac{3}{4} (T_F(x + \Delta x) - T_F(x) ) = \frac{3a}{4} 
+\end{align*}
+
+将$|F(x_1) - F(x)| < \epsilon$拆出来：
+\begin{align*}
+    \sum_{j=2}^{n} |F(x_j) - F(x_{j-1})| \geqslant \frac{3a}{4} - \epsilon
+\end{align*}
+
+对于$[x,x_1]$，
+有可以取分割$x<x'_0 < \cdots < x'_n = x_1$，
+使得：
+\begin{align*}
+    \sum_{j=1}^{n} |F(x'_j) - F(x'_{j-1})| \geqslant \frac{3a}{4}
+\end{align*}
+
+因此：
+\begin{align*}
+    T_F(x+\Delta x) - T_F (x) 
+    \geqslant \sum_{j=1}^{n} |F(x'_j) - F(x'_{j-1})| + \sum_{j=2}^{n} |F(x_j) - F(x_{j-1})| \geqslant \frac{3a}{2} - \epsilon
+\end{align*}
+
+但另一方面：
+\begin{align*}
+    T_F(x + \Delta x) - T_F(x) 
+    = T_F(x + \Delta x) - T_F(x+) +  T_F(x+) - T_F(x) 
+    \leqslant a+\epsilon 
+\end{align*}
+
+矛盾. \proofqed
+
+\begin{theorem}
+    设$\mu$是$\mathbb{R}$上的Borel复测度，
+    $F(x) = \mu((-\infty,x])$，
+    则$F \in NBV$.
+    反之，若$F \in NBV$，
+    则存在唯一的Borel复测度$\mu_F$，
+    使得$F(x) = \mu((-\infty,x])$，
+    且$|\mu_F| = \mu_{T_F}$.
+\end{theorem}
+\noindent\textbf{证明\ }
+利用$F(x) = \mu((-\infty,x])$将测度的Jordan分解与$NBV$函数的Jordan分解相互转化即可.
+这里证明当$F \in NBV$时，
+$|\mu_F| = \mu_{T_F}$.
+
+(1)~记$G(x) = |\mu_F|((-\infty,x])$.
+由$|\mu_F|(E) \geqslant |\mu_F(E)|$可知：
+\begin{align*}
+    G(x) = |\mu_F|((-\infty,x]) \geqslant |\mu_F((-\infty.x])| = T_F(x)
+\end{align*}
+
+(2)~对于区间$[a,b]$，
+$a = x_0< x_1 < b$是一个特殊的分割，
+因此$|F(b)-F(a)| \leqslant T_F(b)-T_F(a)$.
+即$|\mu_F((a,b]) \leqslant \mu_{T_F}((a,b])|$.
+注意$\mathbb{B}_\mathbb{R}$是左开右闭区间生成的$\sigma$代数，
+而根据测度的上下连续性，
+所有满足$|\mu_F(E)| \leqslant \mu_{T_F}(E)$的集合构成单调系.
+因此根据单调系定理，
+$|\mu_F(E)| \leqslant \mu_{T_F}(E)$对一切$E \in \mathcal{B}_{\mathbb{R}}$成立.
+
+(3)~
+利用$(2)$去证$|\mu_F|(E) \leqslant \mu_{T_F}(E)$.
+为此，我们给出$|\mu_F|(E)$的两个表法：
+\begin{align*}
+    \mu_1 (E) &= \sup \left\{ \sum_{j=1}^{n} |\mu_F (E_j) | : n \in \mathbb{N}, \{E_j\}\text{是$E$的一个划分} \right\} \\
+    \mu_2 (E) &= \sup \left\{ \left|\int_E f ~\mathrm{d}\mu_F \right| : |f| \leqslant 1 \right\}
+\end{align*}
+
+(3.1)~先证$\mu_2(E) = |\mu_{F}|(E) $. 
+对于任意的$f \in L^1(\mu_F)$且$|f| \leqslant 1$，
+有：
+\begin{align*}
+    \left| \int_E f ~\mathrm{d}\mu_F \right| \leqslant \int_E |f| ~\mathrm{d} |\mu_F| = |\mu_F| (E) 
+\end{align*}
+
+因此$\mu_2 (E) \leqslant |\mu_F|(E)$.
+取$f = \dfrac{|\mu_F|}{\mu_F}$，
+则$\left| \int_E f ~\mathrm{d}\mu_F \right| = |\mu_F|(E)$.
+因此$\mu_2 (E) = |\mu_F|(E)$.
+
+(3.2)~再证$\mu_1(E) = \mu_2(E) = |\mu_F|(E)$.
+首先，
+对于$E$的任意有限划分$\{E_j\}$，
+我们有：
+\begin{align*}
+    \sum_{j=1}^{n} |\mu_F (E_j) |
+    \leqslant \sum_{j=1}^{n} |\mu_F| (E_j) 
+    = |\mu_F|(E)
+\end{align*}
+
+因此$\mu_1(E) \leqslant |\mu_F|(E) = \mu_2 (E)$.
+
+对于另一个方向的不等号，
+利用简单函数逼近来实现.
+设$\phi = \sum_{j=1}^{n}c_j \chi_{E_j}$是简单函数，
+且满足$|\phi| \leqslant 1$，
+我们有：
+\begin{align*}
+    \left| \int_E \phi(x) ~\mathrm{d}\mu_F \right|
+    = \left| \sum_{j=1}^{n} \int c_j \chi_{E_j}~\mathrm{d}\mu_F \right|
+    \leqslant \sum_{j=1}^{n} \left| c_j \right| \cdot |\mu_F(E_j)| 
+    \leqslant \sum_{j=1}^{n} |\mu_F(E_j)| \leqslant \mu_1(E)
+\end{align*}
+
+
+对于任意的$f \in L^1(\mu_F)$且$|f| \leqslant 1$，
+取一简单函数列$\phi_k(x)$，
+满足$|\phi_k(x)| \leqslant 1$
+且$\phi_k (x) \to f$.
+则：
+\begin{align*}
+    \left|\int_E f ~\mathrm{d}\mu_F \right| = 
+    \lim\limits_{k \to \infty}  \left|\int_E \phi_k(x) ~\mathrm{d}\mu_F \right|
+    \leqslant \mu_1(E)
+\end{align*}
+因此$\mu_2(E) \leqslant \mu_1(E)$，
+从而$\mu_1(E) = \mu_2(E) = |\mu_F|(E)$.
+
+(4)~
+\begin{align*}
+    |\mu_F| (E)
+    \leqslant \mu_1(E) 
+    &= \sup \left\{ \sum_{j=1}^{n} |\mu_F (E_j) | : n \in \mathbb{N}, \{E_j\}\text{是$E$的一个划分} \right\} \\
+    &\leqslant \sup \left\{ \sum_{j=1}^{n} \mu_{T_F} (E_j) : n \in \mathbb{N}, \{E_j\}\text{是$E$的一个划分} \right\} \\
+    &= \mu_{T_F}(E)
+\end{align*}
+
+综合(1)(4)可知，
+$|\mu_F| = \mu_{T_F}$. \proofqed
+
+
+于是我们把复测度翻译成了NBV函数.
+自然地，
+我们也可以把复测度的奇异和绝对连续概念用函数的方式来表达.
+以下定理是直接应用Lebesgue微分定理的结果：
+
+\begin{theorem}
+    若$F \in NBV$，
+    则$F' \in L^1(m)$.
+    $\mu_F \perp m$当且仅当$F' = 0,a.e.$
+    $\nu_F \ll m$当且仅当$F(x) = \int_{-\infty}^x F'(t) ~\mathrm{d}t$.
+\end{theorem}
+
+我们曾经给过测度绝对连续的一个等价表述，
+大致意思是只要让$\mu(E)$充分小就能让$\nu(E)$充分小.
+现在从函数的角度来叙述这个想法.
+我们称函数$F: \mathbb{R} \to \mathbb{C}$是绝对连续的，
+如果对任意的$\epsilon > 0$，
+存在$\delta > 0$，
+使得对任意有限个两两无交的区间$\{ (a_j , b_j) \}_{j=1}^{N}$
+只要满足长度之和小于$\delta$，
+就有$\sum_{j=1}^{N} |F(b_j) - F(a_j)| < \epsilon$.
+
+
+\begin{proposition}
+    若$F \in NBV$，
+    则$F$绝对连续当且仅当$\mu_F \ll m$.
+\end{proposition}
+
+\noindent\textbf{证明\ }
+$\mu_F \ll m \Rightarrow F$绝对连续是显然的.
+假设$F$绝对连续.
+设$E$是Borel集，
+且$m(E) = 0$，
+则存在递减开集列$U_1 \supset \cdots \supset E$使得$m(U_1) < \delta$，
+以及$\mu_F(U_j) \to \mu_F(E)$.
+注意每个开集$U_j$都可以表为一列两两无交的开区间$\{ (a_j^k, b_j^k) \}$之并.
+我们有：
+\begin{align*}
+    |\mu_F(U_j)| = \sum_{k=1}^{\infty}|\mu_F((a_j^k,b_j^k))|
+    \leqslant  \sum_{k=1}^{\infty} |F(b_j^k) - F(a_j^k)| < \epsilon
+\end{align*}
+
+因此$\mu_F(E) \leqslant \epsilon$.
+由$\epsilon$的任意性，
+$\mu_F(E) = 0$.
+因此$\mu_F \ll m$. \proofqed
+
+
+
+
+\begin{corollary}
+    若$f \in L^1(m)$，
+    则函数$F(x) = \int_{-\infty}^{x}f(t) ~\mathrm{d}t$是绝对连续的$NBV$函数，
+    $f \in F'~a.e.$
+    反之，
+    若$F \in NBV$且绝对连续，
+    则$F' \in L^1(m)$和$F(x) = \int_{\infty}^{x} F'(t) ~\mathrm{d}t$.
+\end{corollary}
+
+\begin{note}
+    绝对连续是一种较强的连续性.
+    若$F$是绝对连续函数，则它是一致连续函数，因此也是连续函数.
+    另外，如果$F$可导且导函数有界，
+    则绝对连续与Lipschitz连续等价.
+\end{note}
+
+\begin{lemma}
+    若$F$是$[a,b]$是绝对连续函数，
+    则$F \in BV([a,b])$.
+\end{lemma}
+
+\noindent\textbf{证明\ }
+反证法. 
+假设$F$不是$[a,b]$上的有界变差函数，
+即$T_F(b)-T_F(a) = \infty$.
+这意味着无论对$[a,b]$取多细的分割（区间长度小于$\delta$），
+总存在小区间，
+其上的全变差为$\infty > \epsilon$，
+与$F$的绝对连续性矛盾. \proofqed
+
+\begin{theorem}[微积分基本定理]
+    若$-\infty < a < b < \infty$，
+    $F: [a,b] \to \mathbb{C}$，下列命题等价：
+
+    (1)~$F$在$[a,b]$上绝对连续.
+
+    (2)~存在函数$f \in L^1([a,b])$，
+    使得$F(x) - F(a) = \int_{a}^{x} f(t) ~\mathrm{d}t$.
+
+    (3)~$F$在$[a,b]$上几乎处处可微，
+    $F' \in L^1([a,b])$，且$F(x) - F(a) = \int_{a}^{x}F'(t)~\mathrm{d}t$. 
+\end{theorem}
+
+\noindent\textbf{证明\ }
+此前对于$NBV$函数讨论能得到$(3) \Rightarrow (2)$和$(2) \Rightarrow (1)$都是之前一些命题的直接结果.
+而如果$F$在$[a,b]$上绝对连续，
+则$F$是连续的有界变差函数，
+它与$NBV$函数只相差一个常数，
+因此根据推论3.5.10，$(1) \Rightarrow (3)$. \proofqed
+
+我们从测度分解的角度对本节目前为止的内容做一个总结.
+对于$\mathbb{R}^n$上的复测度$\mu$，
+如果$\mu(\{x\}) = 0$对一切$x \in \mathbb{R}^n$成立，
+则称$\mu$是连续测度.
+否则，
+可以把$\mu(\{x\}) \ne 0$的离散部分$\mu_d$分解出来，
+使得剩余部分成为连续测度.
+易见$\mu_d$的非零点集是可数集
+（从而与$m$相互奇异）且测度之和绝对收敛.
+对于连续部分，
+可以Lebesgue分解为绝对连续部分$\mu_{ac}$和奇异连续部分$\mu_{sc}$.
+最终得到一个更完善的分解$\mu = \mu_d  + \mu_{ac} + \mu_{sc}$.
+
+\begin{note}
+    从函数角度来理解$\mathbb{R}$测度分解.
+    一般的复测度可以看成是有界变差函数$BV$诱导出来的.
+    它处处存在左右极限，
+    可能既不左连续也不右连续，
+    但不连续点是可数集.
+    这些不连续点（跳跃间断点）正是相应测度离散部分的来源.
+    通过把BV标准化为NBV（关键是取了右极限函数），
+    我们将所有的不连续点都统一修改为右连续点，
+    这是为了适配我们$\mu_F((a,b]) = F(b) - F(a)$的定义.
+    点测度也因此可以统一表示为$\mu_F(\{x \}) = F(x) - F(x-)$.
+    将NBV函数中的不连续部分以分段常值函数的形式剔除，
+    就得到一个连续函数，对应于测度的连续部分.
+
+    连续测度可以分出绝对连续和奇异连续部分，
+    连续的NBV函数也可以如此.
+    奇异连续的函数，
+    也就是满足$F \in NBV$，$F'=0,a.e.$且非常值的连续函数，
+    或许不易想象.
+    Cantor函数是一个典型的例子，
+    它是一个单调递增且导数几乎处处为$0$的函数.
+    事实上还存在严格单调递增的例子.
+\end{note}
+
+
+
+
+若$F \in NBV$，
+函数$g$对$\mu_F$的积分可以记为$\int g ~\mathrm{d}F$.
+这如同黎曼积分中把$\mathrm{d}$当作微分记号时产生的关系.
+这种积分称为Lebesgue-Stieltjes积分.
+利用这个记号，
+我们可以恢复黎曼积分中的各种积分公式.
+
+\begin{theorem}[分部积分]
+    设$F,G \in NBV$，且至少其中之一是连续函数，
+    则对$-\infty < a < b < \infty$有：
+    \begin{align*}
+        \int_{(a,b]} F ~\mathrm{d}G + \int_{(a,b]} G ~\mathrm{d}F
+        = F(b)G(b) - F(a)G(a)
+    \end{align*}
+\end{theorem}
+\noindent\textbf{证明\ }
+由Jordan分解定理，
+不妨设$F,G$是单调递增的，
+$G$是连续函数.
+记$\Omega = \{ (x,y) : a < x < y \leqslant b \}$.
+利用Fubini定理去计算$\mu_F \times \mu_G (\Omega)$：
+\begin{align*}
+    \mu_F \times \mu_G (\Omega)
+    &= \int_{(a,b]} \int_{(a,y]} ~\mathrm{d}F(x) \mathrm{d}G(y) \\
+    &= \int_{(a,b]} (F(y)-F(a))  ~\mathrm{d}G(y) \\
+    &= \int_{(a,b]} F(y)~ \mathrm{d}G(y) - F(a)(G(b)-G(a))
+\end{align*}
+
+另一方面，因为$G(x) = G(x-)$，有：
+\begin{align*}
+    \mu_F \times \mu_G (\Omega)
+    &= \int_{(a,b]} \int_{[x,b]} ~\mathrm{d}G(y) \mathrm{d}F(x) \\
+    &= \int_{(a,b]} (G(b) - G(x-)) \mathrm{d}F(x) \\
+    &= G(b)(F(b) - F(a)) -  \int_{(a,b]}  G(x) \mathrm{d}F(x) \\
+\end{align*}
+
+两式相减即可. \proofqed
+
+\begin{note}
+    涉及不连续的$F \in NBV$，
+    必须小心点测度对积分值的影响.
+    这里如果把左开右闭区间$(a,b]$改成$[a,b]$，
+    则相应地，$F(a)G(a)$要改成$F(a-)G(a-)$.
+\end{note}
+
+\begin{note}
+    如果$F$和$G$都不连续，
+    那么从证明过程中可以发现，
+    公式中将会引入$F(a)G(b)$等交叉项.
+    若想保持分部积分的形式，
+    需要把积分中的函数写成平均值的形式：
+    \begin{align*}
+        \int_{(a,b]} \frac{F(x) + F(x-)}{2} ~\mathrm{d}G(x) 
+        + \int_{(a,b]} \frac{G(x) + G(x-)}{2} ~\mathrm{d}F(x)
+        = F(b)G(b) - F(a)G(a) 
+    \end{align*}
+\end{note}
+
+\begin{theorem}[积分换元公式]
+    设$G$是$[a,b]$上连续的单调递增函数，
+    $G(a) = c , G(b) = d$.
+
+    (1)~若$E \subset [c,d]$是Borel集，
+    则$m(E) = \mu_G (G^{-1}(E))$.
+
+    (2)~设$f$是$[c,d]$上Borel可测且可积的函数，
+    则$\int_c^d f(y) ~\mathrm{d} y = \int_{a}^{b} f(G(x)) ~\mathrm{d}G(x)$.
+    特别地，
+    若$G$绝对连续，
+    则$\int_c^d f(y) ~\mathrm{d} y = \int_{a}^{b} f(G(x)) G'(x) ~\mathrm{d}x$.
+\end{theorem}
+\noindent\textbf{证明\ }
+
+(1)~先证明$E$是左开右闭区间$E = (\alpha , \beta)$的情形.
+此时$G^{-1}(E)$也是一个左开右闭区间$(G^{-1}(\alpha) , G^{-1}(\beta)]$.
+则有：
+\begin{align*}
+    \mu_G (G^{-1}(E)) = \mu_G ((G^{-1}(\alpha) , G^{-1}(\beta)]) 
+    = G\circ G^{-1} (\beta) -  G\circ G^{-1} (\alpha) = \beta - \alpha = m(E)
+\end{align*}
+
+令$\mathcal{S}$是$[c,d]$上全体左开右闭区间构成的集合，
+$\mathcal{C} = \{ E \subset [c,d], E \in \mathcal{B}_{[c,d]} : \mu_G(G^{-1}(E)) = m(E)  \}$.
+易见$\mathcal{S} \subset \mathcal{C}$，
+且$\sigma(\mathcal{S}) = \mathcal{B}_{[c,d]}$.
+根据单调系定理，
+要证$\mathcal{C} = \mathcal{B}_{[c,d]}$，
+只需证$\mathcal{C}$是单调系.
+
+任取$\mathcal{C}$中的递增集合列$\{E_j\}$，
+满足$\bigcup_{j=1}^{\infty} E_j = E$.
+则因为函数原像集保持并集：
+\begin{align*}
+    G^{-1}(E) = G^{-1}\left( \bigcup_{j=1}^{\infty} E_j  \right) = \bigcup_{j=1}^{\infty} G^{-1}(E_j)
+\end{align*}
+
+因此，根据测度的下连续性：
+\begin{align*}
+    \mu_G ( G^{-1}(E)) = \mu_G \left( \bigcup_{j=1}^{\infty} G^{-1}(E_j) \right) = \lim\limits_{j \to \infty} \mu_G(G^{-1}(E_j)) = \lim\limits_{j \to \infty} m(E_j) = m(E)
+\end{align*}
+
+对于递减集合列，证明方法类似，
+只需利用原像集保持交集与测度的上连续性即可.
+这样就证明了$\mathcal{C}$是单调系，
+从而$\mathcal{C} = \mathcal{B}_{[c,d]}$.
+
+(2)~先证$f$是示性函数的情形.
+对于(1)中的集合$E$，
+有：
+\begin{align*}
+    \int_{a}^{b} \chi_E(G(x)) ~\mathrm{d}G(x) 
+    = \int_{a}^{b} \chi_E(G(x)) ~\mathrm{d}\mu_G 
+    = \mu_G (G^{-1}(E))
+    = m(E)
+    =  \int_{c}^{d} \chi_E(y) ~\mathrm{d}y
+\end{align*}
+然后可以用熟悉的套路推广：
+示性函数$\to$简单函数$\to$$f \in L^+(\mu)$$\to$$f \in L^1$.\proofqed
+

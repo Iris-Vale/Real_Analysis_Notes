@@ -1,0 +1,1196 @@
+\clearpage
+
+\section{测度}
+
+\subsection{引入}
+\setcounter{thmsubsec}{1}
+
+测度是对集合``大小''的衡量.
+我们希望把这一概念还原为基本的数学性质. 以 $\mathbb{R}^n$
+为例，我们一般会认为其上的测度 $\mu : \mathcal{P}
+(\mathbb{R}^n) \rightarrow [0, \infty]$ 至少应该满足以下的性质：
+\begin{enumerate}
+  \item （可加性）设 $\{ E_i \}$
+  是一族互不相交的子集，则：$\mu (E_1 \cup E_2 \cup \ldots) = \mu
+  (E_1) + \mu (E_2) + \cdots$
+  
+  \item 全等的子集有相同的测度.
+  
+  \item 单位半开闭矩体的测度为 $1$.
+\end{enumerate}
+但光这些性质就已经产生矛盾. 考察如下的构造：
+
+\begin{example}
+  对于 $x, y \in [0, 1)$，规定 $x \sim y$ 当且仅当 $x - y \in
+  \mathbb{Q} $. 这是 $\mathbb{R}$ 上的等价关系.
+  根据选择公理，可以从每个等价类中选一个元素出来组成集合
+  $W$.
+\end{example}
+
+我们注意到 $[0, 1)$ 可以被分解为 $W$ 的一些有理平移 $W_r$
+的无交并. 所谓有理平移，直观上是指 $W + \{ r \}$, $r \in
+\mathbb{Q} \cap [0,
+1)$，它依然是从每个等价类中选一个元素出来组成的集合，且根据性质2，$\mu
+(W) = \mu (W + \{ r \})$. 但我们希望保持它是 $[0, 1)$
+的子集，于是定义 $W_r$ 为 $W + \{ r \}$ 超出 $[0, 1)$
+的部分整体减去 $1$ 所得的集合. \ 这样，$W_r \subset [0,
+1)$，且 $\mu (W) = \mu (W_r)$. 于是利用性质1和3有：
+
+\begin{align}
+  1 = \mu ([0, 1)) & = \mu \left( \bigcup_r W_r \right) 
+   = \sum _r \mu (W_r) 
+   = \sum_r  \mu (W) 
+   \nonumber
+\end{align}
+
+但不论 $\mu (W) = 0$ 还是 $\mu (W) > 0$ ，$\sum_r  \mu (W)$
+都不可能是 $1$. 因此 $W$ 是一个不可测集.
+
+为了应对不可测集的挑战，需要对这一测度的分析“打补丁”.
+有三种方式：
+\begin{enumerate}
+  \item 认为无限可加性太强，将该条件减弱至有限可加性.
+  但是此路不通.
+  事实上，Banach和Tarski证明了神奇的结论：$\mathbb{R}^n$
+  中任意一个有界开集 $U$
+  可以分解为有限个子集的无交并，使得这些子集经过全等变换（平移、旋转）后以无交并的形式拼成另一个任意给定的有界开集
+  $V$.
+  用一个具体的例子来说，可以把一个开球拆分重组之后变成两个与原先一样大的开球.
+  这仍然是常理所不能接受的.
+  
+  \item 不可测集的构造依赖于选择公理，考虑放弃选择公理.
+  但是选择公理在数学中的应用广泛，放弃选择公理要承受比不放弃更大的代价.
+  
+  \item 接受不可测集的存在.
+  在空间中找出一个集合系，仅在该集合系上定义测度，并称该集合系中的元素为可测集.
+  能接受这么做的原因是，不可测集的构造都相当诡异，对于实际应用（例如长度、面积、概率等）构不成威胁.
+  当然，采取这种做法必须要解决一个关键问题：``什么样的集合系能作为可测集的定义？''这是接下来要解决的问题.
+  我们将特别关心 $\mathbb{R}$ 上可测集及测度的构造.
+\end{enumerate}
+
+\subsection{$\sigma$代数}
+\setcounter{thmsubsec}{1}
+
+对于可测集的粗略刻画就引出了$\sigma$代数的概念.
+
+$X$ 上的一个代数是指 $X$ 上的一个非空集合系
+$\mathcal{A}$，满足对有限并和补封闭（自然对有限交也封闭）.
+$X$ 上的一个$\sigma$代数是指 $X$ 上的一个非空集合系
+$\mathcal{A}$，满足对可列并和补封闭（自然对有限交也封闭）.
+
+\begin{note}
+  如果 $A$ 是一个代数，那么 $\varnothing \in \mathcal{A}$，$X \in
+  \mathcal{A}$.
+\end{note}
+
+\begin{note}
+  把代数提升为$\sigma$代数其实只需要满足对可列无交并封闭即可.
+  因为在一个代数中，$A \cup B$ 总是可以看成 $A \cup (B
+  \backslash A) = A \cup (B \cap A^c)$.
+\end{note}
+
+\begin{note}
+  两个$\sigma$代数的交依然是$\sigma$代数.
+  因此我们可以谈论生成$\sigma$代数.
+\end{note}
+
+当 $X$
+是一个拓扑空间，自然可以用它的开集（或用闭集）生成一个$\sigma$代数，称为
+$X$ 上的Borel $\sigma$代数，记为 $\mathcal{B}_X$. $\mathcal{B}_X$
+中包含了 $X$ 的所有开集、闭集、开集的可列交（$G_{\delta}
+集$）、闭集的可列并（$F_{\sigma} 集$）等等（$G_{\delta
+\sigma}$集，$F_{\sigma \delta}$集{\ldots}{\ldots}）.
+
+\begin{proposition}
+  $\mathcal{B}_{\mathbb{R}}$ 能被以下集合系生成：1.
+  全体开区间；2. 全体闭区间；3.
+  全体左开右闭（或左闭右开）区间；4.
+  全体开射线（左或右）；5. 全体闭射线（左或右）.
+\end{proposition}
+
+设有一族非空集合 $\{ X_{\alpha} \}_{a \in A}$，$X = \prod_{a \in A}
+X_{\alpha}$. 记 $\pi_{\alpha} : X \rightarrow X_{\alpha}$ 是 $\alpha$
+坐标映射. $\mathcal{M}_{\alpha}$ 是 $X_{\alpha}$ 上的$\sigma$代数.
+我们可以定义 $X$
+上的乘积$\sigma$代数为以下集合系生成的$\sigma$代数：
+
+\begin{align}
+  \{ \pi_{\alpha}^{- 1} (E_{\alpha}) : E_{\alpha} \in \mathcal{M}_{\alpha},
+  \alpha \in A \} &  \nonumber
+\end{align}
+
+把这个$\sigma$代数记作 $\bigotimes_{\alpha \in A}
+\mathcal{M}_{\alpha}$.
+
+\begin{proposition}
+  若 $A$ 是可数指标集，则 $\bigotimes_{\alpha \in A}
+  \mathcal{M}_{\alpha}$ 是由 $\left\{ \prod_{\alpha \in A} E_{\alpha} :
+  E_{\alpha} \in \mathcal{M}_{\alpha} \right\}$ 生成的.
+\end{proposition}
+
+\noindent\textbf{证明\ }只需注意到 $\prod_{\alpha \in A} E_{\alpha}$
+其实就是 $\bigcap_{\alpha \in A} \pi_{\alpha}^{- 1} (E_{\alpha})$.
+\hspace*{\fill}$\Box$\medskip
+
+\begin{note}
+  上述命题是对乘积$\sigma$代数的一个更直观的理解，但仅限于可数情形.
+\end{note}
+
+\begin{proposition}
+  设 $\mathcal{M}_{\alpha}$ 能由 $\mathcal{E}_{\alpha}$ 生成，则
+  $\bigotimes_{\alpha \in A} \mathcal{M}_{\alpha}$ 能由$\{ \pi_{\alpha}^{-
+  1} (E_{\alpha}) : E_{\alpha} \in \mathcal{E}_{\alpha}, \alpha \in A \}$
+  生成. 特别地，若 $A$ 可数，则 $\bigotimes_{\alpha \in A}
+  \mathcal{M}_{\alpha}$ 能由 $\left\{ \prod_{\alpha \in A} E_{\alpha} :
+  E_{\alpha} \in \mathcal{E}_{\alpha} \right\}$ 生成.
+\end{proposition}
+
+\noindent\textbf{证明\ }只需注意到$\{ \pi_{\alpha}^{- 1} (E_{\alpha}) :
+E_{\alpha} \in \mathcal{E}_{\alpha}, \alpha \in A \}$可以生成 $\{
+\pi_{\alpha}^{- 1} (E_{\alpha}) : E_{\alpha} \in \mathcal{M}_{\alpha}, \alpha
+\in A \}$\hspace*{\fill}$\Box$\medskip
+
+\begin{proposition}
+  设 $X_1, \ldots, X_n$ 是度量空间，$X = \prod_1^n X_j$
+  是乘积度量空间，则 $\bigotimes_1^n \mathcal{B}_{X_j} \subset
+  \mathcal{B}_X$. 如果每个 $X_j$ 都是可分的，那么 $\bigotimes_1^n
+  \mathcal{B}_{X_j} =\mathcal{B}_X$.
+\end{proposition}
+
+\noindent\textbf{证明\ }$\bigotimes_1^n \mathcal{B}_{X_j}$ 是由 $X$
+中的一族开集 $\{ \pi_j^{- 1} (U_j) \}$ 生成，其中 $U_j $是 $X_j$
+中的开集. 因此 $\bigotimes_1^n \mathcal{B}_{X_j} \subset \mathcal{B}_X$.
+
+现在反过来考察 $\mathcal{B}_X$ 能否由 $\bigotimes_1^n
+\mathcal{B}_{X_j}$ 中的一些集合生成.
+利用可分度量空间的条件：可数拓扑基一定是Borel
+$\sigma$代数的生成元. 现在，每个$X_j$ 有一可数拓扑基
+$\mathcal{E}_j \subset \mathcal{B}_{X_j}$（一列以 $\mathcal{B}_{X_j}$
+的可数稠密子集的任意元素为圆心，任意有理数为半径的开球）.
+则 $X$ 的一个可数拓扑基是 $\mathcal{E}_1 \times \ldots \times
+\mathcal{E}_n \subset \bigotimes_1^n \mathcal{B}_{X_j}$. 这也就是
+$\mathcal{B}_X$ 的一组生成元. \ \ \hspace*{\fill}$\Box$\medskip
+
+\begin{note}
+  在已知度量空间可分的条件下，可以证明 $\mathcal{E}_1 \times
+  \ldots \times \mathcal{E}_n$ 同时生成 $\bigotimes_1^n \mathcal{B}_{X_j}$
+  与 $\mathcal{B}_X$，更直接地证得 $\bigotimes_1^n \mathcal{B}_{X_j}
+  =\mathcal{B}_X$.
+\end{note}
+
+\begin{note}
+  该命题表明 $\mathcal{B}_{\mathbb{R}^n} = \bigotimes_1^n
+  \mathcal{B}_{\mathbb{R}}$. 这是一个实用结论.
+\end{note}
+
+\subsection{测度}
+\setcounter{thmsubsec}{1}
+
+设集合 $X$ 已经指定了$\sigma$代数 $\mathcal{M}$. 则 $(X,
+\mathcal{M})$ 称为可测空间，$\mathcal{M}$ 中的集合称为可测集.
+
+有了可测集，就可以定义 $X$ 上的测度. $X$
+上的一个测度是指函数 $\mu : \mathcal{M} \rightarrow [0,
+\infty]$，满足：
+\begin{enumerate}
+  \item $\mu (\varnothing) = 0$
+  
+  \item $\mu$满足可列可加性（从而也满足有限可加性）
+\end{enumerate}
+此时 $(X, \mathcal{M}, \mu)$ 称为测度空间.
+
+关于测度的``大小''有以下的名词：
+\begin{enumerate}
+  \item 如果测度的取值有限（$\mu (X) < \infty$），称 $\mu$
+  是有限测度（例：概率测度，有限区间上的Lebesgue测度）.
+  
+  \item 如果 $X$ 可以分解为可数个有限测度子集的并，称
+  $\mu$
+  是$\sigma$有限测度（例：可数集上的计数测度，无限区间上的Lebesgue测度）.
+  
+  \item
+  如果任何具有无穷测度的子集都至少包含一个有限测度的子集，称
+  $\mu$ 是$半$有限测度.
+\end{enumerate}
+\begin{note}
+  有限测度一定是$\sigma$有限测度，$\sigma$有限测度一定是半有限测度，反之不一定.
+\end{note}
+
+\begin{note}
+  在实践中常见的是$\sigma$有限测度.
+\end{note}
+
+\begin{example}
+  $\mathcal{M}=\mathcal{P} (X)$，$X$ 上的任意函数 $f : X \rightarrow
+  [0, \infty]$ 都能诱导 $(X, \mathcal{M})$ 上的一个测度 $\mu (E) =
+  \sum_{x \in E} f (x)$. $\mu$ 是$半有$限测度当且仅当 $f (x) <
+  \infty$；$\mu$ 是$有
+  \sigma$有限测度当且仅当它是半有限测度且函数值为正数的点集可数.
+  
+  $f (x) = 1 (x \in X)$ 诱导出的拓扑称为计数测度；$f (x) =
+  \delta_{x_0} (x)$ 诱导出的拓扑称为 $x_0$
+  处的点测度（Dirac测度）.
+\end{example}
+
+\begin{example}
+  $X$ 上的余可数拓扑诱导出 $X$ 上的Borel
+  $\sigma$代数，称为可数-余可数 $\sigma$代数，由 $X$
+  的可数子集和余可数子集构成. 可以定义测度满足当 $E$
+  可数时 $\mu (E) = 0$，当 $E$ 不可数时 $\mu (E) = 1$.
+  这是一个有限测度.
+  
+  也可以定义另一种测度：当 $E$ 可数时 $\mu (E) = 0$，当 $E$
+  不可数时 $\mu (E) = \infty$. 这连半有限测度都不是.
+  这直观上是因为可数集与不可数集各自对于可列交和可列并封闭.
+\end{example}
+
+测度具有以下重要的性质：
+
+\begin{theorem}
+  设 $(X, \mathcal{M}, \mu)$ 是测度空间.
+
+    1.~ （单调性）若 $E, F \in \mathcal{M}$，$E \subset F$，则 $\mu
+    (E) \leqslant \mu (F)$.
+    
+    2.~ （次可加性）若 $\{ E_j \}_1^{\infty} \subset
+    \mathcal{M}$，则 $\mu \left( \bigcup_1^{\infty} E_j \right) \leqslant
+    \sum_1^{\infty} \mu (E_j)$.
+    
+    3.~ （下连续性）若 $\{ E_j \}_1^{\infty} \subset
+    \mathcal{M}$，$E_1 \subset E_2 \subset \cdots$，则 $\mu \left(
+    \bigcup_1^{\infty} E_j \right)  = \lim_{j \rightarrow \infty } \mu (E_j)$.
+    
+    4.~ （上连续性）若 $\{ E_j \}_1^{\infty} \supset
+    \mathcal{M}$，$E_1 \supset E_2 \supset \cdots$，且 $\mu (E_1) <
+    \infty$，则 $\mu \left( \bigcap_1^{\infty} E_j \right)  = \lim_{j
+    \rightarrow \infty } \mu (E_j)$.
+
+\end{theorem}
+
+\noindent\textbf{证明\ }只证3和4.
+
+3. 记 $E_0 = \varnothing$，有：
+\begin{align}
+  \mu \left( \bigcup_1^{\infty} E_j \right) = \mu \left( \bigcup_1^{\infty}
+  E_j \backslash E_{j - 1} \right) = \sum_1^{\infty} \mu (E_j \backslash E_{j
+  - 1}) & = \lim_{n \rightarrow \infty} \mu (E_n) \nonumber
+\end{align}
+
+
+4. 记 $F_j = E_1 \backslash E_{j - 1}$，则 $\{ F_j \}$
+是递增集合列，$\bigcup_1^{\infty} F_j = E_1 \backslash \left(
+\bigcap_1^{\infty} E_j \right)$. 则：
+\[ \mu (E_1) = \mu \left( \bigcup_1^{\infty} F_j \right) + \mu \left(
+   \bigcap_1^{\infty} E_j \right) = \lim_{n \rightarrow \infty} \mu (F_n) +
+   \mu \left( \bigcap_1^{\infty} E_j \right) = E_1 - \lim_{n \rightarrow
+   \infty} \mu (E_n) + \mu \left( \bigcap_1^{\infty} E_j \right) \]
+等式两侧消去 $\mu (E_1)$ 即可.\hspace*{\fill}$\Box$\medskip
+
+\begin{note}
+  3 的证明使用了将并集理解为无交并的技巧. 4
+  的证明中将可列交通过取补基转化为可列并，也是常见的理解交集的方法.
+\end{note}
+
+\begin{note}
+  4 中 $\mu (E_1) < \infty$
+  的限定是必要的，否则可以举出反例：$E_n = \{ x \in
+  \mathbb{R}: x > n \}$，$\mu$ 为Lebesgue测度. 此时 $\lim_{n \rightarrow
+  \infty} \mu (E_n) = \mu (E_n) = \infty$，但 $\bigcap_1^{\infty} E_n =
+  \varnothing$. 
+\end{note}
+
+关于零测集：如果如果一个命题对于除去一个零测集之外的所有
+$x \in X$ 都成立，称这个命题是几乎处处（a.e.）成立的.
+
+若 $E$ 是零测集，$F \subset E$，我们自然会认为 $F$
+也是零测集. 但实际上 $F$ 未必属于 $\mathcal{M}$.
+这个bug可以被轻松修复：只需要将 $\mathcal{M}$
+的零测集的所有子集加入到 $\mathcal{M}$
+中，再生成新的$\sigma$代数 $\overline{\mathcal{M}}$ 即可.
+新加入的这些子集当然应该是零测集，因此根据测度公理，$\mu$
+可以自然延拓为 $\overline{\mu}$ 而不需要额外规定.
+这就是测度空间的完备化.
+如果一个测度空间的完备化就是自身，那么就称为是完备的测度空间.
+
+\
+
+\subsection{测度的构造}
+\setcounter{thmsubsec}{1}
+
+我们已经明确了对于可测集和测度的要求.
+现在需要一种方法来显式地构造它们.
+
+构造 $\mathbb{R}^n$
+上的Lebesgue测度的方法值得借鉴：我们仿照矩形面积公式和长方体体积公式接受
+$\mathbb{R}^n$ 上半开闭矩体的体积公式.
+可以用这些矩体的并集去近似任何图形的体积，这分为从外侧逼近和从内侧逼近.
+如果两种逼近的结果一致，就认为该图形是可测集，而逼近的结果就是测度.
+
+将上述过程一般化和抽象化，可以叙述为以下的步骤：
+\begin{enumerate}
+  \item
+  构造一种最基本的集合系$\mathcal{S}$（半环），在其上定义预测度$\rho$.
+  
+  \item 根据外部逼近的思想，利用预测度$\rho$，在 $\mathcal{P}
+  (X)$ 上定义外测度$\mu^{\ast}$.
+  
+  \item
+  根据内部逼近与外部逼近相等的思想，利用外测度定义可测集的全体$\mathcal{M}_{\mu}$.
+  
+  \item 证明 $\mathcal{M}_{\mu}$ 是 $\sigma$代数，外测度 $\mu^{\ast}$ 在
+  $\mathcal{M}_{\mu}$ 上的限制 $\mu$
+  符合测度公理，从而建立测度空间 $(X, \mathcal{M}_{\mu}, \mu)$.
+  
+  \item 收尾工作：证明$\mu$是$\rho$的一个测度扩张.
+\end{enumerate}
+
+\subsubsection{预测度}
+
+一般以半环作为基本的集合系定义预测度. 所谓半环，是指
+$X$ 上满足以下条件的集合系 $\mathcal{S}$：
+
+  1.~ $\mathcal{S}$ 非空（$\varnothing \in \mathcal{S}$）.
+  
+  2.~ $\mathcal{S}$ 对有限交封闭.
+  
+  3.~ 对任意 $A, B \in \mathcal{S}$ 且 $B \subset A$，$A \backslash B$
+  可以分解为有限个 $\mathcal{S}$ 中集合的无交并.
+
+\begin{example}
+  $\mathbb{R}  $上全体左开右闭区间构成的集合系是
+  $\mathbb{R}上的一个半环.$ 更一般地，$\mathbb{R}^n$
+  上的半开闭矩体是 $\mathbb{R}^n$ 上的半环. 
+\end{example}
+
+\begin{note}
+  半环并未要求包含 $X$ 本身，因此可以很小.
+\end{note}
+
+在半环上，我们也可以按照测度公理定义非负集函数 $\rho :
+\mathcal{S} \rightarrow [0, \infty]$，要求：
+
+  1.~ $\rho (\varnothing) = 0$
+  
+  2.~ $\rho$ 满足可列可加性（从而也满足有限可加性）\vspace{1em}
+
+将来要把它扩张为$\sigma$代数上真正的测度.
+因此将 $\rho$
+称为预测度.
+
+\begin{note}
+  预测度实际上可以在任意集合系上定义.
+  但是注意有些集合系并不对可列并封闭（半环就是如此），因此谈论可列可加性需要先保证可列并确实在集合系内.
+\end{note}
+
+\begin{note}
+  以半环为起点构造预测度是比较容易的.
+  与半环类似的是Folland书中所谓elementary
+  family，只是将第3条规则的差集改为补集. 这在 $\mathbb{R}^n$
+  上的例子是允许以 $\infty$ 为边界的半开闭矩体.
+  二者虽然结构上有所区别，但是共同点是都很容易显式地构造出预测度（矩体体积）.
+\end{note}
+
+\begin{theorem}
+  半环 $\mathcal{S}$
+  上的预测度具有单调性、次可加性与上下连续性.
+\end{theorem}
+
+\
+
+\noindent\textbf{证明\ }1. 单调性：设$A, B \in \mathcal{S}$，$A \subset
+B$，则存在两两不交的集合 $\{ C_i \in \mathcal{S} \}_1^n$ 使 $B
+\backslash A = \bigcup_{i = 1}^n C_i$，于是：
+\begin{align}
+  \rho (B) = \rho \left( A \cup \left( \bigcup_{i = 1}^n C_i \right) \right) &
+  = \rho (A) + \rho \left( \bigcup_{i = 1}^n C_i \right) \geqslant \rho (A)
+  \nonumber
+\end{align}
+
+单调性得证.
+
+2. 下连续性：设 $A_1, A_2, \ldots \in \mathcal{S}$
+是递增集合列，$\bigcup^{\infty}_{n = 1} A_n \in
+\mathcal{S}$，则存在两两不交的集合 $\{ C_{n, k} \in \mathcal{S}, k
+= 1, \ldots, k_n \}$，使得对每个 $n$ 有 $A_n \backslash A_{n - 1} =
+\bigcup_{i = 1}^{k_n} C_{n, i} .$ 记 $A_0 = \varnothing$. 则：
+\begin{align}
+  \rho \left( \bigcup^{\infty}_{n = 1} A_n \right) & = \rho \left(
+  \bigcup^{\infty}_{n = 1} (A_n \backslash A_{n - 1}) \right) = \rho \left(
+  \bigcup^{\infty}_{n = 1} \bigcup_{i = 1}^{k_n} C_{n, i} \right) = \sum_{n =
+  1}^{\infty} \sum_{i = 1}^{k_n} \rho (C_{n, i}) \nonumber\\
+  & = \lim_{N \rightarrow \infty} \sum_{n = 1}^N \sum_{i = 1}^{k_n} \rho
+  (C_{n, i}) = \lim_{N \rightarrow \infty} \rho \left( \bigcup^N_{n = 1}
+  \bigcup_{i = 1}^{k_n} C_{n, i} \right) = \lim_{N \rightarrow \infty} \rho
+  (A_N) \nonumber
+\end{align}
+
+下连续性得证.
+
+3. 上连续性：设 $A_1, A_2, \ldots \in \mathcal{S}$
+是递减集合列，$\bigcap^{\infty}_{n = 1} A_n \in \mathcal{S}$，$\rho
+(A_1) < \infty$，则存在两两不交的集合 $\{ C_{n, k} \in \mathcal{S},
+k = 1, \ldots, k_n \}$，使得对每个 $n$ 有 $A_n \backslash A_{n + 1} =
+\bigcup_{i = 1}^{k_n} C_{n, i} .$ 此时有：
+\begin{align}
+  A_n = \left( \bigcup_{i = n}^{\infty} (A_i \backslash A_{i + 1}) \right) &
+  \cup \left( \bigcap^{\infty}_{n = 1} A_n \right) = \left( \bigcup_{i =
+  n}^{\infty} \bigcup_{k = 1}^{k_i} C_{n, k} \right) \cup \left(
+  \bigcap^{\infty}_{n = 1} A_n \right) \nonumber
+\end{align}
+
+两边取预测度：
+\begin{align}
+  \rho (A_n) = \sum_{i = n}^{\infty} \sum^{k_i}_{k = 1} \rho (C_{n, k}) + \rho
+  \left( \bigcap^{\infty}_{n = 1} A_n \right) & \hspace{1em} \nonumber
+\end{align}
+
+又因为：
+\begin{align}
+  \sum_{i = n}^{\infty} \sum^{k_i}_{k = 1} \rho (C_{n, k}) & \leqslant \sum_{i
+  = 1}^{\infty} \sum^{k_i}_{k = 1} \rho (C_{n, k}) \leqslant \rho (A_1) <
+  \infty \nonumber
+\end{align}
+
+故 $\lim_{n \rightarrow \infty} \sum_{i = n}^{\infty} \sum^{k_i}_{k = 1} \rho
+(C_{n, k}) = 0$. 这样就得到 $\lim_{n \rightarrow \infty} \rho (A_n) =
+\rho \left( \bigcap^{\infty}_{n = 1} A_n \right)$. 上连续性得证.
+
+4. 次可加性：设 $A_1, A_2, \ldots \in
+\mathcal{S}$，$\bigcup^{\infty}_{n = 1} A_n \in \mathcal{S}$.
+我们在$\sigma$代数中能做出这样的推理：
+\begin{align*}
+  \rho \left( \bigcup_{n = 1}^{\infty} A_n \right) &= \rho \left( \bigcup_{n =
+  1}^{\infty} \left( A_n \backslash \bigcup_{i = 1}^{n - 1} A_i \right)
+  \right) 
+  = \sum_{n=1}^{\infty}  \rho \left(  A_n \backslash \bigcup_{i = 1}^{n - 1} A_i \right) 
+  \leqslant \sum_{n=1}^{\infty} \rho  (A_n) 
+\end{align*}
+
+但是半环可能没有资格谈论$\rho \left(  A_n \backslash \bigcup_{i = 1}^{n - 1} A_i \right)$.
+好在我们有替代方案.
+根据半环的性质，
+存在两两不交的集合 $\{ C_{n, k} \in \mathcal{S} , k=1 ,\cdots , k_n\}$，
+使得：
+\begin{align*}
+  A_n \backslash \bigcup_{i = 1}^{n - 1} A_i
+  = \bigcup_{k=1}^{k_n} C_{n,k} 
+\end{align*}
+
+从而$\rho (A_n) \geqslant \rho \left( \bigcup_{k=1}^{k_n} C_{n,k}  \right) = \sum_{k=1}^{k_n} \rho (C_{n,k})$.
+据此修改上面的推导过程即可：
+\begin{align*}
+  \rho \left( \bigcup_{n = 1}^{\infty} A_n \right) &= \rho \left( \bigcup_{n =
+  1}^{\infty} \left( A_n \backslash \bigcup_{i = 1}^{n - 1} A_i \right)
+  \right) 
+  = \sum_{n=1}^{\infty}  \sum_{k=1}^{k_n} C_{n,k} 
+  \leqslant \sum_{n=1}^{\infty} \rho  (A_n) 
+\end{align*}
+\hspace*{\fill}$\Box$\medskip
+
+
+\subsubsection{外测度}
+
+我们将把半环上的预测度扩张到$\sigma$代数上，
+中间需要外测度作为过渡.
+外测度是$\mathcal{P}(X) \to [0,\infty]$的非负集函数$\mu^*$，
+满足：
+
+   1.~$\mu^* (\varnothing) = 0$
+  
+   2.~单调性
+
+   3.~次可列可加性
+
+\begin{theorem}
+  设$\mathcal{S}$是一个集合系且$\varnothing \in \mathcal{S}$. 
+  如果$\mathcal{S}$上的非负集函数$\rho$满足$\rho (\varnothing) = 0$，
+  对每个$A \in \mathcal{P}(X)$，令：
+  \begin{align*}
+    \mu^*(A) = \mathrm{inf} \left\{ \sum_{n=1}^{\infty} \rho (B_n): B_n \in \mathcal{S}, n \geqslant1 ; A \subset \bigcup_{n=1}^{\infty} B_n \right\}
+  \end{align*}
+
+  则$\mu^*$是一个外测度，称为由$\rho$生成的外测度.
+\end{theorem}
+
+\begin{note}
+  外测度的构造实际上是说：
+  拿$\mathcal{S}$中的一些集合去覆盖$A$，
+  把所有可数覆盖面积和的下确界作为$A$的外测度.
+\end{note}
+
+\begin{note}
+  该定理未要求$\mathcal{S}$是半环，也未要求$\rho$是预测度.
+  由此可见外测度的定义是十分宽松的. 
+  但是后续将看到从半环出发构造外测度对于测度扩张的必要性.
+\end{note}
+
+\noindent\textbf{证明\ } 验证外测度的三个条件即可.
+
+1. ~空集$\varnothing$可以被一列空集$\varnothing \cup \varnothing \cup \cdots$覆盖，从而：
+\begin{align*}
+  0 \leqslant \mu^*(\varnothing)
+  \leqslant \rho(\varnothing) + \rho(\varnothing) + \cdots 
+  = 0
+\end{align*}
+
+故$\mu^*(\varnothing) = 0$.
+
+2.~设$A \subset B \subset X$.
+若一列$\mathcal{S}$中的集合$\{ C_i \}$覆盖$B$，
+则它一定覆盖$A$.
+因此$\mu^*(A) \leqslant \mu^*(B)$.
+
+3.~设$A_1, A_2 ,\cdots \in \mathcal{P}(X)$，
+去证$\mu^*(\bigcup_{n=1}^{\infty} A_n) \leqslant \sum_{n=1}^{\infty} \mu^*(A_n) $.
+不妨设每个$A_n$的外测度都有限.
+任意给定$\epsilon > 0$. 
+对任意的$n =1,2,\cdots$，
+存在一列$\mathcal{S}$中的集合$\{ C_{n,i}, i=1,2,\cdots\}$覆盖$A_n$，
+且满足：
+\begin{align*}
+  \sum_{i=1}^{\infty} \rho (C_{n,i}) \leqslant \mu^*(A_n) + \frac{\epsilon}{2^n}
+\end{align*}
+
+不等式两侧对$n$求和:
+\begin{align*}
+  \sum_{n=1}^{\infty} \sum_{i=1}^{\infty} \rho (C_{n,i}) \leqslant  \sum_{n=1}^{\infty}\mu^*(A_n) + \epsilon
+\end{align*}
+
+由于集合列$\{ C_{n,i} , ~n,i=1,2,\cdots \}$覆盖$\bigcup_{n=1}^{\infty} A_n$，
+因此：
+\begin{align*}
+  \mu^*(\bigcup_{n=1}^{\infty} A_n) \leqslant  \sum_{n=1}^{\infty} \sum_{i=1}^{\infty} \rho (C_{n,i}) \leqslant  \sum_{n=1}^{\infty}\mu^*(A_n) + \epsilon
+\end{align*}
+
+由$\epsilon$的任意性即得次可列可加性. \proofqed
+
+\subsubsection{$\mu^*$可测集}
+
+$\mu^*$虽然定义在$\mathcal{P}(X)$上，
+但未必在整个$\mathcal{P}(X)$上行为良好.
+对于任意$A \in \mathcal{P}(X)$，
+若有$A \subset E$，
+可以从外测度出发非正式地定义一种“内测度”：
+\begin{align*}
+  \mu_*(A) = \mu^*(E) - \mu^*(E \cap A^c)
+\end{align*}
+
+我们希望$\mu^*(A) = \mu_*(A)$，即：
+\begin{align*}
+  \mu^*(A) = \mu^*(E) - \mu^*(E \cap A^c)
+\end{align*}
+
+这启发了如下的定义.
+设$\mu^*$是$X$上的一个外测度，
+我们把满足：
+\begin{align*}
+  \mu^*(E) = \mu^*(E \cap A) + \mu^*(E \cap A^c) ,~~\forall E \in \mathcal{P}(X)
+\end{align*}
+的$A \in \mathcal{P}(X)$称为$\mu^*$可测集.
+把由全体$\mu^*$可测集组成的集合系记为$\mathcal{M}_{\mu}$.
+$\mu^*$在$\mathcal{M}_{\mu}$上的限制简记为$\mu$.
+
+\begin{note}
+  由外测度的次可列可加性，
+  $\mu^*(E) \leqslant \mu^*(E \cap A) + \mu^*(E \cap A^c)$总是成立.
+  故$A$是$\mu^*$可测集等价于
+  $\mu^*(E) \geqslant \mu^*(E \cap A) + \mu^*(E \cap A^c) ,~~\forall E \in \mathcal{P}(X)$.
+\end{note}
+
+\begin{theorem}[Caratheodory定理]
+  如果$\mu^*$是外测度，则$\mathcal{M}_{\mu}$是一个$\sigma$代数，
+  $(X,\mathcal{M}_{\mu} , \mu)$是一个完备测度空间.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+
+(1)~由定义立即得知$\varnothing \in \mathcal{M}_{\mu}$.
+若$A \in \mathcal{M}_{\mu}$，
+则$A^c \in \mathcal{M}_{\mu}$.\vspace{1em}
+
+(2)~证明$\mathcal{M}_{\mu}$对有限交封闭.
+
+设$A,B \in \mathcal{M}_{\mu}$，
+$\forall E \in \mathcal{P}(X)$，
+尝试对$\mu^*(E \cap A \cap B)$进行拆解：
+\begin{align*}
+  \mu^*(E \cap A \cap B)
+  &= \mu^*(E \cap A) - \mu^*(E \cap A \cap B^c) \\
+  &= \mu^*(E) - \mu^*(E \cap A^c) - \mu^*(E \cap A \cap B^c)
+\end{align*}
+
+我们的目标是证明$\mu^*(E) = \mu^*(E \cap A \cap B) - \mu^*(E \cap (A \cap B)^c)$，
+即证：
+\begin{align*}
+  \mu^*(E \cap (A \cap B)^c)
+  = \mu^*(E \cap A^c) + \mu^*(E \cap A \cap B^c)
+\end{align*}
+
+由$A\in \mathcal{M}_{\mu}$可知此式成立，
+因为$\mu^*(E \cap A^c) = \mu^*(E \cap (A \cap B)^c \cap A^c)$，
+而：
+\begin{align*}
+  \mu^*(E \cap A \cap B^c) = 
+  \mu^*(E \cap A \cap (A^c \cup B^c)) =
+  \mu^*(E \cap (A \cap B)^c \cap A) 
+\end{align*}
+
+以上证明了$\mathcal{M}_{\mu}$是一个代数.\vspace{1em}
+
+(3)~证明$\mathcal{M}_{\mu}$是一个$\sigma$代数.
+
+设集合列$\{ A_n \in \mathcal{M}_{\mu}\}$，
+要证$\bigcup_{n=1}^{\infty} A_n \in \mathcal{M}_{\mu}$，即$\forall E \in \mathcal{P}(X)$：
+\begin{align*}
+  \mu^*(E) \geqslant \mu^*\left(E \cap \bigcup_{n=1}^{\infty} A_n \right) + \mu^*\left( E \cap ( \bigcup_{n=1}^{\infty} A_n )^c \right)
+\end{align*}
+
+不妨设$\{ A_n \}$是两两无交的
+（否则可以记$B_n = A_n \backslash \bigcup_{i=1}^{n-1} A_i $）.
+
+由次可列可加性，我们想到只需要证：
+\begin{align}
+  \mu^*(E) \geqslant \sum_{n=1}^{\infty} \mu^*\left(E \cap  A_n \right) + \mu^*\left( E \cap ( \bigcup_{n=1}^{\infty} A_n )^c \right)
+\end{align}
+
+(3.1) 先证明有限的情形. 
+此时我们能证到更强的结论：
+\begin{align}
+  \mu^*(E) = \sum_{i=1}^{n} \mu^*\left(E \cap  A_i \right) + \mu^*\left( E \cap ( \bigcup_{i=1}^{n} A_i )^c \right)
+\end{align}
+
+因为已经证明了$\mathcal{M}_{\mu}$，
+我们知道$\bigcup_{i=1}^{n} A_i \in \mathcal{M}_{\mu}$.
+由$\mu^*$可测的定义：
+\begin{align*}
+  \mu^*(E) = \mu^*\left( E \cap ( \bigcup_{n=i}^{n} A_i ) \right)+ \mu^*\left( E \cap ( \bigcup_{i=1}^{n} A_i )^c \right)
+\end{align*}
+
+因此只需证：
+\begin{align*}
+  \sum_{i=1}^{n} \mu^*\left(E \cap  A_i \right) 
+  = \mu^*\left( E \cap ( \bigcup_{i=1}^{n} A_i ) \right)
+\end{align*}
+
+用数学归纳法.
+$n=1$时显然.
+假设等式在$n=k$时成立，则：
+\begin{align*}
+  \mu^*\left( E \cap ( \bigcup_{i=1}^{k+1} A_i ) \right)
+  &= \mu^*\left( E \cap ( \bigcup_{i=1}^{k} A_i ) \cap A_{k+1} \right)
+  + \mu^*\left( E \cap ( \bigcup_{i=1}^{k} A_i ) \cap A_{k+1}^c \right) \\
+  &= \mu^*\left( E \cap A_{k+1} \right)
+  + \mu^*\left( E \cap ( \bigcup_{i=1}^{k} A_i ) \right) \\
+  &= \sum_{i=1}^{k+1} \mu^*\left( E \cap A_i \right)
+\end{align*}
+
+(3.2)~根据(3.1)中证得的(2)式：
+\begin{align*}
+  \mu^*(E) = \sum_{i=1}^{n} \mu^*\left(E \cap  A_i \right) + \mu^*\left( E \cap ( \bigcup_{i=1}^{n} A_i )^c \right)
+\end{align*}
+
+先由单调性得：
+\begin{align*}
+  \mu^*(E) \geqslant \sum_{i=1}^{n} \mu^*\left(E \cap  A_i \right) + \mu^*\left( E \cap ( \bigcup_{i=1}^{\infty} A_i )^c \right)
+\end{align*}
+
+两侧对$n$取极限：
+\begin{align*}
+  \mu^*(E) \geqslant \sum_{i=1}^{\infty} \mu^*\left(E \cap  A_i \right) + \mu^*\left( E \cap ( \bigcup_{i=1}^{\infty} A_i )^c \right)
+\end{align*}
+
+即证得了(1)式.
+也就证明了$\mathcal{M}_{\mu}$是$\sigma$代数.
+\vspace{1em}
+
+(4)~证明$\mu^*$限制在$\mathcal{M}_{\mu}$上的函数$\mu$是一个测度.
+
+只需证$\mu$满足可列可加性.
+在(1)式中令$E = \bigcup_{n=1}^{\infty} A_n $，即得到：
+\begin{align*}
+  \mu \left(\bigcup_{n=1}^{\infty} A_n \right)
+  \geqslant \sum_{n=1}^{\infty} \mu (A_n)
+\end{align*}
+
+结合次可列可加性可知可列可加性成立.\vspace{1em}
+
+(5)~证明$(X,\mathcal{M}_{\mu} , \mu)$是完备测度空间.
+
+设$N \in \mathcal{M}_{\mu}$，
+$\mu(N)=0$，
+$N_1 \subset N$.
+则$\mu^*(N_1) = 0$.
+去证$N_1 \in \mathcal{M}_{\mu}$.
+\begin{align*}
+  \mu^*(E) &\geqslant  \mu^*(E \cap N_1^c) \\
+  &= \mu^*(N_1) + \mu^*(E \cap N_1^c) \\
+  &\geqslant \mu^*(E \cap N_1) + \mu^*(E \cap N_1^c)
+\end{align*}
+\proofqed
+
+\subsubsection{测度的扩张}
+
+我们是希望从预测度$\rho$出发建立一个测度空间.
+现在得到的测度是$\mu$，
+它是不是$\rho$的一个扩张呢？
+
+\begin{proposition}
+  设集合系$\mathcal{S}$上的预测度$\rho$生成了外测度$\mu^*$，
+  从而生成了测度空间$(X,\mathcal{M}_{\mu}, \mu)$.
+  $\mu$未必是$\rho$的扩张.
+\end{proposition}
+
+\noindent\textbf{证明\ }
+反例：设$X=\{ a,b,c \}$，
+$\mathcal{S} = \{ \varnothing , \{ a,b\} , \{ b,c\} , X\}$.
+预测度$\rho$定义为：$\rho(\varnothing) = 0$，
+$\rho \left( \{ a,b \} \right) = \rho \left( \{ a,b \} \right) = 1$，
+$\rho (X) = 2$.
+可以验证$\mathcal{M}_{\mu} = {\varnothing , X}$，
+反而比$\mathcal{S}$要小. \proofqed
+
+由此命题以及下面的测度扩张定理来看，
+以半环$\mathcal{S}$为起点构造测度是必要的.
+我们记$\sigma (\mathcal{S})$是由$\mathcal{S}$生成的$\sigma$代数.
+
+\begin{theorem}[测度扩张定理]
+  对于半环$\mathcal{S}$上的预测度$\rho$，
+  存在$\sigma (\mathcal{S})$上的测度$\mu$（$\rho$生成的外测度$\mu^*$）使其在$\mathcal{S}$上的限制就是$\rho$.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+
+(1)~证明$\rho(A) = \mu^*(A),~\forall A \in \mathcal{S}$.
+
+因为$A$覆盖自身，
+$\mu^*(A) \leqslant \rho(A)$是显然的.
+另一方面，
+对任意覆盖$A$的集合列$\{ A_n \in \mathcal{S} \}$，
+有：
+\begin{align*}
+  \rho(A) = \rho \left(\bigcup_{n=1}^{\infty} (A \cap A_n) \right) 
+  \leqslant \sum_{n=1}^{\infty} \rho (A \cap A_n) 
+  \leqslant \sum_{n=1}^{\infty} \rho (A_n)
+\end{align*}
+
+故$\rho (A) \leqslant \mu^*(A)$.
+
+综上，$\rho (A) = \mu^*(A)$.
+\vspace{1em}
+
+(2)~证明$A \in \mathcal{M}_{\mu} , ~\forall A \in \mathcal{S}$.
+
+(2.1)~先证对于任意的$A,E \in \mathcal{S}$，
+有：
+\begin{align*}
+  \mu^*(E) \geqslant \mu^*(E \cap A) + \mu^*(E \cap A^c)
+\end{align*}
+
+由半环的性质，
+存在有限个两两不交的集合$\{ B_i \in \mathcal{S},~i=1,2\cdots , n \}$，
+使得$E \cap A^c = \bigcup_{i=1}^{n} B_i$.
+则：
+\begin{align*}
+  \rho(E) = \rho (E \cap A) + \rho (E \cap A^c)
+  = \rho (E \cap A) + \sum_{i=1}^{n}\rho (B_i) 
+\end{align*}
+
+注意$\{ B_i \}$也可以理解为是$E \cap A^c$的一个覆盖.
+故$\sum_{i=1}^{n} \rho(B_i) \geqslant \mu^*(E \cap A^c) $.
+又由(1)得$\rho(E) = \mu^*(E),~\rho(E \cap A) = \mu^*(E \cap A)$，代入得：
+\begin{align*}
+  \mu^*(E) \geqslant \mu^*(A \cap E) + \mu^*(E \cap A^c)
+\end{align*}
+
+(2.2)~把(2.1)中之$E$改为任意$\mathcal{P}(X)$中的集合.
+再证该不等式成立，就证到了$A \in \mathcal{M}_{\mu}$.
+
+对任给的$\epsilon > 0$，
+存在一列集合$\{ C_n \in \mathcal{S},~n=1,2,\cdots \}$覆盖$E$，
+使得：
+\begin{align*}
+  \mu^*(E) + \epsilon \geqslant \sum_{n=1}^{\infty} \mu^*(C_n)
+\end{align*}
+
+这样虽然$E$未必是$\mathcal{S}$中的元素，
+但把它拆解成了$\mathcal{S}$中元素的覆盖.
+对于$C_n$，可以用(2.1)的结论，得到：
+\begin{align*}
+  \mu^*(E) + \epsilon &\geqslant
+  \sum_{n=1}^{\infty} \left( \mu^*(C_n \cap A) + \mu^*(C_n \cap A^c) \right) \\
+  &\geqslant \mu^*\left( \bigcup_{n=1}^{\infty} (C_n \cap A) \right)
+  + \mu^*\left(  \bigcup_{n=1}^{\infty} (C_n \cap A^c) \right) \\
+  &= \mu^* \left( A \cap \bigcup_{n=1}^{\infty} C_n \right)
+  + \mu^* \left( A^c \cap \bigcup_{n=1}^{\infty} C_n \right) \\
+  &\geqslant \mu^*(E \cap A) + \mu^*(E \cap A^c)
+\end{align*}
+
+即$A \in \mathcal{M}_{\mu}$.
+由$A$的任意性即知$\mathcal{S} \subset \mathcal{M}_{\mu}$.\vspace{1em}
+
+(3)~由生成$\sigma$代数的定义，
+$\sigma (\mathcal{S}) \subset \mathcal{M}_{\mu}$.
+因此$\mu$也可以视作$\sigma (\mathcal{S})$上的测度.\proofqed
+\vspace{1em}
+
+\begin{note}
+  如果$\mu$是$\sigma$有限测度，
+  则从半环测度扩张是唯一的.
+  该结论可以加强到$\pi$系.
+  证明过程需要一些集合系的推导.
+  不过当$\mathcal{S}$是代数时，
+  这一点比较容易证明.
+\end{note}
+
+\subsection{$\mathbb{R}$上的Borel测度}
+\setcounter{thmsubsec}{1}
+
+\subsubsection{Lebesgue-Stieljes测度}
+
+现在用上一节的理论去构造$\mathbb{R}$上的测度.
+构造的出发点是$\mathbb{R}$上全体左开右闭区间.
+具体来说，是一个集合系$\mathcal{A}$，
+包含所有形如$(a,b]$或$(a,\infty)$或$\varnothing$的集合，
+其中$-\infty \leqslant a < b < \infty$.
+容易验证这是一个半环.
+其上的一个预测度$\mu_0$通过一个分布函数来诱导.
+
+\begin{proposition}
+  设$F:\mathbb{R} \to \mathbb{R}$是单调递增的右连续函数.
+  如果$(a_j,b_j]$是两两不交的左开右闭区间，规定
+  \begin{align*}
+    \mu_0 \left( \bigcup_{j=1}^n (a_j,b_j]  \right)
+    = \sum_{j=1}^{n} [F(b_j) - F(a_j)]
+  \end{align*}
+以及$\mu_0 (\varnothing) = 0$. 则$\mu_0$是$\mathcal{A}$上的预测度.
+\end{proposition}
+
+\begin{note}
+  我们可以反过来考虑这么做的动机.
+  假设已经有了$\mathbb{R}$上的一个有限Borel测度$\mu$.
+  可以规定$\mu$的分布函数$F(x) = \mu ((-\infty,x)$.
+  容易看出$F$正是单调递增的右连续函数.
+  这里右连续是由测度的上连续性保证的：
+  $(-\infty,x] = \bigcap_{n=1}^{\infty} (-\infty , x + 1/n)$.
+  然而测度虽然也有下连续性，
+  却不能保证$F$有左连续性.
+  这是因为$\bigcup_{n=1}^{\infty} (-\infty , x - 1/n) = (-\infty , x)$
+  而非$(-\infty,x]$.
+  $x$处的左连续性等价于$\mu({x}) = 0$.
+\end{note}
+
+
+\noindent\textbf{证明\  }
+只需证可列可加性.
+设$\{ I_j = (a,b] \}$是一列两两不交的左开右闭区间，
+且$\bigcup_{j=1}^{\infty} I_j = I = (a,b]\in \mathcal{A}$.
+容易看出：
+\begin{align*}
+  \mu_0(I) \geqslant \mu_0 \left( \bigcup_{j=1}^{n}I_j \right) = \sum_{j=1}^{n} \mu_0 (I_j)
+\end{align*}
+
+两侧对$n$取极限，得到$\mu_0 (I) \geqslant \sum_{j=1}^{\infty} \mu_0 (I_j)$.
+
+接下来证另一个方向.
+考虑把所有的$I_j$拉长任意小量再去证.
+不妨设$I_j$是按指标顺序依次首尾相接的，
+即$a=a_1 \leqslant b_1 = a_2 \leqslant b_2 \cdots$.
+对于任意给定的$\epsilon>0$，
+由$F$的右连续性，
+存在$\delta>0$及$\delta_j > 0 (j = 1,2,\cdots)$，
+使得$F(a+\delta) - F(a) < \epsilon$，
+$F(b_j + \delta_j) - F(b_j) < \dfrac{\epsilon}{2^j}$.
+这样，
+开区间列$\{ (a_j , b_j + \delta_j) \}$成了$[a+\delta , j]$的一个开覆盖.
+则它必存在有限子覆盖.
+
+设一个有限子覆盖是$\{(\alpha_k , \beta_k + \delta_k)\}_{k=1}^{m}$，
+不妨设这些开区间互相没有包含关系，
+且按指标$k$的顺序首尾勾连，
+即$\beta_k + \delta_k \in (\alpha_{k+1} , \beta_{k+1} + \delta_{k+1})$.
+此时有：
+\begin{align*}
+  \mu_0 (I) &< F(b) - F(a-\delta) + \epsilon \\
+  &= F(\beta_m + \delta_m) - F(\alpha_1) + \epsilon \\
+  &\leqslant \sum_{k=1}^{m} \mu \left( (\alpha_k , \beta_k+\delta_k] \right) + \epsilon \\
+  &< \sum_{k=1}^{m} \mu \left( (\alpha_k , \beta_k] \right) + 2\epsilon \\
+  &< \sum_{j=1}^{\infty} \mu (I_j) + 2\epsilon
+\end{align*}
+
+由$\epsilon$的任意性可知$\mu (I) \leqslant \sum_{j=1}^{\infty} \mu (I_j)$. \proofqed
+
+\begin{note}
+  对于$I$为无限区间的情形，
+  证明过程类似，
+  只需最后取$a \to -\infty$或$b \to \infty$的极限.
+\end{note}
+
+\begin{theorem}
+  任意给定$F:\mathbb{R} \to \mathbb{R}$是单调递增的右连续函数，
+  则必存在唯一的$\mathbb{R}$上的Borel测度$\mu_F$使得
+  $\mu_F ((a,b]) = F(b)-F(a)$.
+  若函数$G$也有此性质，
+  则$\mu_F = \mu_G$当且仅当$F-G$是常函数.
+  
+  反之，
+  若$\mu$是$\mathbb{R}$上的Borel测度，
+  且使得一切有界的Borel集测度有限，
+  定义：
+  \begin{align*}
+    \setstretch{1.25}
+    F(x) = 
+    \begin{cases}
+      \mu((0,x]),&\quad x>0 \\
+      0 , &\quad x=0 \\
+      -\mu((-x,0]), &\quad x<0 
+    \end{cases}
+  \end{align*}
+  则$F$是单调递增的右连续函数.
+\end{theorem}
+\setstretch{1.5}
+
+（该定理成立的理由在此前的注记中提及. 
+只需注意$F$诱导了半环$\mathcal{A}$上的一个预测度，
+而$\mathcal{A}$生成的$\sigma$代数就是$\mathbb{R}$上的Borel $\sigma$代数）.
+
+\begin{note}
+  上述定义的函数$F$称为累积分布函数. 
+\end{note}
+
+
+  根据Caratheodory定理，
+  函数$F$实际上能诱导出一个（严格）更大的$\sigma$代数$\mathcal{M}_{\mu}$上的完备测度，
+  也记为$\mu_F$.
+  它是关于$F$的Lebesgue-Stieljes测度.
+
+Lebesgue-Stieljes测度有一些较好的性质.
+
+\begin{lemma}
+  对任意的$E \in \mathbb{M}_{\mu}$：
+  \begin{align*}
+    \mu (E) =  \mathrm{inf} \left\{ \sum_{j=1}^{\infty} \mu ((a_j , b_j)) : E \subset \bigcup_{j=1}^{\infty} (a_j,b_j)\right\}
+  \end{align*}
+\end{lemma}
+
+\begin{note}
+  如果把开区间$(a_j,b_j)$换成左开右闭区间$(a_j,b_j]$，
+  这正是由半环$\mathcal{A}$上的预测度$\mu$生成外测度的定义，
+  根据Caratheodory定理结论显然成立.
+\end{note}
+
+\noindent\textbf{证明\ }  
+记等号右侧为$\nu (E)$.
+
+注意每个开区间都可以分解成一列左开右闭区间的无交并.
+因此，任给一列覆盖$E$的开区间，
+就有了一列覆盖$E$的左开右闭区间，
+且测度之和相等.
+故$\mu (E) \leqslant \nu (E)$.
+
+对任意的$\epsilon>0$，
+存在左开右闭区间列$\{ (a_j , b_j] \}_{j=1}^{\infty}$覆盖$E$，
+且$\sum_{j=1}^{\infty} \mu ((a_j , b_j]) \leqslant \mu (E) + \epsilon $.
+由右连续性，
+对于每个$j$存在$\delta_j >0$使得$F(b_j + \delta_j) \leqslant F(b_j) + \dfrac{\epsilon}{2^j}$.
+此时，
+开区间列$\{ (a_j , b_j+ \delta_j) \}_{j=1}^{\infty}$覆盖$E$，
+且有：
+\begin{align*}
+  \sum_{j=1}^{\infty} \mu ((a_j , b_j+ \delta_j) )
+  \leqslant \sum_{j=1}^{\infty} \mu ((a_j , b_j]) + \epsilon 
+  \leqslant \mu(E) + 2\epsilon
+\end{align*}
+
+由$\epsilon$的任意性可知$\nu (E) \leqslant \mu (E)$. \proofqed
+
+\begin{theorem}
+  若$E \in \mathcal{M}_{\mu}$，则：
+  \begin{align*}
+    \mu (E) &= \mathrm{inf} \{ \mu (U) : U \supset E \text{且}U\text{是开集}  \} \\
+    &= \mathrm{inf} \{ \mu(K): K \subset E \text{且}K\text{是紧集} \}
+  \end{align*}
+\end{theorem}
+
+\noindent\textbf{证明\ }
+第一个等号比较显然.
+刚才的引理告诉我们$\geqslant$成立.
+而$\leqslant$显然成立.
+现在证第二个等号.
+
+先证$E$有界的情形.
+由刚才的引理，
+对于任意的$\epsilon>0$，
+存在开集$U \supset \overline{E} \backslash E$，
+且$\mu (U) \leqslant \mu (\overline{E} \backslash E) + \epsilon$.
+此时$K = E \backslash U$是紧集，
+$K \subset E$，且有：
+\begin{align*}
+  \mu (K) &= \mu (E \backslash U)  
+  = \mu (E) - \mu (E \cap U) 
+  = \mu (E) - \mu (U) + \mu (U \backslash E)  \\
+  &\geqslant \mu (E) - \mu (U) + \mu (\overline{E} \backslash E) 
+  \geqslant \mu (E) + \epsilon
+\end{align*}
+
+由$\epsilon$的任意性，第二个等号成立.
+如果$E$无界，
+$E$可以分解为$\{ E_j : E \cap (j , j+1] \}$的无交并.
+对于每个$E_j$，
+都有一列紧集$\{ K_{j,n} \subset E_j \}_{n=1}^{\infty}$
+依测度$\mu$逼近$E_j$.
+则集合列$ \{ \bigcup_{j=1}^n K_{j,j} \}$依测度$\mu$逼近$E$.\proofqed
+
+\begin{theorem}
+  若$E \subset \mathbb{R}$，以下命题等价：
+
+  1. ~$E \in \mathcal{M}_{\mu}$.
+
+  2. ~$E = V \backslash N_1 $，其中$V$是$G_{\delta}$集，$\mu (N_1) = 0$.
+
+  3. ~$E = H \cup N_2$，其中$H$是$F_{\sigma}$集，$\mu (N_2) = 0$.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+显然2与3都蕴含1.
+如果$E \in \mathcal{M}_{\mu}$，
+则根据刚才的定理，
+存在一列开集$\{ U_j \supset E \}_{j=1}^{\infty}$以及一列紧集$\{ K_j \subset E \}_{j=1}^{\infty}$，
+分别依测度$\mu$逼近$E$.
+取$V = \bigcap_{j=1}^{\infty} U_j$，
+$H = \bigcup_{j=1}^{\infty} K_j$即可. \proofqed
+
+\begin{note}
+  该定理表明，
+  $\mathcal{M}_{\mu}$中的集合在相差一个零测集的意义上均可表示为简单的形式.
+  相比之下，直接显式构造生成的$\sigma$代数本身（考虑零测集）会更复杂一些.
+\end{note}
+
+\subsubsection{Lebesgue测度}
+
+Lebesgue测度$m$是关于函数$F(x) = x$的测度，
+它的含义就是我们日常所说的“长度”.
+它的定义域称为Lebesgue可测集类，
+用$\mathcal{L}$表示.
+
+Lebesgue测度具有平移和伸缩性，
+如以下定理所言.
+
+\begin{theorem}
+  设$E \in \mathcal{L}$，$s,r \in \mathbb{R}$.
+  则$E+s \in \mathcal{L}$，
+  $rE \in \mathcal{L}$.
+  且$m(E) = m(E+s)$，$m(rE) = |r|m(E)$.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+对任意的$s,r \in \mathbb{R}$，
+记$m_s(E) = m(E+s), m^r (E) = m(rE)$.
+则$m_s$与$m^r$在有限开区间之并上的限制就是$m$.
+有测度扩张定理，
+$m=m_s=m^r$在$\mathcal{B}_{\mathbb{R}}$上成立.
+特别地，也在零测集上成立.
+因为所有$\mathcal{L}$都可以分解为一个Borel集与零测集之并，
+$m=m_s=m^r$在$\mathcal{L}$上成立. \proofqed
+
+一个集合在Lebesgue测度意义上的“大小”与拓扑意义上的“大小”无必然联系.
+
+\begin{proposition}
+  存在有限正Lebesgue测度的无处稠密集.
+\end{proposition}
+
+一个经典的例子是Cantor三分集.
+将$[0,1]$以$\dfrac{1}{3}$和$\dfrac{2}{3}$为界均分为三份，
+移除中间的开区间$(\dfrac{1}{3}, \dfrac{2}{3})$，
+剩下两个区间.
+每个区间再各自均分为三份，
+移除中间的开区间……
+如此反复进行这个操作，
+得到的集合$C$就是Cantor集.
+
+\begin{note}
+  一个有用的看法是：
+  把$x \in [0,1]$表为$3$进制的无限小数$0.a_1a_2a_3\cdots$
+  （即等比级数展开$\sum_{i=1}^{\infty} a_i 3^{-i}$），
+  则$C = \{ x \in [0,1]: a_i \ne 1 \}$.
+  注意无限小数表示可能不是唯一的，
+  例如$1$可以表为$1.000\cdots$，
+  也可以表为$0.222\cdots$.
+  对于能被$3$“除尽”的数，
+  不妨以后者规定其无限小数表示.
+\end{note}
+
+\begin{proposition}
+  设$C$是Cantor集.
+
+  1.~$C$是紧集，无处稠密，完全不连通，没有孤立点.
+
+  2.~$m(C) = 0$.
+
+  3.~$\mathrm{card}(C) = \mathfrak{c}$.
+\end{proposition}
+
+\noindent\textbf{证明\  }
+1.~任取$x \in C$，将$x$表为$\sum_{i=1}^{\infty} a_i 3^{-i}$.
+则存在$C$中的序列$x_n = b_{n,i} 3^{-i}$，
+其中当$i \leqslant n$时，$b_{n,i} = a_i$；
+当$i > n$时，$b_{n,i} = 0$.
+则$x_n \to x$.
+因此$C$是闭集.
+又因为$C$有界，
+$C$是紧集.
+同时也证明了$C$没有孤立点.
+
+对于$x = \sum_{i=1}^{\infty} a_i 3^{-i}$以及任给的正整数$n$，
+取$y_n = \sum_{i=1}^{\infty} c_{n,i} 3^{-i}$，
+其中当$i \leqslant n$时，$c_{n,i} = a_i$；
+当$i > n$时，$c_{n,i} = 1$.
+则$y_n \notin C$，
+且$|y_n - x| < 3^{-n}$.
+由$n$的任意性和$x \in C$的任意性，
+$C$没有内点.
+又因为$C$是闭集，$C$是无处稠密集.
+
+任取$x,y \in C$，
+$x < y$.
+必存在开区间$(a,b) \subset (x,y)$在$C$的构造过程中被移除，
+即$(a,b) \subset C^c$.
+记$U_1 = (-\infty , a)$，
+$U_2 = (b , \infty)$.
+则$C_1 = C \cap U_1$和$C_2 = C \cap U_2$都是$C$中之开集，
+且$C_1 \cap C_2 \ne \varnothing$，
+$x \in C_1$，
+$y \in C_2$.
+又因为$C_1 = C \cap U_2^c$，
+$C_2 = C \cap U_1^c$，
+$C_1$和$C_2$都是$C$中之闭集.
+故$x$与$y$不在同一个联通分支内.
+由$x$与$y$的任意性，
+$C$是完全不连通的.\vspace{1em}
+
+2.~根据$C$的构造过程，
+第$n$次移除$2^{n-1}$个测度为$3^{-n}$的开区间.
+因此可以算出：
+$m(C) = 1 - \sum_{n=1}^{\infty} \dfrac{2^{n-1}}{3^n} = 0$.
+\vspace{1em}
+
+3.~考虑映射$f : C \to [0,1]$，
+$x = \sum_{i=1}^{\infty} a_i 3^{-i} \mapsto f(x) = \sum_{i=1}^{\infty} (a_i / 2) 2^{-i}$.
+容易验证这是双射.
+因此$\mathrm{card}(C) = \mathrm{card}([0,1]) = \mathfrak{c}$.\proofqed
+
+
+进一步研究映射$f$.
+注意当$x,y$是被移除的某个开区间的两个端点时，
+$f(x) = f(y)$.
+否则当$x<y$时，$f(x)<f(y)$.
+因此，
+可以规定$[0,1] \backslash C$为分段常值函数，
+每个开区间上的函数值等于其端点的函数值.
+这样就将$f$延拓成了$[0,1]\to [0,1]$的单调递增的连续函数.
+这个函数称为Cantor函数或Cantor-Lebesgue函数.
+
+
+
+
+
+

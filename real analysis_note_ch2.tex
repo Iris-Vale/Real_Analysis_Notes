@@ -1,0 +1,1688 @@
+\clearpage
+
+\section{积分}
+
+我们曾经学过Riemann积分.
+它在积分理论中遇到的一些问题促使我们发展一套基于测度的积分.
+
+\begin{enumerate}
+    \item Riemann可积要求函数几乎处处连续，
+    这要求似乎过高. 
+    例如$[0,1]$上的常值函数$f=0$.
+    若将有理数点的函数值修改为$1$，
+    得到Dirichlet函数，
+    是Riemann不可积的；
+    但若将点集$\{ \dfrac{1}{n} : n \in \mathbb{N}^* \}$上的函数值修改为$1$，
+    得到的函数则是Riemann可积的，
+    积分值为$0$.
+    两种情形下，
+    被修改函数值的点集基数与Lebesgue测度都是一样的，
+    可积性却不一样.
+
+    \item 函数列极限与积分交换的条件太苛刻（参考一致收敛或Arzela控制收敛定理）.
+    
+    \item Riemann可积函数空间是不完备的.
+\end{enumerate}
+
+Riemann积分的直观想法是把定义域$X$切割成许多长度为$\Delta x_i$的小区间$(x_i , x_{i+1})$，
+每个小区间上的积分以$\Delta x$乘以其上任意一点的函数值来估计，
+直观上是一个竖方条的面积.
+所有方条的面积总和（即黎曼和）取$\Delta x_i \to 0$极限即是Riemann积分.
+现在用类似的思想考虑如何“横着”定义积分：
+从值域$Y$出发，
+把它切割成许多小区间$(y_i , y_{i+1})$，
+其上的积分以$(y_i , y_{i+1})$中任意一值乘以原像集$f^{-1}((y_i , y_{i+1}))$的“长度”来估计.
+一般来说，
+$f^{-1}((y_i , y_{i+1}))$不是一个区间，
+需要用测度来定义“长度”.
+这要求$f^{-1}((y_i , y_{i+1}))$必须是一个可测集才行.
+受此启发，
+我们先定义可测函数，
+然后把积分建立在可测函数之上.
+
+\subsection{可测函数}
+\setcounter{thmsubsec}{1}
+
+设函数$f: (X,\mathcal{M}) \to (Y,\mathcal{N})$，
+其中$\mathcal{M}$和$\mathcal{N}$分别是$X$和$Y$上的$\sigma$代数.
+则$\{f^{-1}(E):E \in \mathcal{N}\}$也是$X$上的$\sigma$代数.
+如果它是$\mathcal{M}$的子集，
+则称$f$是$(\mathcal{M},\mathcal{N})$可测函数，
+不至于引起歧义的情况下可以简称可测函数.
+
+简单来说，可测函数就是“可测集的原像是可测集”的函数.
+这条要求可以说得再强些.
+假设$\mathcal{N}$是由集合系$\mathcal{A}$生成的，
+那么只需“$\mathcal{A}$的原像是可测集”就成为可测函数.
+值得注意的是，
+若$(Y, \mathcal{B}_{Y})$可分，
+可以构造出$\mathcal{A}$是可数的集合系，
+这对于证明函数可测是方便的.
+
+\begin{proposition}
+    设$X$和$Y$是拓扑空间，
+    连续函数$f: X \to Y$必是$(\mathcal{B}_X,\mathcal{B}_Y)$可测函数.
+\end{proposition}
+
+特别地，对于$(X,\mathcal{M})$上的实值函数（或复值函数），
+“$\mathcal{M}$可测函数”的默认选项是$(X,\mathcal{B}_{\mathbb{R}})$可测函数
+（或$(X,\mathcal{B}_{\mathbb{C}})$可测函数），
+否则就需要手动指定$\sigma$代数.
+在此基础上，
+如果$X = \mathbb{R}$，
+当$\mathcal{M}$指定为$\mathcal{L}$时，
+称$f$为Lebesgue可测函数；
+当$\mathcal{M}$指定为$\mathcal{B}_{\mathbb{R}}$时，
+称$f$为Borel可测函数.
+
+有时还会考虑打到扩张实数系上$\overline{\mathbb{R}} = [-\infty,+\infty]$的函数.
+$\overline{\mathbb{R}}$上的Borel集定义为
+$\mathcal{B}_{\overline{\mathbb{R}}} = \{ E \subset \overline{\mathbb{R}}: E \cap \mathbb{R} \in \mathcal{B}_{\mathbb{R}} \}$，
+也是由射线生成的$\sigma$代数.
+
+\begin{proposition}
+    设$(X,\mathcal{M})$是测度空间.
+    $f$是$X \to \mathbb{R}$的$\mathcal{M}$可测函数当且仅当全体左（或右）
+    开（或闭）射线的原像集为$\mathcal{M}$可测集.
+\end{proposition}
+
+可测函数的复合仍是可测函数，
+但这要求“中间域”作为测度空间是前后统一的.
+两个Lebesgue可测函数$f,g$的复合$f \circ g$就不一定是Lebesgue可测函数，
+因为$g$的到达域中指定了$\mathcal{B}_{\mathbb{R}}$为可测集，
+但$f$的定义域中却指定了$\mathcal{L}$为可测集，
+而$\mathcal{L}$比$\mathcal{B}_{\mathbb{R}}$更大.
+
+\begin{proposition}
+    设$(X , \mathcal{M})$与$(Y_{\alpha}, \mathcal{N}_{\alpha})~(\alpha \in A)$.
+    都是可测空间. 
+    $Y = \prod_{\alpha \in A} Y_{\alpha} $，
+    $\mathcal{N} = \bigotimes_{\alpha \in A} \mathcal{N}_{\alpha}$，
+    $\pi_{\alpha}: Y \to Y_{\alpha}$是坐标映射.
+    则$f:X \to Y$是$(\mathcal{M},\mathcal{N})$可测函数当且仅当$f_{\alpha} = \pi_{\alpha} \circ f$是可测函数.
+\end{proposition}
+
+\noindent\textbf{证明\  }
+若$f$是可测函数，
+因为$\pi_{\alpha}$是$(\mathcal{N}_{\alpha},\mathcal{N})$可测函数，
+所以$f_{\alpha} = \pi_{\alpha} \circ f$是可测函数.
+
+反之，若$f_{\alpha} = \pi_{\alpha} \circ f$是可测函数，
+则对任意$E_{\alpha} \in \mathcal{N}_{\alpha}$，
+有$f_{\alpha}^{-1} (E_{\alpha}) = f^{-1} (\pi_{\alpha}^{-1}(E_{\alpha})) \in \mathcal{M}$.
+根据乘积测度的定义，
+$\pi_{\alpha}^{-1}(E_{\alpha}) \in \mathcal{N}$，
+且所有的$\pi_{\alpha}^{-1}(E_{\alpha})$生成了$\mathcal{N}$.
+故$f$是$(\mathcal{M},\mathcal{N})$可测函数. \proofqed
+
+
+\begin{corollary}
+    $f: X \to \mathcal{C}$是$\mathcal{M}$可测函数当且仅当$\mathrm{Re}f$与$\mathrm{Im}f$是可测函数.
+\end{corollary}
+
+可测函数对函数加法、乘法与取极限封闭，是比较好的性质.
+
+\begin{proposition}
+    设$f,g : X \to \mathbb{C}$是$\mathcal{M}$可测函数，
+    则$f+g$和$fg$也是可测函数.
+\end{proposition}
+
+\noindent\textbf{证明1\ }
+定义$F: X \to \mathbb{C} \times \mathbb{C}$为$F(x) = (f(x),g(x))$；
+$\psi: \mathbb{C} \times \mathbb{C} \to \mathbb{C}$为$\psi(z,w) = zw$.
+首先，
+根据$F$的构造，$F$是$(\mathcal{M},\mathcal{B}_{\mathbb{C}} \otimes \mathcal{B}_{\mathbb{C}}) $可测函数，
+也就是$(\mathcal{M},\mathcal{B}_{\mathbb{C} \times \mathbb{C}})$可测函数.
+然后，$\phi,\psi$是度量空间之间的连续函数，
+因此都是$(\mathcal{B}_{\mathbb{C} \times \mathbb{C}}, \mathcal{B}_{\mathbb{C}})$可测函数.
+因此$f+g = \phi \circ F$与$fg= \psi \circ F$作为复合函数都是可测函数. \proofqed
+
+\noindent\textbf{证明2\ }
+设$f(z) = f_1(z) + i f_2(z)$，
+$g(z) = g_1 (z) + i g_2 (z)$.
+其中$f_1,f_2,g_1.g_2$是$X \to \mathbb{R}$的函数.
+根据推论，它们都是$\mathcal{M}$可测函数.
+则：
+\begin{align*}
+    (f+g)(z) &= (f_1 + g_1)(z) + i (f_2+g_2)(z) \\
+    (fg)(z) &= (f_1 g_1 - f_2 g_2)(z) + i (f_1g_2 + f_2 g_1)(z)
+\end{align*}
+
+根据推论，
+只需证明$f_1 + g_2 , f_2 + g_2 , f_1 g_1 - f_2 g_2, f_1g_2 + f_2 g_1$都是$\mathcal{M}$可测函数.
+由此我们把证明目标还原成了“若$f,g:X \to \mathbb{R}$是$\mathcal{M}$可测函数，
+则$f+g$和$fg$也是可测函数”.
+
+(1)~因为$\mathbb{Q}$在$\mathbb{R}$中稠密，
+$\mathcal{B}_{\mathbb{R}}$可由$\{(r, \infty): r \in \mathbb{Q}\}$生成.
+为了证明$f+g$是$\mathcal{M}$可测函数，
+只需证$(f+g)^{-1}((r,\infty))\}$是$\mathcal{M}$可测集，
+我们有：
+\begin{align*}
+    (f+g)^{-1}((r,\infty)) &= \{ x: f(x)+g(x)>r \} \\
+    &= \bigcup_{n=1}^{\infty} \{ x : f(x)>r_n \} \cap \{ x: g(x) > r - r_n \} \\
+    &= \bigcup_{n=1}^{\infty} f^{-1}((r_n,\infty)) \cap g^{-1}(r-r_n, \infty)
+\end{align*}
+
+其中$\{ r_n \}$是全体有理数.
+$f,g$是可测函数，
+故$f^{-1}((r_n,\infty)),g^{-1}((r-r_n, \infty))$是$\mathcal{M}$可测集.
+因此$(f+g)^{-1}((r,\infty))$是可测集.\vspace{1em}
+
+(2)~先证$f^2$是可测函数.
+对于任意的$t \in \mathbb{R}$，有：
+\begin{align*}
+    (f^2)^{-1}((t,\infty)) = 
+    \begin{cases}
+        X , \quad t < 0 \\
+        f^{-1}((\sqrt{t} , \infty)) \cup f^{-1}((-\infty,-\sqrt{t}))
+    \end{cases}
+\end{align*}
+
+因此$(f^2)^{-1}((t,\infty))$是可测集，
+$f^2$是$\mathcal{M}$可测函数.
+由$fg = \dfrac{(f+g)^2-(f-g)^2}{4}$可知$fg$是$\mathcal{M}$可测函数.\proofqed
+
+\begin{note}
+    注意两种证明都用到了$\mathbb{R}$是可分空间的条件.
+    从证明1可以看出，
+    该条件的意义在于使“乘积$\sigma$代数”等于“$\sigma$代数的乘积”.
+\end{note}
+
+\begin{note}
+    该命题和证明过程也适用于$\overline{\mathbb{R}}$值函数.
+\end{note}
+
+\begin{proposition}
+    设$\{f_i\}$是一列$(X,\mathcal{M})$上的$\overline{\mathbb{R}}$值函数，则下列函数可测：
+
+    (1)~$g_1(x) = \sup\limits_{j} f_j (x) $
+
+    (2)~$g_2(x) = \inf\limits_{j} f_j (x) $
+
+    (3)~$g_3(x) = \limsup \limits_{j} f_j (x) $
+
+    (4)~$g_4(x) = \liminf \limits_{j} f_j (x) $
+
+    若存在$f(x) = \lim\limits_{j \to \infty} f(x), x \in X$，
+    则$f$是可测函数.
+\end{proposition}
+
+\noindent\textbf{证明\ }
+我们有：
+\begin{align*}
+    g_1^{-1}((a,\infty]) = \bigcup_{j=1}^{\infty} f_j^{-1} ((a,\infty])
+    ~~~~~~
+    g_2^{-1}([-\infty,a)) = \bigcup_{j=1}^{\infty} f_j^{-1} ([-\infty,a))
+\end{align*}
+
+因此$g_1,g_2$可测.
+又因为：
+\begin{align*}
+    g_3 = \inf \limits_{k} \sup \limits_{j>k}f_j 
+    ~~~~~~
+    g_4 = \sup \limits_{k} \inf \limits_{j>k}f_j
+\end{align*}
+
+由(1)(2)知$g_3,g_4$是可测函数.
+题设中的$f$存在当且仅当$f=g_3=g_4$，故$f$可测. \proofqed
+
+\begin{note}
+    根据推论，“可测函数列的极限是可测函数”对复值函数也成立.
+\end{note}
+
+\begin{proposition}
+    定义在完备测度空间上的函数满足：
+    
+    (1)~若$f=g$，a.e.，$f$是可测函数，则$g$是可测函数.
+
+    (2)~若可测函数列$f_n \to f$，a.e.，则$f$是可测函数.
+\end{proposition}
+
+\noindent\textbf{证明\  }
+
+(1) ~设$f,g: (X,\mathcal{M}) \to (Y , \mathcal{N})$.
+$E = \{ x: f(x) \ne g(x) \}$.
+则$E$是零测集.
+任取$Y_0 \in \mathcal{N}$，
+有：
+\begin{align*}
+    g^{-1}(Y_0) &=
+    (g^{-1}(Y_0) \cap E) \cup (g^{-1}(Y_0) \cap E^c) \\
+    &= (g^{-1}(Y_0) \cap E) \cup (f^{-1}(Y_0) \cap E^c)
+\end{align*}
+
+其中$f^{-1}(Y_0) \cap E^c$是$\mathcal{M}$可测集，
+$g^{-1}(Y_0) \cap E$是零测集$E$的子集，故也是零测集.
+因此$g^{-1}(Y_0)$是$\mathcal{M}$可测集.\vspace{1em}
+
+(2)~由(1)和上一个命题立即得知. \proofqed
+
+\begin{note}
+    事实上，对于不完备测度空间中的函数总能几乎处处等于其完备测度空间中的一个函数.
+    这从简单函数的逼近容易看出.
+\end{note}
+
+\subsection{实值函数的积分}
+\setcounter{thmsubsec}{1}
+
+我们用一类“简单函数”去逼近任意的可测函数.
+所谓简单函数直观上就是分段常值函数，
+它可以由一种标准表达式给出：
+\begin{align*}
+    f = \sum_{j=1}^{n} z_j \chi_{E_j}
+\end{align*}
+
+其中值域是有限点集$\{ z_1 , \cdots ,z_n\}$，
+$E_j = f^{-1}({z_j})$，
+$\chi$是示性函数.
+
+显然，若$f,g$都是简单函数，$f+g$与$fg$也都是简单函数.
+
+对于非负实值可测函数$f$，
+我们可以构造一列渐升的简单函数$\phi_n \to f$.
+把值域切割成长度为$2^{-n}$的小区间$(k2^{-n},(k+1)2^{-n}]$.
+将$\phi_n$在其原像集$E_{n}^{k} = f^{-1}((k2^{-n},(k+1)2^{-n}])$上的函数值设定为$k2^{-n}$.
+当$n \to \infty$时，
+这分割越来越细，
+从而$\phi_n$是渐升的，
+而且$\phi_n \to f$.
+
+这样做有一个小问题：
+当$f$无界时，
+$\phi_n$的值域不一定是有限集，
+从而不一定是简单函数.
+因此我们必须对值域设置一个“截断”，
+而让这个截断值随$n$趋向$\infty$.
+不妨就以$n$为截断，
+即让$\phi_n$在$F_n = f^{-1}((n,\infty])$上的函数值为$n$.
+这样我们就构造出了所需要的渐升简单函数列：
+\begin{align*}
+    \phi_n = \sum_{k=0}^{n2^n-1} k2^{-n} \chi_{E_n^k} + n \chi_{F_n}
+\end{align*}
+
+这一构造容易推广至任意的实值可测函数$f$.
+只需将其分解为正部和负部$f = f^+ - f^-$，
+$f^+$与$f^-$分别以非负渐升简单函数列$\phi_{1n}$与$\phi_{2n}$逼近，
+则简单函数列$\phi_{1n}-\phi_{2n} \to f$.
+还可进一步推广至任意的复值函数，
+只需针对实部和虚部分别构造即可.
+
+对细节稍加验证即有如下定理：
+
+\begin{theorem}
+    设$(X,\mathcal{M})$是测度空间.
+
+    (1)~若$f:X \to [0,\infty]$是可测函数，
+    存在非负渐升简单函数列$\{ \phi_n \}$，
+    使得$\phi_n \to f$，
+    且在$f$有界的集合上一致收敛.
+
+    (2)~若$f:X \to \mathbb{C}$是可测函数，
+    存在渐升简单函数列$\{ \phi_n \}$（$0 \leqslant |\phi_1| \leqslant |\phi_2| \cdots \leqslant |f|$），
+    使得$\phi_n \to f$，
+    且在$f$有界的集合上一致收敛.
+\end{theorem}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{fig_sf.jpg}
+  \caption{渐升简单函数列的构造}
+  \label{fig:sf}
+\end{figure}
+
+
+设$(X,\mathcal{M},\mu)$是测度空间.
+以$L^+$记$X$上的非负实值可测函数空间.
+我们很自然地定义$L^+$中简单函数$\phi = \sum_{j=1}^{n}a_j \chi_{E_j}$的积分：
+\begin{align*}
+    \int \phi ~\mathrm{d} \mu
+    = \sum_{j=1}^{n} a_j \mu(E_j)
+\end{align*}
+
+非负简单函数的积分有如下性质：
+\begin{proposition}
+    设$\phi,\psi$是$L^+$中的简单函数.
+
+    (1)~若$c \geqslant 0$，则$ \int  c \phi = c \int \phi$.
+
+    (2)~$\int (\phi + \psi) = \int \phi + \int \psi$ .
+
+    (3)~若$\phi \leqslant \psi$，则$\int \phi \leqslant \int \psi$.
+
+    (4)~映射$A \mapsto \int_A  \mathrm{d} \mu$是$\mathcal{M}$上的测度.
+\end{proposition}
+
+\begin{note}
+    (4)表明简单函数的积分具有区间可列可加性.
+\end{note}
+
+定义一般非负函数$f \in L^+$的积分为：
+\begin{align*}
+    \int f ~\mathrm{d} \mu
+    = \sup \left\{  \int \phi ~\mathrm{d}\mu : 0 \leqslant \phi \leqslant f , ~\phi \text{是简单函数}  \right\}
+\end{align*}
+
+由定义直接得知非负函数的积分满足单调性，与数乘可交换.
+想要计算具体的积分值，
+下面的定理是非常重要的：
+
+\begin{theorem}[Beppo Levi非负渐升列积分定理]
+    若$\{ f_n \}$是$L^+$中的渐升函数列，
+    且满足$f = \lim\limits_{n \to \infty}f_n$，
+    则$\int f = \lim\limits_{n \to \infty} f_n$.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+ 数列$\{ \int f_n \}$单调递增，
+ 故$\lim\limits_{n \to \infty} \int f_n$存在.
+ 又有$\int f_n \leqslant \int f$，
+ 故$\lim\limits_{n \to \infty} \int f_n \leqslant \int f$.
+
+ 现在证明$\lim\limits_{n \to \infty} \int f_n \geqslant \int f$.
+ 给定任意小的$\epsilon > 0$，
+ 取一简单函数$\phi \in L^+$，
+ 使得$\phi \leqslant f$.
+ 记$E_n = \{ x : f_n(x) \geqslant (1-\epsilon)\phi \}$，
+ 可知$E_n$是递增集合列，
+ $\lim\limits_{n \to \infty} E_n = X$.
+ 则：
+ \begin{align*}
+     \lim\limits_{n \to \infty} \int f_n \geqslant
+     \lim\limits_{n \to \infty} \int_{E_k} f_n \geqslant
+     \lim\limits_{n \to \infty}\int_{E_n} (1-\epsilon)\phi 
+     = (1-\epsilon) \int \phi
+ \end{align*}
+
+ 由$\epsilon$的任意性，
+ $\lim\limits_{n \to \infty} \int f_n \geqslant \int \phi$.
+ 再取$\phi$的上确界$\sup \phi = f$，
+ 即得$\lim\limits_{n \to \infty} \int f_n \geqslant \int f$.\proofqed
+
+ \begin{note}
+    任何非负可测函数都可由非负渐升简单函数列逼近，
+    借助简单函数我们可以得知非负可测函数积分的许多性质.
+ \end{note}
+
+ \begin{theorem}
+    设$\{ f_n \}$是$L^+$中有限个或一列函数，
+    $f = \sum_{n} f_n$，
+    则$\int f  = \sum_n \int f_n$.
+ \end{theorem}
+
+ \noindent\textbf{证明\  }
+ 设$f,g \in L^+$，先证$\int (f+g) = \int f + \int g$.
+ 设$f,g$分别有渐升简单函数列$\{ \phi_n \}$和$\{ \psi_n \}$逼近，
+ 则有$\phi_n + \psi_n \to f+g$，$\{ \phi+\psi \}$是非负渐升简单函数列.
+ 我们有：
+ \begin{align*}
+    \int (f+g)
+    = \int \lim\limits_{n \to \infty}(\phi_n + \psi_n)
+    = \lim\limits_{n \to \infty} \int (\phi_n + \psi_n)
+    = \lim\limits_{n \to \infty} \int \phi_n 
+    + \lim\limits_{n \to \infty} \int \psi_n
+    = \int f + \int g
+ \end{align*}
+ 
+ 由数学归纳法可知命题对于任意有限的情形成立.
+
+ 若$\{f_n \}$是一列函数，
+ $\sum_{n=1}^{N} \int f_n = \int \sum_{n=1}^{N} f_n$对任意的正整数$N$成立.
+ 注意函数列$\{ \sum_{n=1}^{N} f_n \}_N$是非负渐升函数列，
+ 且极限为$f$，
+ 根据Beppo Levi定理，
+ 等式两侧对$N$取极限有$\sum_{n=1}^{\infty} \int f_n = \int f$.
+ \proofqed
+
+ \begin{note}
+    这也同时得到了非负可测函数的积分具有集合可列可加性.
+    因为积分限制在一个集合上可以用示性函数来表达.
+ \end{note}
+
+ \begin{proposition}
+    若$f \in L^+$，$\int f = 0$当且仅当$f=0,a.e.$
+ \end{proposition}
+
+ \begin{note}
+    可作为几乎处处相等的判别法使用.
+ \end{note}
+
+ \begin{corollary}
+    Beppo Levi定理的条件可以加强为“几乎处处”渐升的非负函数列.
+ \end{corollary}
+
+ Beppo Levi定理中，渐升的条件是必要的，
+ 这对应用造成了限制.
+ 如果没有渐升的条件将会如何？
+ 在条件最弱的情形下，
+ 以下的Fatou引理至少能给我们一种安全的估计，
+ 是一个重要的工具.
+
+ \begin{lemma}[Fatou引理]
+    设$\{ f_n \}$是$L^+$中的任意函数列，
+    则：
+    \begin{align*}
+        \int (\liminf f_n) \leqslant \liminf \int f_n
+    \end{align*}
+ \end{lemma}
+
+\noindent\textbf{证明\ }
+注意$\inf\limits_{n > j} f_j$是关于$k$的渐升函数列.
+\begin{align*}
+    \int \liminf f_n =
+    \int \lim\limits_{n \to \infty} \inf\limits_{n > j} f_j
+    = \lim\limits_{n \to \infty}  \int  \inf\limits_{n > j} f_j
+    \leqslant \lim\limits_{n \to \infty} \int f_j 
+    \leqslant \liminf \int f_j
+\end{align*}
+
+\begin{note}
+    可以对称地叙述一个“反Fatou引理”：$\int \limsup f_n \geqslant \limsup \int f_n$（额外要求$\{ f_n \}$有一个可积上界）.
+    对于收敛的函数列，
+    这样就给出了积分上下界的一个估计.
+\end{note}
+
+\begin{corollary}
+    设$f \in L^+$，且$\int f < \infty$.
+    则$f^{-1}(\{\infty\})$是零测集，
+    $f^{-1}((0,\infty])$是$\sigma$有限的.
+\end{corollary}
+
+\noindent\textbf{证明\ }
+
+(1)~
+用反证法.
+取一非负渐升简单函数列$\phi_n = n\chi_E$，
+其中$E = f^{-1}(\{\infty\})$，$\mu(E)>0$.
+$\int \phi_n = n \mu (E)>0$.
+显然$\phi_n < f$，
+因此$\int f \ge \lim\limits_{n \to \infty} \int \phi_n = \infty$，矛盾.\vspace{1em}
+
+(2)~
+记$F = f^{-1}((0,\infty])$，
+$F_n = f^{-1}((1/n, \infty])$，
+则$F = \bigcup_{n=1}^{\infty} F_n$.
+对于每个$F_n$，有：
+$\infty > \int f > \int_{F_n} 1/n = \mu(F_n) /n $.
+故$\mu (F_n)<\infty$，
+$F$是$\sigma$有限的.\proofqed
+
+对于任意的实值（不一定非负）可测函数$f$，
+定义它的积分就很简单：
+\begin{align*}
+    \int f = \int f^+ - \int f^-
+\end{align*}
+
+如果$\int f^+ < \infty$且$\int f^- < \infty$，
+就称$f$是可积的.
+从定义看出，
+测度意义下的可积等同于绝对可积，
+即$\int |f| < \infty$.
+复值函数的可积性也可沿用此一说法，
+只不过把绝对值换成复数模长.
+
+\begin{proposition}
+    实值可积函数空间是一个实线性空间，
+    积分是其上的线性泛函.
+\end{proposition}
+
+\subsection{复值函数的积分}
+\setcounter{thmsubsec}{1}
+
+对于复值函数，
+因为$|f| \leqslant |\mathrm{Re} f| + |\mathrm{Im} f| < 2|f|$，
+$f$可积当且仅当$\mathrm{Re} f$与$\mathrm{Im} f$都可积.
+定义复值函数的积分：
+\begin{align*}
+    \int f = \int \mathrm{Re} f + i \int \mathrm{Im} f
+\end{align*}
+
+这样，复值可积函数空间就是一个复线性空间，
+积分是其上的线性泛函.
+将可积函数空间记为$L^1$.
+
+一些实值函数积分的结论不难推广到复值函数中.
+
+\begin{proposition}
+    若$f \in L^1$，$|\int f| \leqslant \int |f|$.
+\end{proposition}
+
+\begin{proposition}
+    若$f \in L^1$，
+    $\{x: f(x) \ne 0 \}$是$\sigma$有限的.
+\end{proposition}
+
+\begin{proposition}
+    若$f,g\in L^1$，
+    $\int_E f = \int_E g$对一切$E \in \mathcal{M}$成立当且仅当$\int |f-g|=0$，
+    当且仅当$f=g,a.e.$
+\end{proposition}
+
+\begin{note}
+    在积分的意义上，
+    $L^1$空间中的函数在零测集上的差异可以忽略.
+    因此不妨重新定义$L^1$中的元素为“几乎处处相等”函数的等价类.
+    在这种定义下，
+    我们不必区分测度空间是否完备，
+    也可以顺利地用积分距离$\d (f,g) = \int |f-g|$把$L^1$做成度量空间.
+\end{note}
+
+有了以上铺垫，
+我们就可以去证非常重要的控制收敛定理.
+设$\{ f_n \in L^1 \}$收敛于$f$.
+联想到Fatou引理，
+似乎可以这样去证积分与极限的交换性：
+\begin{align*}
+    \int f &= \int \liminf f_n \leqslant \liminf \int f_n \\
+    -\int f &= \int \liminf (-f_n) \leqslant -\limsup \int f_n 
+\end{align*}
+这样就有$\liminf \int f_n \geqslant \int f \geqslant \limsup \int f_n$，
+即$\lim\limits_{n \to \infty} \int f_n = \int f $.
+然而Fatou引理要求$\{f_n\}$是非负渐升函数列，
+而现在考察的是一般的复值可积函数列.
+
+复值函数与实值函数之间的鸿沟比较容易跨越，
+因为复值函数的可积就是实部函数与虚部函数分别可积，
+我们只需要讨论实值可积函数列.
+为了能用Fatou引理，
+我们需要另外拿一个函数$g$充当“垫子”，
+让$g+f_n$与$g-f_n$是非负可积函数列.
+$g$的存在就是控制收敛定理的条件.
+
+\begin{theorem}[控制收敛定理]
+    设$\{ f_n \}$是$L^1$中的函数列，
+    满足$f_n \to f,a.e.$，
+    且存在$g \in L^1$使得$|f_n|<g,a.e.$.
+    则$f \in L^1$且$\int f = \lim\limits_{n \to \infty} \int f_n$.
+\end{theorem}
+\noindent\textbf{证明\ }
+只需证$\{f_n\}$是实值函数的情况.
+此时$g+f_n \geqslant 0 ,a.e.$且$g - f_n \geqslant 0 ,a.e.$
+于是可以用Fatou引理：
+\begin{align*}
+    \int g + \int f &= \int \liminf (g+f_n) \leqslant \int g + \liminf \int f_n \\
+    \int g - \int f &= \int \liminf (g-f_n) \leqslant \int g -\limsup \int f_n 
+\end{align*}
+这样就有$\liminf \int f_n \geqslant \int f \geqslant \limsup \int f_n$，
+即$\lim\limits_{n \to \infty} \int f_n = \int f $. \proofqed
+
+\begin{note}
+    可以从另一个角度讨论为什么需要控制函数.
+    考虑一列向$\infty$传递的方波函数$\phi_n = \chi_{[n,n+1]}$.
+    这是一个积分与极限不可交换的例子.
+    从直观上看，
+    尽管$\{ \phi_n\}$点态收敛到$0$，
+    但它却携带着固定的面积“逃”到了无穷远处.
+    为了阻止函数列的这种行为，
+    需要把整个函数列限制在一块有限的面积（$\int g$）之下.
+\end{note}
+
+\begin{note}
+    控制收敛定理比数学分析中的相关定理更好用，
+    一方面是因为现在的积分定义比黎曼积分更广（考虑一个收敛到Dirichlet函数的函数列），
+    另一方面是控制函数的条件比一致收敛或一致有界的条件更弱.
+\end{note}
+
+有了极限与积分交换的定理，
+就有相应的级数与积分交换的定理.
+
+\begin{theorem}
+    设$\{ f_j \}$是$L^1$中的一列函数，
+    满足$\sum_{j=1}^{\infty} \int |f_j| < \infty$.
+    则$\sum_{j=1}^{\infty} f_j$几乎处处收敛至一个$L^1$中的函数，
+    且$\int \sum_{j=1}^{\infty} f_j  = \sum_{j=1}^{\infty} \int f_j$.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+之前证过$\int \sum_{j=1}^{\infty} |f_j| = \sum_{j=1}^{\infty} \int  |f_j|$，
+因此$g = \sum_{j=1}^{\infty}  |f_j| \in L^1$是控制函数.
+将控制收敛定理应用于级数的部分和序列即可. \proofqed
+
+\begin{note}
+    考察$f_n = \dfrac{2^n}{n^2}\chi_{[2^{-n-1},2^{-n}]}$.
+    级数$\sum f_n$在$(0,1]$上不一致收敛，
+    但是可以找到可积的控制函数$g(x) = \sum_{n=1}^{\infty} f_n$是可积函数.
+\end{note}
+
+\begin{theorem}
+    设$f: X \times [a,b] \to \mathbb{C}$，
+    函数$f(\cdot,t):X \to \mathbb{C}$对任意的$t \in [a,b]$可积.
+    设$F(t) = \int_X f(x,t)~\mathrm{d}\mu(x)$.
+
+    (1)~若存在$g \in L^1(\mu)$使得$|f(x,t)|\leqslant g(x)$对任意的$x,t$成立，
+    $\lim\limits_{t \to t_0} f(x,t) = f(x,t_0)$对任意的$x$成立，
+    则$\lim\limits_{t \to t_0}F(t) = F(t_0)$.
+    若$f(x,\cdot)$对每个$x$都连续，
+    则$F$是连续函数.
+
+    (2)~若$\dfrac{\partial f}{\partial t}$存在，
+    存在$g \in L^1(\mu)$使得$|\dfrac{\partial f}{\partial t}(x,t)|\leqslant g(x)$对任意的$(x,t)$成立，
+    则$F$可微，且$F'(t) = \int \dfrac{\partial }{\partial t} f(x,t)~\mathrm{d}\mu(x)$.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+
+(1)~对任意的$t_0 \in [a,b]$，
+任取收敛到$t_0$的序列$\{ t_n \}$，
+对函数列$\{ f(x,t_n) \}$应用控制收敛定理即可.\vspace{0.5em}
+
+(2)~仿照(1)的证明取序列$\{ t_n \}$，有：
+\begin{align*}
+    \dfrac{\partial f}{\partial t}(x,t) =
+    \lim\limits_{n \to \infty} \frac{f(x,t_n) - f(x,t_0)}{t_n - t_0}
+\end{align*}
+
+记$h_n(x,t_0) = \dfrac{f(x,t_n) - f(x,t_0)}{t_n - t_0}$.
+根据拉格朗日中值定理，存在$\xi (n,t_0)$，
+使得$h_n(x,t_0) = \dfrac{\partial f}{\partial t} (x, \xi(n,t_0))$.
+故$g(x)$是$h_n(x,t_0)$的控制函数.
+应用控制收敛定理：
+\begin{align*}
+    F'(t_0) = 
+    \lim\limits_{n \to \infty} \frac{F(t_n)-F(t_0)}{t_n - t_0}
+    &=\lim\limits_{n \to \infty}  \frac{\int_X f(x,t_n) ~\mathrm{d}\mu(x)-\int_X f(x,t_0)~\mathrm{d}\mu(x)}{t_n-t_0} \\
+    &= \lim\limits_{n \to \infty} \int_X h_n(x) ~\mathrm{d}\mu(x)\\
+    &= \int_X \lim\limits_{n \to \infty} h_n(x) ~\mathrm{d}\mu(x)\\
+    &= \int_X \frac{\partial}{\partial t} f(x,t)  ~\mathrm{d}\mu(x)
+\end{align*}
+\proofqed
+
+\begin{note}
+    该定理本质上仍是控制收敛定理，
+    只不过把函数族的指标集从离散变成了连续变化的“参数”.
+    定理限制在闭区间$t \in [a,b]$上，
+    是局部性质.
+    但很多情形下可以通过内闭性拓展至全局，
+    即证明结论在定义域内的任意闭区间上成立
+    （控制函数$g$的取法可能与闭区间的取法有关，
+    不过这无所谓）.
+\end{note}
+
+本节的最后讨论Lebesgue积分与Riemann积分的关系.
+二者的定义本质上都是通过简单函数的逼近来实现.
+而简单函数既是Lebesgue可积都是Riemann可积.
+利用控制收敛定理和数学分析中达布上和与达布下和的讲法，
+能证明Riemann积分只是Lebesgue积分的一个特例.
+
+\begin{theorem}
+    闭区间上有界的Riemann（实值）可积函数一定Lebesgue可积，且积分值相等.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+$f$是$[a,b]$上的Riemann可积函数，
+设$\overline{f}_k,\underline{f}_k$分别是达布上/下和简单函数列，
+其中$k \to \infty$代表取无限细分，
+则达布上和$S_k =  \int \overline{f}_k ~\mathrm{d}m$，
+达布下和$s_k =  \int \underline{f}_k ~\mathrm{d}m$，
+由Riemann可积性，
+$\lim\limits_{k \to \infty} S_k = \lim\limits_{k \to \infty} s_k = \int_{a}^{b} f(x) ~\mathrm{d} x$.
+
+设$\overline{f} = \lim\limits_{k \to \infty} \overline{f}_k$，
+$\underline{f} = \lim\limits_{k \to \infty} \underline{f}_k$.
+则有$\underline{f} \leqslant f \leqslant \overline{f}$.
+根据控制收敛定理：
+\begin{align*}
+    \int \underline{f} ~\mathrm{d}m &= \lim\limits_{k \to \infty} \int  \underline{f}_k ~\mathrm{d}m
+    = \lim\limits_{k \to \infty} s_k = \int_{a}^{b} f(x) ~\mathrm{d}x \\
+   = \int \overline{f} ~\mathrm{d}m &= \lim\limits_{k \to \infty} \int  \overline{f}_k ~\mathrm{d}m
+    = \lim\limits_{k \to \infty} S_k = \int_{a}^{b} f(x) ~\mathrm{d}x
+\end{align*}
+
+因此$\int |\overline{f} - \underline{f}| ~\mathrm{d}m = 0$，
+即$\overline{f} = \underline{f} = f,a.e.$
+可知$\int f ~\mathrm{d} m = \int \overline{f} ~\mathrm{d} m = \int_{a}^{b}f(x) ~\mathrm{d} x$. \proofqed
+
+\begin{note}
+    广义Riemann积分（例如无穷积分）是对Riemann积分取极限得到的.
+    此时，根据控制收敛定理，
+    若函数Lebesgue可积，
+    那么广义Riemann积分与Lebesgue积分仍旧是等同的.
+    但是需要注意，
+    广义Riemann可积（即积分收敛）的函数并不一定是Lebesgue可积，
+    因为广义Riemann积分允许震荡收敛，
+    但Lebesgue可积就是绝对可积，
+    不允许震荡收敛.
+\end{note}
+
+\begin{note}
+    出于两种积分的统一性，
+    可沿用Riemann积分的记号来表示Lebesgue积分.
+\end{note}
+
+\begin{theorem}
+    设$f$是闭区间$[a,b]$上的实值函数，
+    则$f$ Riemann可积当且仅当$f$几乎处处连续.
+\end{theorem}
+\noindent\textbf{证明\ }
+定义上极限函数与下极限函数：
+\begin{align*}
+    H(x) = \limsup_{y \to x} f(y)
+    ~~~~~~
+    h(x) = \liminf_{y \to x} f(y)
+\end{align*}
+
+二者之差就是振幅函数$H -h = \omega$.
+由数学分析的知识，
+$f$在$x$点处连续当且仅当$\omega(x) = 0$.
+
+沿用上一个定理证明的记号.
+设$E$是达布上下和简单函数列的分割点集.
+这是可数集，因此是Lebesgue零测集.
+任取$x \in [a,b]\backslash E$，
+对任意的$k$，
+$x$总属于某个分割区间$(a_k , b_k)$中，
+且$|a_k - b_k| \to 0$.
+我们有：
+\begin{align*}
+    H(x) = \limsup\limits_{y \to x} f(y)
+    = \lim\limits_{\delta \to 0} \sup\limits_{y \in B(x,\delta)} f(y)
+    = \lim\limits_{k \to \infty} \sup\limits_{y \in (a_k , b_k)} f(y)
+    = \lim\limits_{k \to \infty} \overline{f}_k(x)
+    = \overline{f}(x)
+\end{align*}
+
+故在$[a,b]\backslash E$上$H = \overline{f}$，
+即$H=\overline{f},a.e.$
+同理，$h = \underline{f},a.e.$
+$f$ Riemann可积当且仅当$\lim\limits_{k \to \infty}S_k = \lim\limits_{k \to \infty}s_k$，
+即：
+\begin{align*}
+    \int h ~\mathrm{d}m = 
+    \int \underline{f} ~\mathrm{d}m =
+    \lim\limits_{k \to \infty} s_k = \int f ~\mathrm{d}m 
+    =\lim\limits_{k \to \infty} S_k
+    =\int \overline{f} ~\mathrm{d}m 
+    = \int H ~\mathrm{d}m 
+\end{align*}
+
+这等价于$H=h,a.e.$，
+即$f$几乎处处连续.
+\proofqed
+
+
+\subsection{各种收敛}
+\setcounter{thmsubsec}{1}
+
+我们约定以下的记号：
+\begin{enumerate}
+    \item 一致收敛 $f_n \rightrightarrows f$
+    \item 几乎处处收敛  $f_n \xrightarrow{a.e.} f$
+    \item 依测度收敛 $f_n \xrightarrow{\mu} f$
+    \item 依$L^1$范数收敛（积分收敛）$f_n \xrightarrow{L^1} f$
+    \item 近一致收敛 $f_n \xrightarrow{a.u.} f$
+\end{enumerate}
+
+\begin{proposition}
+    依$L^1$范数收敛蕴含依测度收敛.
+\end{proposition}
+
+\noindent\textbf{证明\ }
+设$f_n \xrightarrow{L^1} f$.
+对任意给定的$\epsilon > 0$，
+考虑“坏集合”$E_{n,\epsilon} = \{ x: |f_n(x) - f(x)|\geqslant \epsilon \}$.
+则有：
+\begin{align*}
+    \int |f-f_n| \geqslant \int_{E_{n,\epsilon}} |f - f_n| \geqslant \epsilon \mu (E_{n,\epsilon})
+\end{align*}
+
+因为$\int |f - f_n| \to 0$，
+所以$\mu (E_{n,\epsilon}) \to 0$. \proofqed
+
+\begin{theorem}[Riesz定理]
+    设$\{ f_n \}$是依测度Cauchy列. 
+    存在可测函数$f$使得$f_n \xrightarrow{\mu} f$，
+    并存在子列$\{ f_{n_j}\}$使得$f_{n_j} \xrightarrow{a.e.} f$.
+    $f$在几乎处处相等的意义下是唯一的.
+\end{theorem}
+
+\begin{note}
+    在证明之前先给一个直观.
+    考虑函数列$f_n = \chi_{[j/2^k,(j+1)/2^k]}$，其中$n=2^k+j$，$0 \leqslant j < 2^k$.
+    这是一列在$[0,1]$内循环传播的方波，
+    每扫过一遍$[0,1]$，波的宽度减半.
+    因此，这是依Lebesgue测度收敛的函数列.
+    但由于每个点都无限次地被方波扫过，
+    这个函数列是处处不（点态）收敛的.
+
+    这个例子说明，如果一个函数依测度收敛而不（几乎处处）点态收敛，
+    是因为“坏集合”虽然不断变小，
+    但仍然可以无限次地扫描着（至少在是一个非零测度集上的）每个点使其不收敛.
+    通过取子列，
+    我们能够阻止这种无限次扫描的行为.
+    只要让子列的“坏集合”收缩地充分快，
+    让它没有能力无限扫描一个非零测度集即可.
+\end{note}
+
+\noindent\textbf{证明\ }
+先证结论的后半部分.
+因为$\{ f_n \}$是依测度Cauchy列，
+对任意的$\epsilon > 0 $和$\delta > 0 $，
+存在$N(\epsilon,\delta)$，
+使得当$m,n \geqslant N(\epsilon,\delta)$时，
+$\mu ( \{ x: |f_n - f_m|>\epsilon \} ) < \delta$.
+
+取$n_i = N(2^{-j},2^{-j})$，
+就有$\mu ( \{ x: |f_{n_{j+1}}(x) - f_{n_j}(x)|>2^{-j} \} ) < 2^{-j}$.
+记子列$\{ f_{n_j} \}$的（Cauchy意义上的）“坏集合”
+$E_j = \{ x: |f_{n_{j+1}}(x) - f_{n_j}(x)| > 2^{-j} \}$.
+考察$E_j$的上极限集$E = \limsup\limits_{j} E_j$（它是由无限次被$E_j$覆盖的点构成的集合）.
+我们有：
+\begin{align*}
+    \mu (E) &= \mu \left( \bigcap_{k=1}^{\infty} \bigcup_{j=k}^{\infty} E_j \right) 
+    \leqslant \mu \left( \bigcup_{j=k}^{\infty} E_j \right) 
+    \leqslant \inf\limits_{k} \mu \left( \bigcup_{j=k}^{\infty} E_j \right)
+\end{align*}
+
+因为：
+\begin{align*}
+    0 \leqslant \mu \left( \bigcup_{j=k}^{\infty} E_j \right) 
+    \leqslant \sum_{k=j}^{\infty} \mu(E_{j})
+    < \sum_{j=k}^{\infty} 2^{-j} = 2^{-k+1}
+\end{align*}
+
+所以：
+\begin{align*}
+    0 \leqslant \mu(E)  \leqslant \inf\limits_{k} \mu \left( \bigcup_{j=k}^{\infty} E_j \right) \leqslant \inf\limits_{k} 2^{-k+1} = 0
+\end{align*}
+
+推出$\mu(E) = 0$.
+接下来去证存在$f$，使得$X \backslash E$上有$f_{n_j} \to f$，
+从而$f_{n_j} \xrightarrow{a.e.} f$.
+
+根据$E$的构造，
+对任意的$x \notin E$，
+仅存在有限个$j$使得$|f_{n_{j+1}}(x) - f_{n_j}(x)|>2^{-j}$，
+即存在$J_x$，
+使得当$j > J_x$时，
+$|f_{n_{j+1}}(x) - f_{n_j}(x)| \leqslant 2^{-j}$.
+这说明数列$\{ f_{n_j}(x) \}$是Cauchy列，
+因此存在$f(x)$使得$\lim\limits_{j \to \infty} f_{n_j} = f(x) $.
+这样就唯一给出了一个函数$f$在$X \backslash E$上的定义.
+将$f$任意延拓到整个$X$上即可.
+
+假设存在两个函数$g_1,g_2$都是$\{ f_{n_j}\}$的几乎处处极限，
+它们在$X \backslash E$上的限制都是$f$，
+因此仅在零测集$E$上有差别. \vspace{1em}
+
+再证结论的前半部分.
+考虑原函数列$\{ f_n \}$的“坏集合”$F_{n,\epsilon} = \{ x: |f_{n}(x) -f(x)|> \epsilon \}$.
+利用三角不等式：$|f_n(x) - f(x)| \leqslant |f_n(x) - f_{n_j}(x)| + |f_{n_j} (x) - f(x)| $，
+有：
+\begin{align*}
+    F_{n,\epsilon} \subset \{x: |f_n(x) - f_{n_j}(x)| > \frac{\epsilon}{2} \} \cup \{ x: |f_{n_j} (x) - f(x)| > \frac{\epsilon }{2}\}
+\end{align*}
+
+故：
+\begin{align*}
+    \mu (F_{n,\epsilon}) \leqslant \mu \left( \{x: |f_n(x) - f_{n_j}(x)| > \frac{\epsilon}{2} \} \right)
+    + \mu \left( \{x: |f_{n_j} (x) - f(x)| > \frac{\epsilon}{2} \} \right)
+\end{align*}
+
+右式第一部分，由$\{ f_n \}$是依测度Cauchy列可知，
+当$n_j \to \infty$，$n \to \infty$时，
+$\mu \to 0$.
+第二部分，
+因为$\mu (E_j) \to n$，
+可知$f_{n_j} \xrightarrow{\mu} f$，
+则$n_j \to \infty$时$\mu \to 0$.
+因此，
+只要对不等式两侧取$n_j \to \infty$和$n \to \infty$就得到$\lim\limits_{n \to \infty} \mu (F_{n,\epsilon}) =0$，
+即$f_n \xrightarrow{\mu} f$.
+\proofqed
+
+\begin{corollary}
+    依$L^1$范数收敛蕴含存在子列几乎处处收敛.
+\end{corollary}
+
+\begin{note}
+    在一些问题中会想要利用几乎处处收敛的性质，
+    但是只给了依测度收敛或依$L^1$范数收敛的条件，
+    此时这个定理是好用的.
+\end{note}
+
+\begin{theorem}[Egoroff定理]
+    设可测函数列$\{ f_n \}$定义在有限测度集$X$上，
+    则几乎处处收敛蕴含近一致收敛.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+定义“坏集合”$E_{n,k} = \bigcup_{m=n}^{\infty} \{ x: |f_m(x) - f(x)| \geqslant 1/k \}$.
+若$f_n \xrightarrow{a.e.} f$，
+则$\bigcap_{n=1}^{\infty} E_{n,k}$是零测集.
+因为$\mu (X) < \infty$，
+$E_{n,k}$是递减集合列，
+所以$\lim\limits_{n \to \infty} E_{n,k} = 0$.
+对任意给定的$\epsilon > 0$和$k \in \mathbb{N}^*$，
+存在$N_k$，
+使得$\mu (E_{N_k,k}) < \epsilon 2^{-k}$.
+记$E = \bigcup_{k=1}^{\infty} E_{N_k , k}$
+（它是指对于$1/k$的收敛速度，
+不服指标序列$N_k$管教的点集），
+则$\mu (E) < \epsilon$，
+而$f_n$在$X \backslash E$上一致收敛到$f$.
+\proofqed
+
+\begin{note}
+    近一致收敛是很强的收敛模式，
+    无条件地蕴含几乎处处收敛和依测度收敛.
+    在有限测度集上，
+    近一致收敛等价于几乎处处收敛；
+    依测度收敛比它们弱，
+    一致收敛比它们强.
+\end{note}
+
+\subsection{乘积测度}
+\setcounter{thmsubsec}{1}
+
+设有两个测度空间$(X,\mathcal{M},\mu)$和$(Y,\mathcal{N},\nu)$，
+可以做出乘积测度空间$(X \times Y, \mathcal{M} \otimes \mathcal{N} , \mu \times \nu)$.
+关键在构造乘积测度$\mu \times \nu$.
+任取$A \in \mathcal{M}, B \in \mathcal{N}$，
+可得到$\mathcal{M} \otimes \mathcal{N}$中的可测矩体$A \times B$，
+并很自然地规定$\mu \times \nu (A \times B) = \mu(A) \nu(B)$.
+全体可测矩体构成了$X \times Y$上的一个半环，
+$\mu \times \nu$是其上的预测度.
+它能唯一地延拓为整个$\mathcal{M} \otimes \mathcal{N}$上的测度，
+仍把它记作$\mu \times \nu$.
+
+乘积测度让我们能把积分推广到乘积测度空间中.
+正如一元积分与多元积分的关系，
+要求乘积测度下的积分，
+我们考虑把它化成累次积分，
+也就要求能够把乘积测度空间中的可积函数做截面，
+看成一族一元可积函数.
+设$E \in X \times Y$，
+先定义$E$的$x$截面和$y$截面：
+\begin{align*}
+    E_x = \{ y \in Y : (x,y) \in E \} 
+    ~~~~~~
+    E^y = \{ x \in X : (x,y) \in E \}
+\end{align*}
+
+$X \times Y$上的函数限制在这两类截面上，
+就分别可以看成一元函数$f_x(y)$和$f^y (x)$.
+
+以下定理为累次积分法提供了一个最基本的保证.
+
+\begin{proposition}
+    (1)~设$E \in \mathcal{M} \otimes \mathcal{N}$，
+    则$E_x \in \mathcal{N}$且$E^y \in \mathcal{M}$.
+
+    (2)~设$f$是$\mathcal{M} \otimes \mathcal{N}$可测函数，
+    则$f_x,f_y$分别是$\mathcal{N},\mathcal{M}$可测函数.
+\end{proposition}
+
+\noindent\textbf{证明\ }
+设满足右侧条件的集合构成的集合系为$\mathcal{R}$，
+易见$\mathcal{R}$是$\sigma$代数，
+且包含全体可测矩体.
+因此$\mathcal{M} \otimes \mathcal{N} \subset \mathcal{R}$.
+(2)是(1)的自然推论.
+
+
+
+\begin{theorem}
+    设$(X,\mathcal{M},\mu), (Y,\mathcal{N},\nu)$是
+    $\sigma$有限的测度空间.
+    若$E \in \mathcal{M} \otimes \mathcal{N}$，
+    则函数$x \mapsto \nu(E_x)$和$y \mapsto \mu (E^y)$是可测函数，
+    且：
+    \begin{align*}
+        \mu \times \nu (E) = \int \nu (E_x) ~\mathrm{d}\mu(x)
+        = \int \mu(E^y) ~\mathrm{d}\nu(y)
+    \end{align*}
+\end{theorem}
+
+\noindent\textbf{证明\ }
+先证明$\mu,\nu$都是有限测度的情形.
+设$\mathcal{C}$是$\mathcal{M} \otimes \mathcal{N}$中满足定理叙述的集合构成的集合系.
+易见$\mathcal{C}$包含全体可测矩体的有限无交并$\mathcal{A}$.
+要证$\mathcal{C} = \mathcal{M} \otimes \mathcal{N} = \sigma(\mathcal{A})$，
+只需证$\mathcal{C}$是单调系（单调系定理）.
+
+设$\{ E_n \}$是$\mathcal{C}$中的递增集合列，
+$E = \bigcup_{n=1}^{\infty} E_n$.
+则利用Beppo Levi定理，有：
+\begin{align*}
+    \int \nu(E_x) ~\mathrm{d}\mu(x)
+    = \int \nu (\bigcup_{n=1}^{\infty} E_{n,x} )  ~\mathrm{d}\mu(x)
+    = \lim\limits_{n \to \infty} \int \nu (E_{n,x})~ \mathrm{d} \mu (x)
+    = \lim\limits_{n \to \infty} \mu \times \nu (E_n)
+    = \mu \times \nu (E)
+\end{align*}
+
+故$E \in \mathcal{C}$.
+类似地，依据控制收敛定理可证，
+若$\{ E_n \}$是递减集合列，
+则$E = \bigcap_{n=1}^{\infty} \in \mathcal{C}$.
+因此$\mathcal{C}$是单调系.
+
+接下来证明$\sigma$有限的情形.
+设$\{ X_j \times Y_j \}$是一列有限测度的单调递增的可测矩体，
+且$X \times Y  = \bigcup_{j=1}^{\infty} X_j \times Y_i$.
+任取$E \in \mathcal{M} \otimes \mathcal{N}$，
+对每个$j$，
+$E \cap (X_j \times Y_j)$是有限测度的，
+因此有：
+\begin{align*}
+    \mu \times \nu (E \cap (X_j \times Y_j))
+    &= \int \nu(E \cap (X_j \times Y_j))_x ~\mathrm{d}\mu(x) 
+    = \int \nu(E_x \cap Y_j) ~\mathrm{d}\mu(x)\\
+    &= \int \nu(E \cap (X_j \times Y_j))^y ~\mathrm{d}\nu(y) 
+    = \int \nu(E^y \cap X_j) ~\mathrm{d}\nu(y)
+\end{align*}
+
+以第一行为例，
+两边对$j$取极限，
+由Beppo Levi定理得：
+\begin{align*}
+    \mu \times \nu (E)
+    = \lim\limits_{j \to \infty} \int \nu(E_x \cap Y_j) ~\mathrm{d}\mu(x) 
+    = \int \lim\limits_{j \to \infty} \nu(E_x \cap Y_j) ~\mathrm{d}\mu(x)
+    = \int \nu (E_x) ~\mathrm{d}\mu(x)
+\end{align*}
+
+同理，
+$\mu \times \nu (E) = \int \mu (E^y) ~\mathrm{d}\nu(y)$.\proofqed
+
+利用它们，就能推出重要的Fubini-Tonelli定理.
+
+\begin{theorem}[Fubini-Tonelli定理]
+    设$(X,\mathcal{M}),\mu$和$(Y,\mathcal{N},\nu)$是$\sigma$有限测度空间.
+
+    (1)~(Tonelli)设$f \in L^+(X \times Y)$，
+    则函数$g(x) = \int f_x ~\mathrm{d}\nu$和
+    $h(y) = \int f^y ~\mathrm{d}\mu$分别属于$L^+(X)$和$L^+(Y)$，且
+    \begin{align*}
+        \int f ~\mathrm{d}(\mu \times \nu)
+        = \int \left[ \int f(x,y) ~\mathrm{d} \nu (y) \right] ~\mathrm{d} \mu (x)
+        = \int \left[ \int f(x,y) ~\mathrm{d} \mu (x) \right] ~\mathrm{d} \nu (y)
+    \end{align*}
+
+    (2)~(Fubini)设$f \in L^1(\mu \times \nu)$，
+    则$f_x \in L^1 (\nu)$对于$x \in X$几乎处处成立，
+    $f^y \in L^1 (\mu)$对于$y \in Y$几乎处处成立，
+    且能应用(1)中的累次积分公式.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+由刚才证的定理，
+Tonelli定理对于$f$是示性函数成立，
+于是也对$f$是简单函数成立.
+对于任意的$f \in L^+(X \times Y)$，
+取一非负渐升简单函数列$\{ f_n \}$点态收敛到$f$.
+此时$\{ g_n \}$和$\{ h_n \}$也均为非负渐升简单函数列，
+因此其极限函数$g$和$h$可测，并有：
+\begin{align*}
+    \int g ~\mathrm{d}\mu &= 
+    \lim\limits_{n \to \infty} \int  g_n ~\mathrm{d}\mu
+    = \lim\limits_{n \to \infty} \int  f_n ~\mathrm{d}(\mu \times \nu)
+    = \int f ~\mathrm{d}(\mu \times \nu)\\
+    \int h ~\mathrm{d}\nu &= 
+    \lim\limits_{n \to \infty} \int  h_n ~\mathrm{d}\nu
+    = \lim\limits_{n \to \infty} \int  f_n ~\mathrm{d}(\mu \times \nu)
+    = \int f ~\mathrm{d}(\mu \times \nu)
+\end{align*}
+
+由此证明了Tonelli定理.
+此时，若$f$还是可积函数，
+则$g< \infty$和$f< \infty$几乎处处成立，
+也就是说$f_x \in L^1 (\nu)$对于$x \in X$几乎处处成立，
+$f^y \in L^1 (\mu)$对于$y \in Y$几乎处处成立.
+对于$f \in L^1 (\mu \times \nu)$，
+只需将其分解为实部和虚部，
+再分解为正部和负部，
+分别应用Tonelli定理，
+就证明了Fubini定理. \proofqed
+
+\begin{note}
+    累次积分可以简写成二重积分$\int \int f ~\mathrm{d}\mu \mathrm{d}\nu$和
+    $\int \int f ~\mathrm{d}\mu \mathrm{d}\nu$，
+    不会与$\int f ~\d (\mu \times \nu)$混淆.
+\end{note}
+
+\begin{note}
+    这些定理中的$\sigma$有限条件都是必要的.
+    反例：取$X$为所有先导链都可数的不可数良序集.
+    在接受连续统假设的条件下，不妨取$X = [0,1]$，
+    并指定满足上述要求的序关系.
+    为$X$指定可数-余可数拓扑$\mathcal{M}$，
+    并定义测度$\mu$是Lebesgue测度在$\mathcal{M}$上的限制
+    （在可数集上取值为$0$，在余可数集上取值为$0$.）
+    集合$E = \{ (x,y) \in X \times X : y<x \}$.
+
+    可以验证$\chi_E$（定义在$X \times X$上）是不满足Fubini-Tonelli定理的：
+    因为$E_x$是$X$的可数子集，$\mu (E_x) = 0$；
+    而$E^y$是$X$的不可数子集，$\mu (E^y) = 1$.
+    于是有：
+    \begin{align*}
+        \int \int \chi_E ~\mathrm{d}\mu(x) \mathrm{d}\mu(y)
+        &= \int 1 ~\mathrm{d}\mu(y)
+        = 1 \\
+        \ne 
+        \int \int \chi_E ~\mathrm{d}\mu(y) \mathrm{d}\mu(x)
+        &= \int 0 ~\mathrm{d}\mu(x)
+        = 0
+    \end{align*}
+
+    我们同时发现$E$是Lebesgue不可测集.
+    否则，但却不适合Tonneli定理，矛盾.
+\end{note}
+
+\begin{note}
+    对于Fubini定理，
+    $f$本身可积（即绝对可积）的条件是必要的.
+    例如，我们可以把级数看成计数测度下的积分.
+    对于一个二重级数，
+    即使变换求和顺序前后都收敛，
+    二者的值不一定相等.
+    不过如果是正向级数，
+    换序操作就是安全的了.
+\end{note}
+
+\begin{note}
+    一般来说，
+    当$(X,\mathcal{M}),\mu$和$(Y,\mathcal{N},\nu)$是完备的$\sigma$有限测度空间，
+    $(X \times Y , \mathcal{M} \otimes \mathcal{N}, \mu \times \nu) $一般不是完备的测度空间.
+    但是在此条件下，其完备化的测度空间也适合Fubini-Tonelli定理.
+\end{note}
+
+\subsection{$n$维Lebesgue积分}
+\setcounter{thmsubsec}{1}
+
+$n$维Lebesgue测度空间
+就是乘积测度空间$(\mathbb{R}^n , \mathcal{L}^n, m^n)$的完备化.
+有时也把$m^n$限制在更下的$\sigma-$代数$\mathcal{B}_{\mathbb{R}^n}$之上.
+简单起见，
+经常把$m^n$也简写成$m$.
+
+利用$n$维可测矩体，
+不难把$1$维Lebesgue测度空间的许多结论推广到$n$维：
+\begin{theorem}
+    设$E \in \mathcal{L}^n$.
+
+    (1)~$m(E) = \inf \{ m(U): U \supset E , U\text{是开集} \}
+    = \sup \{ m(K): K \supset E , K\text{是紧集} \}$.
+
+    (2)~$E = A_1 \cup N_1 = A_2 \backslash N_2$，
+    其中$A_1$是$F_\sigma$集，
+    $A_2$是$G_\delta$集，
+    $N_1,N_2$是零测集.
+
+    (3)~若$m(E)<\infty$，
+    对任意的$\epsilon>0$，
+    存在一族有限个互不相交的矩体$\{ R_j \}_{j=1}^{N}$，
+    使其边都是区间，
+    且满足$m(E \triangle \bigcup_{j=1}^{N}R_j)<\epsilon$
+\end{theorem}
+
+\begin{note}
+    对于Lebesgue可测集，
+    总是存在Borel集与之仅相差一个零测集，
+    因此关于Lebesgue可测集的命题经常可以化归成关于Borel可测集的命题.
+\end{note}
+
+\begin{theorem}
+    对于$f \in L^1(m)$和任意给定的$\epsilon>0$，
+    存在简单函数$\phi$和连续函数$g$,
+    使得$\int |f-\phi| < \epsilon$，
+    $\int |f-g|< \epsilon$.
+    其中，简单函数一定可以取成有限个矩体的示性函数的线性组合，
+    连续函数一定可以取成紧支集函数.
+\end{theorem}
+
+\begin{theorem}
+    $n$维Lebesgue测度和积分具有平移不变性.
+\end{theorem}
+
+本节最重要的目标是建立$n$维Lebesgue积分的换元公式.
+换句话说，
+设有换元映射$G : \Omega \to \mathbb{R}^n$，
+我们想知道如何通过$\int_{\Omega} f \circ G$
+来计算$\int_{G(\Omega)}f$.
+
+我们先解决最简单的一类情况，
+那就是把$G$取为$\mathbb{R}^n$上的可逆线性变换$T \in GL_n(\mathbb{R})$.
+根据数学分析中的积分公式，
+我们猜测以下公式成立：
+\begin{align*}
+    \int f(x) ~\mathrm{d}x
+    = |\det T|\int f \circ T(x) ~\mathrm{d}x
+\end{align*}
+
+上述公式对映射的复合具有不变性.
+即：若$T,S \in GL_n(\mathbb{R})$，
+则该公式能推出：
+\begin{align*}
+    |\det T|\int f \circ T(x) ~\mathrm{d}x
+    &= |\det T| \cdot |\det S|\int f \circ T \circ S(x) ~\mathrm{d}x \\
+    &= |\det (T \circ S)| \int f\circ (T \circ S) (x) ~\mathrm{d}x
+\end{align*}
+
+根据线性代数的知识，
+任意$T \in GL_n(\mathbb{R})$都能分解成$3$种初等线性变换的复合，
+它们分别是：
+\begin{align*}
+    T(c;j) (x_1, \cdots , x_j ,\cdots , x_n ) &= (x_1 , \cdots , cx_j , \cdots , x_n)~~~~~(c \ne 0)\\
+    T(c;j,k) (x_1, \cdots , x_j ,\cdots , x_n ) &= (x_1 , \cdots , x_j + cx_k , \cdots , x_n)~~~~~(j \ne k) \\
+    T(j,k) (x_1, \cdots , x_j ,\cdots , x_k ,\cdots, x_n ) &=
+    (x_1, \cdots , x_k ,\cdots , x_j ,\cdots, x_n )
+\end{align*}
+
+我们只需证明公式对上述三种线性变换成立.
+这用Fubini-Tonelli定理是很容易的.
+通过改变积分次序，我们总能先对$x_j$做一元积分.
+而我们有一元积分公式：
+\begin{align*}
+    \int f(x) ~\mathrm{d}x
+    =|c| \int f(cx+a)~\mathrm{d}x
+\end{align*}
+
+\begin{theorem}
+    设$T \in GL_n(\mathbb{R})$.
+
+    (1)~设$f$是$\mathbb{R}^n$上的Lebesgue可测函数，
+    则$f \circ T$也是可测函数.
+    若$f \geqslant 0$或$f \in L^1(m)$，
+    则：
+    \begin{align*}
+        \int f(x) ~\mathrm{d}x = |\det T| \int f \circ T(x) ~\mathrm{d}x
+    \end{align*}
+
+    (2)~若$E \in \mathcal{L}^n$，
+    则$T(E) \in \mathcal{L}^n$，
+    且$m(T(E)) = |\det T| m(E)$.
+\end{theorem}
+
+\begin{corollary}
+    Lebesgue测度具有旋转不变性.
+\end{corollary}
+
+现在我们可以将这个结论推广至更一般的情形.
+我们限定$\Omega$是$\mathbb{R}^n$的开子集，
+$G = (g_1, g_2, \cdots , g_n):\Omega \to \mathbb{R}^n$是$C^1$微分同胚映射.
+$G$的局部线性化记为$D_xG$，
+可用矩阵$(\partial g_i(x) / \partial x_j)$表示.
+根据逆映射存在定理，
+存在$G^{-1}:G(\Omega) \to \Omega$也是$C^1$微分同胚映射，
+且$D_x(G^{-1}) = (D_{G^{-1}(x)}G)^{-1}$.
+
+\begin{theorem}
+    设$\Omega$是$\mathbb{R}^n$的开子集，
+    $G :\Omega \to \mathbb{R}^n$是$C^1$微分同胚映射.
+
+    (1)~设$f$是$G(\Omega)$上的Lebesgue可测函数，
+    则$f \circ G$是$\Omega$上的Lebesgue可测函数.
+    若$f \geqslant 0$或$f \in L^1(G(\Omega),m)$，
+    则有：
+    \begin{align*}
+        \int_{G(\Omega)} f(x)~\mathrm{d}x
+        = \int_{\Omega} f \circ G(x) |\det D_xG| ~\mathrm{d}x
+    \end{align*}
+
+    (2)~若$E \in \Omega$且$E \in \mathcal{L}^n$，
+    则$G(E) \in \mathcal{L}^n$且$m(G(E)) = \int_E |\det D_xG| ~\mathrm{d}x$
+\end{theorem}
+
+\noindent\textbf{证明\  }
+只需考虑Borel可测集和Borel可测函数.
+$G$是微分同胚，因此$G$和$G^{-1}$都是连续映射，
+在Borel测度下自然是可测函数.
+
+对于$x \in \mathbb{R}^n$，
+规定$\Vert x \Vert$是最大值范数；
+对于$T \in GL_n(\mathbb{R})$，
+规定$\Vert T \Vert$是行和范数.
+它是一个算子范数，即有$\Vert Tx \Vert \leqslant \Vert T \Vert \Vert x \Vert$.
+
+设$Q = \{ x: \Vert x-a \Vert \leqslant h \}$是$\Omega$中的立方体.
+根据拉格朗日中值定理，
+对任意的$x \in Q$，
+存在$y \in Q$，
+使得$g_i (x) - g_i (a) = \sum_{j=1}^{n} \left(\dfrac{\partial g_i (y)}{\partial x_j}\right) (x_j - a_j)$对一切的$k$成立.
+因此有：
+\begin{align*}
+    \Vert G(x)-G(a) \Vert  
+    &= \max\limits_{i} \left| \sum_{j=1}^{n} \left(\dfrac{\partial g_i (y)}{\partial x_j}\right) (x_j - a_j) \right|  \\
+    &\leqslant \max\limits_{i} \left| h \sum_{j=1}^{n} \left(\dfrac{\partial g_i (y)}{\partial x_j}\right)  \right| \\
+    &= h \left\| D_yG \right\| \\
+    &\leqslant h \cdot \sup\limits_{y \in Q} \left\| D_yG \right\|
+\end{align*}
+
+这就是说，
+$G(Q)$被包含在$\sup\limits_{y \in Q} \left\| D_yG \right\|$倍于$Q$的边长的立方体中.
+因此$m(G(Q)) \leqslant ( \sup\limits_{y \in Q} \left\| D_yG \right\| )^n m(Q)$.
+这就有了目标公式的雏形.
+
+受黎曼积分的启发，
+当$Q$很小时，
+$\left\| D_yG \right\|$与$\left\| D_aG \right\|$的差异应很小.
+因此通过取小的分割再求和取极限，
+可以逼近积分值.
+
+考虑$Q \times Q \to \mathbb{R}$的映射$(y,z) \mapsto \left\| (D_zG)^{-1}D_yG \right\|^n$.
+这是连续映射，
+且$(y,y) \mapsto \left\| (D_yG)^{-1}D_yG \right\| = 1$.
+因此对任意的$\epsilon>0$，
+存在$\delta > 0$，
+使得当$\left\| y-z \right\| \leqslant \delta$时，
+就有$\left\| (D_zG)^{-1}D_yG \right\|^n \leqslant 1 +\epsilon$.
+现在将$Q$分割成许多小立方体$\{ Q_j \}_{j=1}^{N}$，
+每个小立方体的边长都小于$\delta$，
+记它们的中心点为$\{ x_j \}_{j=1}^{N}$.
+则有：
+\begin{align*}
+    m(G(Q)) 
+    &\leqslant \sum_{j=1}^{N} m(G(Q_j)) \\
+    &= \sum_{j=1}^{N} |\det D_{x_j}G|\cdot m((D_{x_j}G)^{-1}G(Q_j)) \\
+    &= \sum_{j=1}^{N} |\det D_{x_j}G|\cdot ( \sup\limits_{y \in Q_j} \left\| (D_{x_j}G)^{-1} D_yG \right\| )^n m(Q_j) \\
+    &\leqslant (1+\epsilon)\sum_{j=1}^{N} |\det D_{x_j}G|\cdot m(Q_j)
+\end{align*}
+
+注意不等式链末端呈现黎曼和的形式，
+$\det D_xG$是连续函数，
+因此不等式两侧取极限$\delta \to 0$和$\epsilon \to 0$，
+就有：
+\begin{align*}
+    m(G(Q)) \leqslant \int_Q |\det D_xG| ~\mathrm{d}x
+\end{align*}
+
+这一结论可以按
+立方体$\to$开集$\to$有限测度Borel集$\to$Borel集的顺序推广.
+首先，设开集$U \subset \Omega$，
+则$U$可以分解为一列立方体之并$\bigcup_{j=1}^{\infty} Q_j$之并，
+并总能让这些立方体的内部之间两两不交.
+于是我们有：
+\begin{align*}
+    m(G(U)) 
+    = \sum_{j=1}^{\infty} m(G(Q_j))
+    \leqslant \sum_{j=1}^{\infty} \int_{Q_j} |\det D_xG| ~\mathrm{d}x
+    = \int_U |\det D_xG| ~\mathrm{d}x
+\end{align*}
+
+再设$E \subset \Omega$是有限测度的Borel集，
+存在一列递减的开集列$\{ U_j \}_{j=1}^{\infty}$，
+使得$E \subset \bigcap_{j=1}^{\infty} U_j$，
+且$m(\bigcap_{j=1}^{\infty} U_j \backslash E) = 0$.
+由控制收敛定理，有：
+\begin{align*}
+    m(G(E))
+    = m(G(\bigcap_{j=1}^{\infty} U_j))
+    = \lim\limits_{j \to \infty} m(G(U_j)) 
+    \leqslant \lim\limits_{j \to \infty} \int_{U_j} |\det D_xG| ~\mathrm{d}x
+    = \int_E |\det D_xG| ~\mathrm{d}x
+\end{align*}
+
+最后，设$F$是$\Omega$中的任意的Borel集.
+因为$m$是$\sigma$有限测度，
+设$\{ X_j \times Y_j \}$是一列有限测度的单调递增的可测矩体，
+且$X \times Y  = \bigcup_{j=1}^{\infty} (X_j \times Y_i)$.
+则对每个$j$，
+$F \cap (X_j \times Y_j)$是有限测度的.
+于是我们有：
+\begin{align*}
+    m(G(F)) &= 
+    m\left( G(\bigcup_{j=1}^{\infty} F \cap (X_j \times Y_j)) \right)  \\
+    &= \lim\limits_{j \to \infty} m\left( G(F \cap (X_j \times Y_j)) \right)  \\
+    &\leqslant \lim\limits_{j \to \infty} \int_{F \cap (X_j \times Y_j)} |\det D_xG| ~\mathrm{d}x \\
+    &= \int_F |\det D_xG| ~\mathrm{d}x
+\end{align*}
+
+有了这个不等式，
+就能给出一个相应的积分不等式：
+\begin{align*}
+    \int_{G(\Omega)} f(x) ~\mathrm{d}x 
+    \leqslant \int_{\Omega} f \circ G(x) \cdot |\det D_xG |~\mathrm{d}x
+\end{align*}
+
+很容易证明这个不等式对非负简单函数成立，
+再利用渐升非负简单函数列逼近任意的非负可测函数，
+取极限证明不等式对任意$f \in L^+$成立.
+由于任意的$f \in L^1$可以分解为实部与虚部，
+在各自分解为正部与负部，
+不等式自然也对任意的$f \in L^1$成立.
+
+在上述不等式中，
+将$G: \Omega \to G(\Omega)$替换为$G^{-1}: G(\Omega) \to \Omega$，
+将$f$替换为$f \circ G \cdot |\det D_xG|$，
+得：
+\begin{align*}
+    \int_{\Omega} f \circ G(x) \cdot |\det D_xG|~\mathrm{d}x
+    &\leqslant \int_{G(\Omega)} f \circ G \circ G^{-1}(x) |\det D_{G^{-1}(x)}G | \cdot |\det D_x(G^{-1})| ~\mathrm{d}x \\
+    &= \int_{G(\Omega) } f(x) ~\mathrm{d}x
+\end{align*}
+
+
+结合两个方向的不等式得到：
+\begin{align*}
+    \int_{G(\Omega)} f(x) ~\mathrm{d}x 
+    = \int_{\Omega} f \circ G(x) \cdot |\det D_xG |~\mathrm{d}x
+\end{align*}
+对任意的$f \in L^+$或$f \in L^1$成立.
+最后，取$f = \chi_{G(\Omega)}$，
+得到测度的等式：
+\begin{align*}
+    m(G(\Omega)) = \int_\Omega |\det D_xG| ~\mathrm{d}x
+\end{align*}
+\proofqed
+
+\subsection{极坐标}
+\setcounter{thmsubsec}{1}
+
+我们已经熟悉$\mathbb{R}^2$中极坐标和$\mathbb{R}^3$中球坐标的积分.
+现在Lebesgue积分体系下推广到$\mathbb{R}^n$上.
+基本思想是把测度分解到径向和切向.
+
+对于$x \in \mathbb{R}^n$，
+用极坐标映射$\Phi: \mathbb{R}^n \to (0,\infty) \times S^{n-1}$
+为其赋予极坐标$x \mapsto (r, x')$.
+其中$r = |x|$是径向长度，
+$x' = \dfrac{x}{|x|}$是$x$沿径向在单位球面上$S^{n-1}$的投影.
+则$\Phi$是双射，其逆映射$\Phi^{-1}(r,x') = rx'$.
+我们以$m_*$记$(0,\infty) \times S^{n-1}$上一个自然的Borel测度
+$m_*(E) = m(\Phi^{-1}(E))$.
+另外，
+定义$(0,\infty)$上的测度$\rho = \rho_n$：
+$\rho (E) = \int_E r^{n-1} ~\mathrm{d}r$.
+
+\begin{note}
+    这种定义有一种自然的几何动机.
+    以$\mathbb{R}^2$中的球面（圆）为例，
+    我们知道其表面积（弧长）与$r$成正比.
+    对于给定的圆心角$\theta$，
+    扇形面积以弧长积分$\int r\theta ~\mathrm{d} r = \dfrac{1}{2}r^2 \theta$计算.
+    球扇形的面积可以类似地以底面积对$r$积分$\int r^2 \Omega ~\mathrm{d} r = \dfrac{1}{3} r^3 \Omega$计算，
+    其中$\Omega$是立体角.
+    我们自然地猜想$\mathbb{R}^n$中也有类似的形式，
+    即上述$\rho$的定义.
+\end{note}
+
+\begin{theorem}
+    存在$S^{n-1}$上唯一的Borel测度$\sigma  = \sigma_{n-1}$，
+    使得$m_* = \rho \times \sigma$.
+    如果$f$是$\mathbb{R}^n$上的Borel可测函数，
+    满足$f \in L^+$或$f \in L^1$，
+    则有：
+    \begin{align*}
+        \int_{\mathbb{R}^n} f(x) ~\mathrm{d}x 
+        = \int_{0}^{\infty}  \left[ \int_{S^{n-1}} f(rx') r^{n-1} ~\mathrm{d} \sigma (x') \right]  ~\mathrm{d}r
+    \end{align*}
+\end{theorem}
+
+\noindent\textbf{证明\ }
+设$E \subset \mathbb{R}^n$是可测集，
+若以$\chi_{E}$取代定理中的$f$：
+\begin{align*}
+    \int_{\mathbb{R}^n} \chi_E ~\mathrm{d}m
+    = \int_{0}^{\infty}  \left[ \int_{S^{n-1}} \chi_{\Phi(E)}(rx') \cdot r^{n-1} ~\mathrm{d} \sigma (x') \right]  ~\mathrm{d}r
+\end{align*}
+
+利用Fubini定理，
+这等价于：
+\begin{align*}
+    m(E) &= \int_{S^{n-1}} \left[ \int_{0}^{\infty} \chi_{\Phi(E)}(rx') \cdot r^{n-1}  ~\mathrm{d}r \right] ~\mathrm{d}\sigma (x') \\
+    &=  \int_{S^{n-1}} \left[ \int_{\Phi(E)_{x'}} r^{n-1} ~\mathrm{d}r \right] ~\mathrm{d}\sigma (x') \\
+    &=  \int_{S^{n-1}} \rho(\Phi(E)_{x'}) ~\mathrm{d}\sigma (x') \\
+    &= \rho \times \sigma (\Phi(E))
+\end{align*}
+
+由$m_*$的定义知，
+该公式等价于$m_* = \rho \times \sigma$.
+因此，假设定理要求的$\sigma$存在，
+那么该公式可以按照我们熟悉的套路推广：
+证明对示性函数成立$\to$
+证明对简单函数成立$\to$
+铜鼓对非负简单函数列取极限，证明对$f \in L^+$成立$\to$
+通过实部虚部分解和正部负部分解，证明对$f \in L^1$成立.
+
+
+由上述推理，我们只需做出$\sigma$的构造，并证明唯一性即可.
+
+我们定义以$E \subset S^{n-1}$为底面，$a$为半径的$n$维球扇形$E_a = \Phi^{-1} ((0.a] \times E)$.
+为使定理中的积分公式成立，
+要求：
+\begin{align*}
+    m(E_a) &= \int_{0}^{a} r^{n-1} \int_E  ~\mathrm{d}\sigma (x') ~\mathrm{d}r  \\
+    &= \sigma(E) \int_{0}^{a} r^{n-1} ~\mathrm{d} r \\
+    &= \frac{a^n}{n} \cdot \sigma (E) 
+\end{align*}
+
+据此，唯一满足定理要求的对$\sigma$的定义是$\sigma(E) = \dfrac{n}{a^n} \cdot m(E_a)$.
+现在我们验证这定义确实保证$m_* = \rho \times \sigma$.
+首先在$(0,\infty) \times S^{n-1}$上的一个半环上验证，
+然后将其唯一延拓至Borel $\sigma$代数上.
+为此，
+考虑$(0,\infty)$上全体左开右闭区间构成的半环$\mathcal{S}$.
+易见$\mathcal{S} \times E$也是$(0,\infty) \times S^{n-1}$上的半环.
+任取$(a,b] \in \mathcal{S} \times E $，
+我们有：
+\begin{align*}
+    m_*((a,b] \times E) = 
+    \frac{b^n-a^n}{n} \cdot \sigma(E)
+    = \rho \times \sigma ((a,b] \times E)
+\end{align*}
+
+这表明$m_* = \rho \times \sigma$在半环$\mathcal{S} \times E$上成立.
+由测度扩张定理，
+$m_* = \rho \times \sigma$在其生成的$\sigma$代数$\sigma(\mathcal{S} \times E) = (\mathcal{B}_{(0,\infty)} \times E)$上成立.
+由$E$的任意性，
+$m_* = \rho \times \sigma$在$\bigcup  \{ \sigma(\mathcal{S} \times E) : E \in \mathcal{B}_{S^{n-1}} \} $.
+上成立，
+而这正是$(0,\infty) \times S^{n-1}$上全体Borel可测矩体构成的集合.
+再用一次测度扩张定理，
+就得知$m_* = \rho \times \sigma$对全体Borel可测集都成立.\proofqed
+
+\begin{corollary}
+    上述定理可以推广至Lebesgue可测函数.
+\end{corollary}
+
+\noindent\textbf{证明\ }
+定义乘积测度空间$((0,\infty)\times S^{n-1} , \mathcal{B}_{(0,\infty)} \otimes \overline{\mathcal{B}}_{S^{n-1}} , \rho \times \overline{\sigma} )$，
+其中$(S^{n-1}, \overline{\mathcal{B}}_{S^{n-1}} , \overline{\sigma})$
+是$\sigma$的完备化测度空间.
+$m_* = \rho \times \sigma = \rho = \times \overline{\sigma}$在$\mathcal{B}_{(0,\infty)} \otimes \mathcal{B}_{S^{n-1}}$上成立，
+而这与$\mathcal{B}_{(0,\infty)} \otimes \overline{\mathcal{B}}_{S^{n-1}}$仅有一些零测集的区别，
+因此也后者上成立.
+
+这已足以把$\mathbb{R}^n$上的Lebesgue可测集转移到极坐标上去.
+任取$E \in \mathcal{L}$，
+则$E = F \cup N$，
+其中$F$是Borel集，
+$N$是Borel零测集.
+则有：
+\begin{align*}
+    m(E) = m(F) = m_*(\Phi (F)) = (\rho \times \overline{\sigma})(\Phi (F))
+    = (\rho \times \overline{\sigma})(\Phi (E)) 
+\end{align*}
+
+这说明极坐标映射$\Phi $将$\mathcal{R}^n$中的Lebesgue可测集映为$(0,\infty) \times S^{n-1}$中的$\rho \times \overline{\sigma}$可测集.
+因此，只要把公式中的$\sigma$替换为$\overline{\sigma}$，
+再按照示性函数$\to$简单函数$\to$$f \in L^+$$\to$$f \in L^1$的套路逐步推广至任意Lebesgue可测函数即可.
+\proofqed
+
+\begin{corollary}
+    设$f$满足上述定理的条件，
+    且存在$(0,\infty)$上的函数$g$，
+    使得$f(x) = g(|x|)$，
+    则：
+    \begin{align*}
+        \int f(x) ~\mathrm{d}x = 
+        \sigma(S^{n-1}) \int_{0}^{\infty} g(r) r^{n-1} ~\mathrm{d}r
+    \end{align*}
+\end{corollary}
+
+\begin{note}
+    上述结果给出了最简单的极坐标分解，
+    只将径向分量分解了出去.
+    高维空间中的详细的极坐标换元表达式是比较复杂的.
+    因此，
+    在一些问题中需要抓住径向和切向这一主要矛盾是比较简便的方法.
+\end{note}
+
+我们利用这些结果尝试一些具体的计算.
+
+\begin{proposition}
+    若$a>0$，
+    则：
+    \begin{align*}
+        \int_{\mathbb{R}^n} e^{-a|x|^2} ~\mathrm{d}x
+        = \left(\frac{\pi}{a}\right)^{n/2}
+    \end{align*}
+\end{proposition}
+
+\noindent\textbf{证明\ }
+记左侧的积分为$I_n$.
+先算出$I_2$（与Riemann积分的做法无异）：
+\begin{align*}
+    I_2 = 2\pi \int_{0}^{\infty} re^{-ar^2}~\mathrm{d}r = \frac{\pi}{a}
+\end{align*}
+
+注意：
+\begin{align*}
+    e^{-a|x|^2} = \prod_{j=1}^{n} e^{-ax_j^2} 
+\end{align*}
+
+根据Tonelli定理，有：
+\begin{align*}
+    I_n = \prod_{j=1}^{n}  \int_{0}^{\infty} e^{-ax_j^2} ~\mathrm{d}x_j 
+    = I_1^n, ~~~I_1 = \sqrt{I_2} = \sqrt{\frac{\pi}{a}}
+\end{align*}
+
+因此$I_n = \left( \dfrac{\pi}{a} \right)^{n/2}$.\proofqed
+
+
+\begin{proposition}
+    $n$维球表面积公式：
+    \begin{align*}
+        \sigma (S^{n-1}) = \dfrac{2\pi^{n/2}}{\Gamma(n/2)}
+    \end{align*}
+\end{proposition}
+
+\noindent\textbf{证明\ }
+考虑函数$e^{-|x|^2}$. 
+一方面，上一个命题告诉我们它在$\mathbb{R}^n$上的积分是$\pi^{n/2}$.
+另一方面，
+可以直接计算它在极坐标下的积分：
+\begin{align*}
+    \int_{\mathbb{R}^n} e^{-|x|^2}
+    = \sigma(S^{n-1}) \int_{0}^{\infty} r^{n-1}e^{-r^2} ~\mathrm{d}r
+\end{align*}
+
+作换元$s = r^2$，
+则有：
+\begin{align*}
+    \int_{\mathbb{R}^n} e^{-|x|^2}
+    &= \sigma(S^{n-1}) \int_{0}^{\infty} s^{\frac{n-1}{2}} e^{-s} \cdot \frac{s^{-1/2}}{2} ~\mathrm{d}s \\
+    &= \frac{\sigma(S^{n-1})}{2} \int_{0}^{\infty} s^{n/2-1} e^{-s} ~\mathrm{d}s \\
+    &= \frac{\sigma(S^{n-1})}{2} \Gamma \left(\frac{n}{2} \right)
+\end{align*}
+
+整理得$\sigma (S^{n-1}) = \dfrac{2\pi^{n/2}}{\Gamma(n/2)}$. \proofqed
+
+\begin{corollary}
+    $n$维单位球$B^n$的体积：$m(B^n) = \dfrac{\pi^{n/2}}{\Gamma (\frac{n}{2} + 1)}$.
+\end{corollary}
+
+\noindent\textbf{证明\ }
+利用$m(B^n) = \dfrac{\sigma(S^{n-1})}{n}$，
+代入表面积公式即可.\proofqed

@@ -1,0 +1,465 @@
+\clearpage
+
+\section{$L^p$空间}
+
+\subsection{$L^p$空间的基本理论}
+\setcounter{thmsubsec}{1}
+
+在本章中，
+给定测度空间$(X , \mathcal{M} , \mu)$.
+设$f$是$X$上的可测函数，
+$0 < p < \infty$,
+定义$p$范数：
+\begin{align*}
+    \left\| f \right\|_p = \left[
+        \int |f|^p ~\mathrm{d} \mu
+    \right]^{1/p}
+\end{align*}
+
+并且定义$L^p$空间（$p$次可积空间）为$X$上的全体可测函数的集合，
+记作$L^p(X , \mathcal{M}, \mu)$.
+
+\begin{note}
+    $L^p$空间中的元素一般理解为几乎处处相等意义下的等价类.
+\end{note}
+
+\begin{note}
+    特别地，当$\mu$是集合$A$上的计数测度时，
+    用$l^p(A)$代指$L^p(A, \mathcal{P}(A), \mu)$.
+    $l^p(\mathbb{N})$简记为$l^p$.
+\end{note}
+
+容易验证$L^p$空间是线性空间，
+$\left\| \cdot  \right\|_p$满足正定性和齐次性.
+事实上，当$p \geq 1$时，
+它也满足三角不等式（Minkowski不等式），
+从而$\left\| \cdot \right\|_p$确实是$L^p$上的范数.
+接下来我们证明这一点.
+用到以下的不等式：
+
+\begin{lemma}
+    设$a,b \geq 0, ~0 < \lambda < 1$，
+    则：
+    \begin{align*}
+        a^{\lambda} b^{1 - \lambda} \leq \lambda a + (1-\lambda)b
+    \end{align*}
+    等号成立当且仅当$a = b$.
+\end{lemma}
+
+
+先证明重要的Holder不等式：
+
+\begin{theorem}[Holder不等式]
+    设$1 < p < \infty$，$\frac{1}{p}+\frac{1}{q} = 1$.
+    若$f,g$是$X$上的可测函数，
+    则有：
+    \begin{align*}
+        \left\|  fg \right\|_1 \leq \left\| f \right\|_p \left\| g \right\|_q
+    \end{align*}
+
+    特别地，若$f \in L^p,~g \in L^q$，
+    则$fg \in L^1$，
+    等号成立当且仅当存在一组不都为$0$的系数$(\alpha ,\beta)$
+    使得$\alpha |f|^p = \beta |g|^q$.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+    若$\left\| f \right\|_p$和$\left\| g \right\|_q$其中之一为$0$或者$\infty$，
+    则结论显然.
+    另外，如果$f,g$满足该不等式，
+    则$f,g$的倍数也满足该不等式.
+    因此，
+    不妨设$\left\| f \right\|_p = \left\| g \right\|_q = 1$.
+
+    在引理$5.1.1$中，
+    代入$a = |f(x)|^p , ~b = |g(x)|^q, ~\lambda = \frac{1}{p}$.
+    则有：
+    \begin{align*}
+        |f(x)g(x)| \leq \frac{1}{p} |f(x)|^p + \frac{1}{q} |g(x)|^q
+    \end{align*}
+
+    不等式两侧积分：
+    \begin{align*}
+        \left\|  fg \right\|_1 \leq
+        \frac{1}{p} \int |f|^p 
+        + \frac{1}{q} \int |g|^q
+        \leq \frac{1}{p} + \frac{1}{q} = 1
+        = \left\| f \right\|_p \left\| g \right\|_q
+    \end{align*}
+
+    取等条件依照引理5.1.1，
+    即$|f|^p = |g|^q$. \proofqed
+
+    \begin{note}
+        这里的$p,q$称为一对共轭指数.
+        这在$L^p$空间理论中将经常出现.
+    \end{note}
+
+    \begin{theorem}[Minkowski不等式]
+        设$1 \leq p < \infty$，$f,g \in L^{p}$，
+        则：
+        \begin{align*}
+            \left\| f+g \right\|_p \leq \left\| f \right\|_p + \left\| g \right\|_p
+        \end{align*}
+    \end{theorem}
+
+    \noindent\textbf{证明\ }
+    设$q$是$p$的共轭指数.
+    注意$q = \frac{p}{p-1}$.
+    根据Holder不等式，
+    有：
+    \begin{align*}
+        \int |f+g|^p 
+        &\leq \int |f||f+g|^{p-1} + \int |g||f+g|^{p-1}  \\
+        &\leq \left\| f \right\|_p \left\| |f +g|^{p-1} \right\|_q
+         + \left\| g \right\|_p \left\| |f +g|^{p-1} \right\|_q \\
+        &= (\left\| f \right\|_p + \left\| g \right\|_p) ( \int |f+g|^p )^{1/q}
+    \end{align*}
+    
+    稍加整理便得到Minkowski不等式. \proofqed
+
+    这其实就是$L^p$空间中的三角不等式.
+    于是我们知道对于$p \geq 1$，
+    $l^p$是赋范线性空间.
+    
+    更进一步地，我们可以证明其完备性：
+
+    \begin{theorem}
+        当$1 \leq p < \infty$时，
+        $L^p$是Banach空间.
+    \end{theorem}
+
+    \noindent\textbf{证明\ }
+
+    我们利用绝对收敛级数的性质.
+    即：设$\sum f_k$是$L^p$中绝对收敛的级数，
+    只要去证$\sum f_k$本身收敛即可.
+    
+    记$G_n = \sum_{k=1}^n |f_k|$，
+    $G = \lim\limits_{n \to \infty} G_n$.
+    这是一个非负渐升函数列，
+    因此$\int G^p = \lim\limits_{n \to \infty} \int  G_n^p$.
+    根据三角不等式，
+    $\int G_n^p = \left\| G_n \right\|_p^p \leq \left(\sum_{k=1}^{n} \left\| f_k \right\|_p \right)$.
+    由绝对收敛性，
+    不等式右侧是有界的.
+    这说明$G \in L^p$.
+    因此$G$几乎处处有限，
+    即$G_n$几乎处处收敛.
+    这推出$\sum_{k=1}^n f_k$几乎处处收敛.
+    记$\sum_{k=1}^\infty f_k = F ~a.e.$，
+    则$|F|<G$，因此$F \in L^p$.
+    只需检查$\sum_{k=n}^\infty f_k$是否依$L^p$范数收敛到$F$（由控制收敛定理立即得到）.
+    \proofqed
+
+    \begin{proposition}
+        设$1 \leq p < \infty$，
+        全体简单函数在$L^p$中稠密.
+    \end{proposition}
+
+    我们可以将$L^p$空间的定义扩展至$p = \infty$.
+    定义$\left\| f \right\|_\infty$是$f$的本性上确界，
+    也记作$\mathrm{ess~sup}_{x \in X} |f(x)|$.
+    本性上确界有限的函数称为本性有界函数.
+    $L^\infty$空间就自然地定义为全体本性有界可测函数装备了$\left\| \cdot  \right\|_{\infty}$范数的Banach空间（证明省略）.
+
+    \begin{note}
+        $p = \infty$可以自然地融入$L^p$空间理论中.
+        规定$1$和$\infty$是共轭指数.
+    \end{note}
+
+    \begin{note}
+        本性上确界和上确界十分类似.
+        事实上，
+        只要是为任何开集都赋予正测度的Borel测度（包括Lebesgue测度），
+        那么当$f$连续时，
+        本性上确界就是上确界.
+    \end{note}
+
+    一般来说，
+    当$p \ne q$，
+    $L^p$和$L^q$相互之间没有包含关系.
+    以Lebesgue积分为例，
+    函数$f$如果$q$次可积，
+    则要满足两类条件.
+    一是$|f|^q$在无穷远处需要收敛地足够快，
+    二是$|f|^q$在奇点处需要足够陡峭.
+    此时，
+    如果$0 < p < q < r$，
+    则在无穷远处，
+    $|f|^r$比$|f|^q$收敛得更快；
+    而在奇点处，
+    $|f|^p$比$|f|^q$更陡峭.
+    因此，可以通过挖出奇点的邻域，
+    把$q$次可积函数分解成一个$r$次可积函数和一个$p$次可积函数之和.
+    即有下面的命题：
+
+    \begin{proposition}
+        若$0<p<q<r \leq \infty$，
+        则$L^q \subset L^p + L^r$.
+    \end{proposition}
+
+    \begin{proposition}
+        若$0 < p < q < r \leq \infty$，
+        则$L^p \cap L^r \subset L^q$
+        和$\left\| f \right\|_q \leq \left\|f\right\|_p^\lambda \left\| f \right\|_r^{1-\lambda}$，
+        其中$\lambda \in (0,1)$，且满足：
+        \begin{align*}
+            q^{-1} = \lambda p^{-1} + (1-\lambda)r^{-1}
+        \end{align*}
+    \end{proposition}
+
+    \noindent\textbf{证明\ }
+    当$r < \infty$时，
+    拆解$|f|^q$为两个函数的乘积，
+    然后应用Holder不等式.
+    用Holder不等式时需要找到一组共轭指数.
+    命题中$\lambda$的取法实际上是：
+    \begin{align*}
+        1 = \frac{1}{p / q\lambda} + \frac{1}{r / q(1-\lambda)}
+    \end{align*}
+
+    因此$p / q\lambda$与$r/q(1-\lambda)$是一对共轭指数.
+    于是想到按如下的方式拆解：
+    \begin{align*}
+        \int |f|^q 
+        = \int |f|^{q\lambda} |f|^{q(1-\lambda)}
+        &\leq \left\| |f|^{q\lambda} \right\|_{p / q\lambda}
+        \cdot \left\| |f|^{q(1-\lambda)} \right\|_{r / q(1-\lambda)} \\
+        &= \left[ \int |f|^p \right]^{q\lambda / p}
+        \left[ \int |f|^r \right]^{q(1-\lambda) / r}  \\
+        &= \left\| f \right\|_p^{q\lambda} \left\| f \right\|_r^{q(1-\lambda)}
+    \end{align*}
+
+    不等式两侧开$q$次方即可.
+    
+    \smallskip
+
+    当$r = \infty$时，
+    $p = \lambda q$.
+    且$|f|^q = |f|^{q-p} |f|^p \leq \left\| f \right\|_{\infty}^{q-p} |f|^p$.
+    因此：
+    \begin{align*}
+        \left\| f \right\|_q 
+        \leq \left\| f \right\|_{\infty}^{1 - p/q} \left\| f \right\|_p^{p/q}
+        = \left\| f \right\|_r^{1-\lambda} \left\| f \right\|_p^{\lambda}
+    \end{align*}
+    \proofqed
+
+
+\subsection{$L^p$的对偶空间}
+\setcounter{thmsubsec}{1}
+
+设$p$和$q$是一对共轭指数，
+根据Holder不等式，
+任意的$g \in L^{q}$
+定义了一个$L^p$上的线性泛函$\phi_g$：
+\begin{align*}
+    \phi_g (f) = \int fg
+    ~~~
+    \text{或}
+    ~~~
+    \phi_g (f) = \int f\overline{g}
+\end{align*}
+
+两种定义没有实质的差别.
+方便起见采用前一种定义.
+不过从$L^2$空间的复内积来看，
+后一种似乎是更自然的.
+
+$g \mapsto \phi_p$是否直接建立了$L^q \to (L^p)^*$的等距同构呢？
+
+\begin{proposition}
+    设$p$和$q$是一对共轭指数，$1 \leq q < \infty$.
+    若$g \in L^q$，
+    则：
+    \begin{align*}
+        \left\| g \right\|_q 
+        = \left\| \phi_g \right\|
+        = \sup \left\{ \left| \int fg \right|: \left| f \right|_p = 1 \right\}
+    \end{align*}
+
+    若$\mu$是半有限测度，
+    则该结论对$q = \infty$也成立.
+\end{proposition}
+
+\noindent\textbf{证明\ }
+由Holder不等式可知$\left\| \phi_g \right\| \leq \left\| g \right\|_q$.
+只需去证$\left\| \phi_g \right\| \geq \left\| g \right\|_q$.
+先证明$q < \infty$的情形.
+
+取$f \in L^p$，
+满足$\left\| f \right\|_p = 1$，
+且$f$的相位与$g$处处相反（如果$\phi_g$采取另一种定义，取$f$和$g$的相位处处相同即可）.
+另外，
+Holder不等式的取等条件提示我们
+$|f|^p$与$|g|^q$共线.
+以下是一种构造方法：
+\begin{align*}
+    f = \frac{|g|^{q-1} \overline{\mathrm{sgn} g}}{\left\| g \right\|_q^{q-1}}
+\end{align*}
+
+此时有$\int fg = \left\| g \right\|_q$.
+因此$\left\|  \phi_g \right\| \geq \left\| g \right\|_q$.
+
+当$q = \infty$，
+原则上也可以用相同的思路做出构造:
+取$\left\| f \right\|_1 = \int |f| = 1$，
+而且$f$与$g$相位处处相反.
+如果积分区域$E$的测度有限，
+尝试$f$的构造：
+\begin{align*}
+    f = \frac{\overline{\mathrm{sgn} g}}{\mu (E)}
+\end{align*}
+
+此时$\int fg = \frac{1}{\mu (E)} \int |g|$是绝对积分均值.
+但我们希望$\int fg$接近$\left\| g \right\|_\infty$.
+
+
+其中$\epsilon$是任意小的正数.
+由此可知$\left\| \phi_g \right\| \leq \left\| g \right\|_\infty$.
+为此，
+我们只取$g$接近本性上界的区域
+$A = \{ x : |g(x)|> \left\| g \right\|_\infty - \epsilon \}$，其中$\epsilon$是任意小的正数.
+因为$\mu$是半有限测度，
+所以存在$B \subset A$，
+使得$0<\mu(B)< \mu(A)$.
+构造$f$：
+\begin{align*}
+    f = \frac{\chi_B \cdot \overline{\mathrm{sgn} g}}{\mu (B)}
+\end{align*}
+
+此时$\int fg \geq \left\| g \right\|_\infty - \epsilon$.
+可知$\left\| \phi_g \right\| \geq \left\| g \right\|_\infty$.\proofqed
+
+
+我们再反过来证明，
+$L^p$上的线性泛函总是可以对应到某个$g \in L^q$.
+以下给出一个更强的版本：
+
+\begin{theorem}
+    设$p$和$q$是一对共轭指数，
+    $\Sigma$是仅在有限测度集上取值非零的简单函数构成的集合.
+    若$g$是$X$上的可测函数，
+    使得对任意的$f \in \Sigma$，
+    满足$fg \in L^1$.
+    且定义：
+    \begin{align*}
+        M_q (g)
+        = \sup \left\{ \left| \int fg \right| : f \in \Sigma, ~\left\| f \right\|_p = 1 \right\}
+    \end{align*}
+
+    $M_q(g)$是有限数.
+    再设$S_g = \{ x : g(x) \ne 0 \}$是$\sigma$有限的.
+    则$g \in L^q,~M_q(g) = \left\| g \right\|_q$.
+\end{theorem}
+
+\noindent\textbf{证明\ }
+
+首先，在该定理的条件下，
+对于在有限测度集上取值非零的有界可测函数$f$，
+且满足$\left\| f \right\|_p = 1$，
+则$|\int fg| \leq M_q(g)$.
+这是因为$f$总是可由$\Sigma$中的简单函数逼近，
+用单调收敛定理即可.
+
+当$q < \infty$时，
+Holder不等式给出$M_q(g) \leq \left\| g \right\|_q$.
+只需证明反向的不等式.
+取递增集合列$\{ E_n \}$满足$S_g = \bigcup_1^{\infty} E_n$.
+再取简单函数列$\{ \phi_n \}$点态收敛至$g$，
+且$|\phi_n| \leq |g|$.
+我们将集合的取法与简单函数列的取法相结合：
+取$g_n = \phi \chi_{E_n} \in \Sigma$，
+则$g_n \to g$，$|g_n| \leq g$.
+模仿命题5.2.1的构造：
+\begin{align*}
+    f_n = \frac{|g_n|^{q-1} \overline{\mathrm{sgn} g}}{\left\| g_n \right\|_q^{q-1}}
+\end{align*}
+
+则$\left\| f_n \right\|_p = 1$，
+且根据Fatou引理：
+\begin{align*}
+    \left\| g \right\|_q 
+    \leq \liminf \left\| g_n \right\|_q 
+    = \liminf \int |f_n g_n| 
+    \leq \liminf \int |f_n|g
+    = \liminf \int f_n g 
+    \leq M_q(g)   
+\end{align*}
+
+当$q= \infty$时的证明完全模仿命题5.2.1.
+\proofqed
+
+命题5.2.1和定理5.2.2结合起来，
+说明$g \mapsto \phi g$是单射.
+接下来说明$g \mapsto \phi_g$是满射.
+
+\begin{theorem}
+    设$p$和$q$是一对共轭指数.
+    若$1 < q <\infty$，
+    任取$\phi \in (L^p)^*$，
+    存在$g \in L^q$，
+    使得对任意$f \in L^p$，
+    满足$\phi (f) = \int fg$.
+    即：$L^q$与$(L^p)^*$是等距同构的.
+    若$\mu$是$\sigma$有限测度，
+    则结论对$q = \infty$也成立.
+\end{theorem}
+
+\begin{remark}
+    证明用到一个重要思想:
+    将有界线性泛函转换成测度来处理.
+\end{remark}
+
+\noindent\textbf{证明\ }
+
+(i)~先证明$\mu$有限的情形.
+设$E$是可测集，
+定义$\nu (E) = \phi(\chi_E)$.
+易证$\nu$是一个复测度.
+并且当$\mu(E) = 0$时，
+$\nu (E) = \phi(\chi_E) = 0$.
+因此$\nu \ll \mu$.
+由Radon-Nikodym定理，
+存在$g \in L^1(\mu)$，
+使得$\phi(\chi_E) = \nu(E) = \int_E g ~\mathrm{d} \mu$，
+从而$\phi(f) = \int fg ~\mathrm{d}\mu$对所有简单函数$f$都成立.
+由定理5.2.2可知$g \in L^q$.
+进而知道$\phi (f) = \int fg$对所有$f \in L^p$成立.
+
+(2)~若$\mu$减弱为$\sigma$有限测度，
+则可以取递增集合列$E_n$，
+使得$E_n$是有限测度集，
+且$X = \bigcup_1^{\infty} E_n$.
+根据(1)，
+在每个$E_n$上，
+总能找到（相差零测集的意义下）唯一的$g_n$，
+使得$\phi (f) = \int g_n f $，
+且$\left\| g_n \right\|_q \leq \left\| \phi \right\|$.
+于是，
+只要取$g$满足在每个$E_n$上几乎处处等于$g_n$即可.
+
+(3)~最后假设$\mu$没有限制，
+在$q < \infty$的情形下证明结论.
+对$X$的每个$\sigma$有限子集$E$，
+都能按照(2)的方式定义$g_E$，
+且$\left\| g_E \right\| \leq \left\| \phi \right\|$.
+设$\left\| g_E \right\|$的上确界是$M$，
+其中$E$取遍所有$\sigma$有限集，
+则$M \leq \left\| \phi \right\|$.
+可以找到一列集合$E_n$，
+满足$\left\| g_{E_n}\right\|_q \to M$，
+此时$F = \bigcup_{1}^{\infty}E_n$也是$sigma$有限集，
+$\left\| g_F \right\|_q = M$.
+此时如果再有$\sigma$有限集$A$包含$F$，
+则$g_A$在$A \backslash F$上只能定义为$0$，
+否则$\left\| g_A \right\|_q$比$M$大就矛盾了.
+事实上，对于$f \in L^p$，
+$A = F \cup S_g(f)$就是$sigma$有限集，
+因此取$g = g_F$即可. \proofqed
+
+\begin{corollary}
+    若$1 < p < \infty$，
+    $L^p$是自反空间.
+\end{corollary}
